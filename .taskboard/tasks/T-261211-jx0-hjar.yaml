@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261211-jx0-hjar
-version: 5
+version: 6
 contract_version: 1
-last_transaction_id: hjar-dev-deliver
+last_transaction_id: hjar-dev-review
 tags:
 - mvp
 depends_on:
@@ -21,7 +21,7 @@ description: |-
   ## 依赖与验证条件
 
   接口开发依赖匿名草稿任务，可与网页登录开发并行。作者认领的集成验收需要网页登录发布功能可用。
-status: in_progress
+status: in_review
 priority: normal
 assignee:
   display_name: james (opencode)
@@ -65,22 +65,6 @@ delivery:
     - oid: b92278e526a0f61b1c7ac181733d8c007c2eb2e4
       subject: Create private Bitendo drafts from local files over MCP stdio
   updated_at: 2026-12-11T22:41:10+08:00
-ordinary_claim:
-  claim:
-    task_id: T-261211-jx0-hjar
-    actor:
-      kind: agent
-      id: opencode:s13f6418f038bbd6855510
-      display_name: james (opencode)
-    device_id: 046ac1bcad3a67d1852657ec00f531a1
-    owner_email: hyhkjiy@163.com
-    epoch: tx-20261211T142021Z-18f0f3ec43420078
-    version: 2
-    request_id: begin-dev-hjar
-    origin:
-      checkout_id: 5af6b93a3f50f64e5b6b7d07de4a28944dd7fbfb46338962f2490afb6f10e8e0
-      attempt_id: 77b852453b6c92d83d7e64972d8ffb65
-  revision: 5ff91e19125d1545ee62967246aa07151a21ab59
 last_actor:
   type: agent
   id: opencode:s10ce718f039dc10290908
@@ -89,4 +73,4 @@ last_actor:
   client_name: opencode
   session_id: s10ce718f039dc10290908
 created_at: 2026-12-11T22:08:25+08:00
-updated_at: 2026-12-11T22:41:10+08:00
+updated_at: 2026-12-11T22:41:19+08:00
