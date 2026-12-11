@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261212-jx0-y9qq
-version: 3
+version: 4
 contract_version: 1
-last_transaction_id: demo-comment-da1804a
+last_transaction_id: demo2-deliver-da1804a
 tags:
 - bahoudu
 depends_on:
@@ -37,9 +37,20 @@ acceptance:
   text: 九四两解分别实测；中途退出后续玩和本爻失败复位均保留已亮爻。
   evidence_required: true
 delivery:
-  status: worktree
+  status: pushed
   worktree_branch: task/t-261212-jx0-y9qq
-  updated_at: 2026-12-12T01:51:04+08:00
+  merge_commit: da1804a7468abb1d9f567903a8bac41483e5fb4b
+  pushed_commit: da1804a7468abb1d9f567903a8bac41483e5fb4b
+  change_manifest:
+    base_commit: 78d00a97d37f14cdb8c2704a670411979fb86ac0
+    head_commit: da1804a7468abb1d9f567903a8bac41483e5fb4b
+    changed_files:
+    - status: A
+      path: examples/bahoudu.html
+    commits:
+    - oid: da1804a7468abb1d9f567903a8bac41483e5fb4b
+      subject: Add playable Bahoudu Qian chapter prototype
+  updated_at: 2026-12-12T01:54:11+08:00
 ordinary_claim:
   claim:
     task_id: T-261212-jx0-y9qq
@@ -64,4 +75,4 @@ last_actor:
   client_name: opencode
   session_id: sd6e118f03c5ef528a188
 created_at: 2026-12-12T01:12:19+08:00
-updated_at: 2026-12-12T01:53:54+08:00
+updated_at: 2026-12-12T01:54:11+08:00
