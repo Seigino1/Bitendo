@@ -1,15 +1,15 @@
 schema_version: 1
 id: T-261211-txa-4a81
-version: 8
+version: 9
 contract_version: 1
-last_transaction_id: tx-20261211T140958Z-18f0f35350eceeb8
+last_transaction_id: tx-20261211T141003Z-c88774fb1cc22663
 title: 将 bitendo.online 的名称服务器切换到 Cloudflare 并回传 GoDaddy 截图
 description: |-
   在 https://dcc.godaddy.com/control/portfolio 打开 bitendo.online。域名继续在 GoDaddy 续费，Cloudflare 端已配置好。
   已在本机导出完整区域到 ~/Downloads/bitendo.online.txt。GoDaddy 面板根域 A 显示 WebsiteBuilder Site，解析结果为 13.248.243.5 和 76.223.105.230。CNAME www 指向 bitendo.online，CNAME _domainconnect 指向 _domainconnect.gd.domaincontrol.com，TXT _dmarc 为 `v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;`。另有两条系统 NS 及一条 SOA。DNSSEC 面板显示 Turn On DNSSEC。
   从 DNS → Nameservers 接续。旧委派为 ns65.domaincontrol.com、ns66.domaincontrol.com。上一次打开的自定义表单已填写，尚未保存。若会话已变化，复核当前全部记录和 DNSSEC。发现额外或不匹配的记录时发给用户补齐，若 DNSSEC 已启用则先发状态给用户核对。若已经是目标委派，直接核验并截图。
   选择自定义名称服务器，只填 gail.ns.cloudflare.com 和 milan.ns.cloudflare.com，每行一条。提交时请用户确认将该域名委派给这两台服务器，确认后保存，并按 GoDaddy 提示完成验证。重新打开 Nameservers 后仅回传域名和两条名称服务器的截图。此任务限定为 GoDaddy 配置，无需改代码、修改续费、解锁、转移或购买服务。
-status: in_review
+status: done
 priority: normal
 assignee:
   display_name: SeigiKon (codex-mcp-client)
@@ -47,21 +47,21 @@ runtime:
   runs:
   - run_id: orchestrator-b36c74fb58954cda282dd13df975c964
     relation: initial
-    phase: submitted_for_review
+    phase: succeeded
     contract_version: 1
     claimant:
       actor_id: codex:orchestrator-b36c74fb58954cda282dd13df975c964
     result:
-      outcome: submitted_for_review
-      at: 2026-12-11T21:25:28+08:00
-      detail: 任务已提交待验收
+      outcome: succeeded
+      at: 2026-12-11T22:10:03+08:00
+      detail: 任务验收完成
     created_at: 2026-12-11T18:07:09+08:00
-    ended_at: 2026-12-11T21:25:28+08:00
-  version: 5
+    ended_at: 2026-12-11T22:10:03+08:00
+  version: 9
 last_actor:
   type: human
   id: hyhkjiy@163.com
   display_name: james
   email: hyhkjiy@163.com
 created_at: 2026-12-11T17:28:58+08:00
-updated_at: 2026-12-11T22:09:58+08:00
+updated_at: 2026-12-11T22:10:03+08:00

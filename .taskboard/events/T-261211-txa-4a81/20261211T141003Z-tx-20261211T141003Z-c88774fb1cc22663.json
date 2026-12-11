@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "transaction_id": "tx-20261211T141003Z-c88774fb1cc22663",
+  "task_id": "T-261211-txa-4a81",
+  "operation": "task_transition",
+  "actor": {
+    "type": "human",
+    "id": "hyhkjiy@163.com",
+    "display_name": "james",
+    "email": "hyhkjiy@163.com"
+  },
+  "occurred_at": "2026-12-11T22:10:03+08:00",
+  "note": "从任务详情状态选择移入已完成",
+  "before_version": 8,
+  "after_version": 9,
+  "changes": {
+    "status": {
+      "before": "in_review",
+      "after": "done"
+    },
+    "desktop_transition": {
+      "worktree_preparation_failed": false,
+      "completion": {
+        "confirmed": false,
+        "requires_git_delivery": false,
+        "issues": [],
+        "delivery_verification": null,
+        "local_task_tip": null,
+        "execution": {
+          "state": "not_checked"
+        },
+        "worktree_policy": "none"
+      }
+    },
+    "runtime": {
+      "before": {
+        "schema_version": 1,
+        "runs": [
+          {
+            "run_id": "orchestrator-b36c74fb58954cda282dd13df975c964",
+            "relation": "initial",
+            "phase": "submitted_for_review",
+            "contract_version": 1,
+            "claimant": {
+              "actor_id": "codex:orchestrator-b36c74fb58954cda282dd13df975c964"
+            },
+            "result": {
+              "outcome": "submitted_for_review",
+              "at": "2026-12-11T21:25:28+08:00",
+              "detail": "任务已提交待验收"
+            },
+            "created_at": "2026-12-11T18:07:09+08:00",
+            "ended_at": "2026-12-11T21:25:28+08:00"
+          }
+        ],
+        "version": 5
+      },
+      "after": {
+        "schema_version": 1,
+        "runs": [
+          {
+            "run_id": "orchestrator-b36c74fb58954cda282dd13df975c964",
+            "relation": "initial",
+            "phase": "succeeded",
+            "contract_version": 1,
+            "claimant": {
+              "actor_id": "codex:orchestrator-b36c74fb58954cda282dd13df975c964"
+            },
+            "result": {
+              "outcome": "succeeded",
+              "at": "2026-12-11T22:10:03+08:00",
+              "detail": "任务验收完成"
+            },
+            "created_at": "2026-12-11T18:07:09+08:00",
+            "ended_at": "2026-12-11T22:10:03+08:00"
+          }
+        ],
+        "version": 9
+      }
+    }
+  }
+}
