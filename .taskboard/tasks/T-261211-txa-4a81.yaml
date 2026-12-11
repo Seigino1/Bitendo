@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261211-txa-4a81
-version: 7
+version: 8
 contract_version: 1
-last_transaction_id: tx-20261211T140956Z-18f0f352c2f1c3b8
+last_transaction_id: tx-20261211T140958Z-18f0f35350eceeb8
 title: 将 bitendo.online 的名称服务器切换到 Cloudflare 并回传 GoDaddy 截图
 description: |-
   在 https://dcc.godaddy.com/control/portfolio 打开 bitendo.online。域名继续在 GoDaddy 续费，Cloudflare 端已配置好。
@@ -32,6 +32,7 @@ acceptance:
 - id: AC-3
   text: 回传真实页面截图，裁切后仅显示 bitendo.online 与这两个名称服务器。
   evidence_required: true
+  checked: true
 delivery:
   status: pending
   worktree_branch: task/t-261211-txa-4a81
@@ -63,4 +64,4 @@ last_actor:
   display_name: james
   email: hyhkjiy@163.com
 created_at: 2026-12-11T17:28:58+08:00
-updated_at: 2026-12-11T22:09:56+08:00
+updated_at: 2026-12-11T22:09:58+08:00
