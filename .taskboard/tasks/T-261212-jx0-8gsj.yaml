@@ -1,0 +1,45 @@
+schema_version: 1
+id: T-261212-jx0-8gsj
+version: 1
+contract_version: 1
+last_transaction_id: bahoudu-inventory
+tags:
+- bahoudu
+depends_on:
+- T-261212-jx0-h9ea
+title: 编目并收集八卦场景、人物、音效与切片候选素材
+description: |-
+  ## 目标
+
+  按渡亭和八章整理需求，区分可复用、已收集、需原创。收集可访问的候选源文件或链接，记录作者、授权与署名；列出四视图、切片条、安装点和音效循环需求。
+status: todo
+priority: normal
+assignee:
+  display_name: james (opencode)
+  email: hyhkjiy@163.com
+workspace_key: github.com/Seigino1/Bitendo
+base_commit: 78d00a9
+target_branch: main
+worktree_policy: create
+requires_git_delivery: false
+branch: task/t-261212-jx0-8gsj
+acceptance:
+- id: AC-1
+  text: 逐章映射地标与线索到素材编号、用途、规格及可取得位置，缺项有补制说明。
+  evidence_required: true
+- id: AC-2
+  text: 每个外部候选有来源与授权依据，待确认项标明使用限制；原创件保留源稿信息。
+  evidence_required: true
+delivery:
+  status: pending
+  worktree_branch: task/t-261212-jx0-8gsj
+  updated_at: 2026-12-12T01:12:34+08:00
+last_actor:
+  type: agent
+  id: opencode:sd6e118f03c5ef528a188
+  display_name: james (opencode)
+  email: hyhkjiy@163.com
+  client_name: opencode
+  session_id: sd6e118f03c5ef528a188
+created_at: 2026-12-12T01:12:34+08:00
+updated_at: 2026-12-12T01:12:34+08:00
