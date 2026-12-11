@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261211-jx0-yhee
-version: 8
+version: 9
 contract_version: 1
-last_transaction_id: T-261211-jx0-yhee-verify-AC-2
+last_transaction_id: T-261211-jx0-yhee-verify-AC-3
 tags:
 - mvp
 depends_on:
@@ -50,6 +50,7 @@ acceptance:
 - id: AC-3
   text: 普通作者调用管理操作被拒绝。作者提交修订版后游客仍不能游玩；管理员解除下架后游客才可重新访问。
   evidence_required: true
+  checked: true
 - id: AC-4
   text: 用现有目录中的游戏、模型和互动展品分别在浏览器验证：首页可发现、可打开互动、可下载对应文件。
   evidence_required: true
@@ -91,4 +92,4 @@ last_actor:
   client_name: opencode
   session_id: s10ce718f039dc10290908
 created_at: 2026-12-11T22:08:33+08:00
-updated_at: 2026-12-11T22:48:23+08:00
+updated_at: 2026-12-11T22:48:30+08:00
