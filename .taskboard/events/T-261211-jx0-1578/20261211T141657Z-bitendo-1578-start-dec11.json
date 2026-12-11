@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "transaction_id": "bitendo-1578-start-dec11",
+  "task_id": "T-261211-jx0-1578",
+  "operation": "task_transition",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:s159ca18f035d724e02510",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "s159ca18f035d724e02510"
+  },
+  "occurred_at": "2026-12-11T22:16:57+08:00",
+  "note": "",
+  "before_version": 1,
+  "after_version": 2,
+  "changes": {
+    "status": {
+      "before": "todo",
+      "after": "in_progress"
+    },
+    "delivery": {
+      "before": {
+        "status": "pending",
+        "worktree_branch": "task/t-261211-jx0-1578",
+        "updated_at": "2026-12-11T22:07:38+08:00"
+      },
+      "after": {
+        "status": "worktree",
+        "worktree_branch": "task/t-261211-jx0-1578",
+        "updated_at": "2026-12-11T22:16:57+08:00"
+      }
+    }
+  }
+}
