@@ -1,0 +1,80 @@
+{
+  "owner": "175933640+seigino1@users.noreply.github.com",
+  "device": "3a0a6afd0b276b769349e1ebf8b4cf79",
+  "platform": "macos",
+  "computer_name": "正义的超级 MacBook Pro",
+  "enabled": true,
+  "clients": [
+    {
+      "client": "Codex",
+      "configuration": "已配置",
+      "connected": "2026-12-11T08:17:34.199065+00:00"
+    },
+    {
+      "client": "Claude Code",
+      "configuration": "未配置",
+      "connected": null
+    },
+    {
+      "client": "DSH",
+      "configuration": "未配置",
+      "connected": null
+    },
+    {
+      "client": "Antigravity",
+      "configuration": "未配置",
+      "connected": null
+    },
+    {
+      "client": "OpenCode",
+      "configuration": "未配置",
+      "connected": null
+    }
+  ],
+  "task_agents": [],
+  "harness_health": [
+    {
+      "kind": "codex",
+      "instance_id": "codex-40026-1795685388769104000-0",
+      "status": "ready",
+      "supports_dispatch": true,
+      "controlled_chat": true,
+      "version": "0.174.0-alpha.17",
+      "detail": "已检测到本机 Codex 登录凭据",
+      "checked_at": "2026-12-11T08:19:25.963660+00:00"
+    },
+    {
+      "kind": "antigravity",
+      "instance_id": "antigravity-95660-1796972836865442000-1",
+      "status": "unauthenticated",
+      "supports_dispatch": true,
+      "controlled_chat": true,
+      "version": "1.5.29",
+      "detail": "Antigravity 尚未登录，请先在终端运行 agy 完成登录",
+      "checked_at": "2026-12-11T08:19:25.963660+00:00"
+    },
+    {
+      "kind": "claude",
+      "instance_id": "claude-95660-1796972839771704000-3",
+      "status": "ready",
+      "supports_dispatch": true,
+      "controlled_chat": true,
+      "version": "2.1.87",
+      "detail": "Claude Code 登录态正常",
+      "checked_at": "2026-12-11T08:19:25.963660+00:00"
+    }
+  ],
+  "capabilities": [
+    "git",
+    "python3"
+  ],
+  "execution_ceiling": "task_worktree",
+  "max_concurrent": 2,
+  "active_load": {
+    "active_count": 0
+  },
+  "last_seen_at": "2026-12-11T08:19:30.438640+00:00",
+  "public_key": "faae9d8d35ef11d8be67b963167b2e04e9f16d8de1879046e7e8163ec7beb8ae",
+  "short_code": "txa",
+  "updated": "2026-12-11T08:19:30.515166+00:00"
+}
