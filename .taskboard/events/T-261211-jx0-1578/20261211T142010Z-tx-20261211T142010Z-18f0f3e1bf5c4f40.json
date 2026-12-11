@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "transaction_id": "tx-20261211T142010Z-18f0f3e1bf5c4f40",
+  "task_id": "T-261211-jx0-1578",
+  "operation": "task_update",
+  "actor": {
+    "type": "human",
+    "id": "hyhkjiy@163.com",
+    "display_name": "james",
+    "email": "hyhkjiy@163.com"
+  },
+  "occurred_at": "2026-12-11T22:20:10+08:00",
+  "note": "更新任务",
+  "before_version": 2,
+  "after_version": 3,
+  "changes": {
+    "tags": {
+      "before": [],
+      "after": [
+        "mvp"
+      ]
+    }
+  }
+}
