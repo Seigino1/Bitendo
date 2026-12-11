@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261212-jx0-3bvm
-version: 3
+version: 4
 contract_version: 1
-last_transaction_id: deliver-design-3bvm
+last_transaction_id: review-design-3bvm
 tags:
 - bahoudu
 title: 编制渡亭主线、八章人物与物件连续性表
@@ -10,7 +10,7 @@ description: |-
   ## 目标
 
   上一任守渡人留言离开，玩家走八卦修复渡路。八章可任选顺序，末班船归岸后挂灯坐下触发第九声，首章人物携旧物回访。建立角色、物件、知情和时间状态表。
-status: in_progress
+status: in_review
 priority: high
 assignee:
   display_name: james (opencode)
@@ -32,22 +32,6 @@ delivery:
   status: pending
   worktree_branch: task/t-261212-jx0-3bvm
   updated_at: 2026-12-12T01:09:32+08:00
-ordinary_claim:
-  claim:
-    task_id: T-261212-jx0-3bvm
-    actor:
-      kind: agent
-      id: opencode:sd6e118f03c5ef528a188
-      display_name: james (opencode)
-    device_id: 046ac1bcad3a67d1852657ec00f531a1
-    owner_email: hyhkjiy@163.com
-    epoch: bahoudu-story
-    version: 1
-    request_id: start-T-261212-jx0-3bvm
-    origin:
-      checkout_id: 5af6b93a3f50f64e5b6b7d07de4a28944dd7fbfb46338962f2490afb6f10e8e0
-      attempt_id: f1c23898fe364a0fa905c7507be58eda
-  revision: 87f02907657c44e10e787978ecccfa4f65c4a4a7
 last_actor:
   type: agent
   id: opencode:sd6e118f03c5ef528a188
@@ -56,4 +40,4 @@ last_actor:
   client_name: opencode
   session_id: sd6e118f03c5ef528a188
 created_at: 2026-12-12T01:09:32+08:00
-updated_at: 2026-12-12T01:35:09+08:00
+updated_at: 2026-12-12T01:35:47+08:00
