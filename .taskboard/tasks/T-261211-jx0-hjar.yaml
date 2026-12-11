@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261211-jx0-hjar
-version: 7
+version: 8
 contract_version: 1
-last_transaction_id: hjar-dev-AC-1
+last_transaction_id: hjar-dev-AC-2
 tags:
 - mvp
 depends_on:
@@ -40,6 +40,7 @@ acceptance:
 - id: AC-2
   text: 经网页和 MCP 分别提交同一份超限或格式错误的文件，两者均拒绝创建草稿。MCP 成功上传后，游客无法通过公开入口访问该草稿；MCP 无作者发布或管理权限。
   evidence_required: true
+  checked: true
 delivery:
   status: pushed
   worktree_branch: task/t-261211-jx0-hjar
@@ -74,4 +75,4 @@ last_actor:
   client_name: opencode
   session_id: s10ce718f039dc10290908
 created_at: 2026-12-11T22:08:25+08:00
-updated_at: 2026-12-11T22:41:33+08:00
+updated_at: 2026-12-11T22:41:40+08:00
