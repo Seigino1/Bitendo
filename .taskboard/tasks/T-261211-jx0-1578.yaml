@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261211-jx0-1578
-version: 5
+version: 6
 contract_version: 1
-last_transaction_id: drafts1578-deliver
+last_transaction_id: drafts1578-review
 tags:
 - mvp
 title: 网页匿名上传离线作品并生成 24 小时私密试玩链接
@@ -24,7 +24,7 @@ description: |-
   ## 依赖与验证条件
 
   真实浏览器验收需要测试存储和独立沙箱域名。
-status: in_progress
+status: in_review
 priority: high
 assignee:
   display_name: james (opencode)
@@ -104,4 +104,4 @@ last_actor:
   client_name: opencode
   session_id: s13f6418f038bbd6855510
 created_at: 2026-12-11T22:07:38+08:00
-updated_at: 2026-12-11T22:23:39+08:00
+updated_at: 2026-12-11T22:23:47+08:00

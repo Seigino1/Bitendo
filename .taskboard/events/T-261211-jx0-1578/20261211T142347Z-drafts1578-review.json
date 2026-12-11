@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "transaction_id": "drafts1578-review",
+  "task_id": "T-261211-jx0-1578",
+  "operation": "task_transition",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:s13f6418f038bbd6855510",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "s13f6418f038bbd6855510"
+  },
+  "occurred_at": "2026-12-11T22:23:47+08:00",
+  "note": "",
+  "before_version": 5,
+  "after_version": 6,
+  "changes": {
+    "status": {
+      "before": "in_progress",
+      "after": "in_review"
+    }
+  }
+}
