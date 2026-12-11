@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261211-jx0-h8ey
-version: 10
+version: 11
 contract_version: 1
-last_transaction_id: T-261211-jx0-h8ey-verify-AC-3
+last_transaction_id: T-261211-jx0-h8ey-verify-done
 tags:
 - mvp
 depends_on:
@@ -26,7 +26,7 @@ description: |-
   ## 依赖与验证条件
 
   真实登录验收需要启用 GitHub 和 Google 的 Clerk 测试实例及测试账号。
-status: in_review
+status: done
 priority: high
 assignee:
   display_name: james (opencode)
@@ -55,6 +55,9 @@ delivery:
   worktree_branch: task/t-261211-jx0-h8ey
   merge_commit: 7b863bf0ed72019ce3c046754dd49f634aded9fb
   pushed_commit: 7b863bf0ed72019ce3c046754dd49f634aded9fb
+  verification:
+    state: verified
+    detail: 已核实合并与推送提交均可从远端目标分支 main 的 2d2e40f6b57d 追溯
   change_manifest:
     base_commit: 4b61242b43ec8667317de0b0007c038af4244d7f
     head_commit: 2117a2a7e7a670de73d2213d94f0b6ee8babc0e8
@@ -96,4 +99,4 @@ last_actor:
   client_name: opencode
   session_id: s10ce718f039dc10290908
 created_at: 2026-12-11T22:08:18+08:00
-updated_at: 2026-12-11T22:47:19+08:00
+updated_at: 2026-12-11T22:47:31+08:00
