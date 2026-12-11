@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "transaction_id": "bahoudu-review-1",
+  "task_id": "T-261212-jx0-w3ja",
+  "operation": "task_create",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:sd6e118f03c5ef528a188",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "sd6e118f03c5ef528a188"
+  },
+  "occurred_at": "2026-12-12T01:20:18+08:00",
+  "note": "创建任务",
+  "before_version": null,
+  "after_version": 1,
+  "changes": {
+    "status": {
+      "after": "todo"
+    },
+    "title": {
+      "after": "校审坎离艮兑四章的爻辞与连续转场"
+    },
+    "task_type": {
+      "after": null
+    },
+    "tags": {
+      "after": [
+        "bahoudu"
+      ]
+    },
+    "preferred_devices": {
+      "after": []
+    },
+    "preferred_cli": {
+      "after": null
+    },
+    "preferred_model": {
+      "after": null
+    },
+    "routing_reason": {
+      "after": null
+    },
+    "depends_on": {
+      "after": [
+        "T-261212-jx0-048j",
+        "T-261212-jx0-1nxn",
+        "T-261212-jx0-2beg",
+        "T-261212-jx0-2fhz",
+        "T-261212-jx0-629d",
+        "T-261212-jx0-6xjy",
+        "T-261212-jx0-8r2a",
+        "T-261212-jx0-apxk",
+        "T-261212-jx0-axxm",
+        "T-261212-jx0-b11m",
+        "T-261212-jx0-benv",
+        "T-261212-jx0-btc5",
+        "T-261212-jx0-cs11",
+        "T-261212-jx0-cyn0",
+        "T-261212-jx0-d855",
+        "T-261212-jx0-dsmw",
+        "T-261212-jx0-ed2e",
+        "T-261212-jx0-g2c6",
+        "T-261212-jx0-gt9v",
+        "T-261212-jx0-nd55",
+        "T-261212-jx0-qrbd",
+        "T-261212-jx0-rwv7",
+        "T-261212-jx0-whpj",
+        "T-261212-jx0-x8q4"
+      ]
+    },
+    "description": {
+      "after": "## 目标\n\n逐章桌面走查坎离艮兑共二十四份详设，追踪人物去向、物件交接、环境因果、爻辞底本及节选边界。"
+    },
+    "non_goals": {
+      "after": []
+    },
+    "acceptance": {
+      "after": [
+        {
+          "id": "AC-1",
+          "text": "逐章核对五处爻间转场及入卦、归渡，列出事实冲突与对应卡号。",
+          "evidence_required": true
+        },
+        {
+          "id": "AC-2",
+          "text": "逐爻标出底本及节选边界，给出独立审读结论、返修归属或通过依据。",
+          "evidence_required": true
+        }
+      ]
+    },
+    "contract_version": {
+      "after": 1
+    },
+    "priority": {
+      "after": "normal"
+    },
+    "assignee": {
+      "after": {
+        "display_name": "james (opencode)",
+        "email": "hyhkjiy@163.com"
+      }
+    },
+    "target_branch": {
+      "after": "main"
+    },
+    "worktree_policy": {
+      "after": "create"
+    },
+    "requires_git_delivery": {
+      "after": false
+    },
+    "auto_run": {
+      "after": false
+    },
+    "capability_policy": {
+      "after": null
+    }
+  }
+}
