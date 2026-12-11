@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261211-jx0-h8ey
-version: 2
+version: 3
 contract_version: 1
-last_transaction_id: tx-20261211T142015Z-18f0f3e2e9676d78
+last_transaction_id: begin-dev-h8ey
 tags:
 - mvp
 depends_on:
@@ -26,13 +26,13 @@ description: |-
   ## 依赖与验证条件
 
   真实登录验收需要启用 GitHub 和 Google 的 Clerk 测试实例及测试账号。
-status: todo
+status: in_progress
 priority: high
 assignee:
   display_name: james (opencode)
   email: hyhkjiy@163.com
 workspace_key: github.com/Seigino1/Bitendo
-base_commit: 38e38e8
+base_commit: 4b61242
 target_branch: main
 worktree_policy: create
 requires_git_delivery: true
@@ -48,13 +48,31 @@ acceptance:
   text: 作者上传第二版后通过原链接仍玩到第一版。模拟新版发布失败，第一版继续可用；成功发布后同一链接打开第二版。作者主动下架后，新发起的播放和下载均不再返回作品内容。
   evidence_required: true
 delivery:
-  status: pending
+  status: worktree
   worktree_branch: task/t-261211-jx0-h8ey
-  updated_at: 2026-12-11T22:08:18+08:00
+  updated_at: 2026-12-11T22:24:48+08:00
+ordinary_claim:
+  claim:
+    task_id: T-261211-jx0-h8ey
+    actor:
+      kind: agent
+      id: opencode:s13f6418f038bbd6855510
+      display_name: james (opencode)
+    device_id: 046ac1bcad3a67d1852657ec00f531a1
+    owner_email: hyhkjiy@163.com
+    epoch: tx-20261211T142015Z-18f0f3e2e9676d78
+    version: 2
+    request_id: begin-dev-h8ey
+    origin:
+      checkout_id: 5af6b93a3f50f64e5b6b7d07de4a28944dd7fbfb46338962f2490afb6f10e8e0
+      attempt_id: 79a4b2bf094dd0de782189a81798af90
+  revision: db680ad1ba932b68344dc812ec56c81e16f36e6b
 last_actor:
-  type: human
-  id: hyhkjiy@163.com
-  display_name: james
+  type: agent
+  id: opencode:s13f6418f038bbd6855510
+  display_name: james (opencode)
   email: hyhkjiy@163.com
+  client_name: opencode
+  session_id: s13f6418f038bbd6855510
 created_at: 2026-12-11T22:08:18+08:00
-updated_at: 2026-12-11T22:20:15+08:00
+updated_at: 2026-12-11T22:24:48+08:00
