@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "transaction_id": "bahoudu-audit",
+  "task_id": "T-261212-jx0-86yd",
+  "operation": "task_create",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:sd6e118f03c5ef528a188",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "sd6e118f03c5ef528a188"
+  },
+  "occurred_at": "2026-12-12T01:12:41+08:00",
+  "note": "创建任务",
+  "before_version": null,
+  "after_version": 1,
+  "changes": {
+    "status": {
+      "after": "todo"
+    },
+    "title": {
+      "after": "独立审核素材授权、像素可读性与切片表现"
+    },
+    "task_type": {
+      "after": null
+    },
+    "tags": {
+      "after": [
+        "bahoudu"
+      ]
+    },
+    "preferred_devices": {
+      "after": []
+    },
+    "preferred_cli": {
+      "after": null
+    },
+    "preferred_model": {
+      "after": null
+    },
+    "routing_reason": {
+      "after": null
+    },
+    "depends_on": {
+      "after": [
+        "T-261212-jx0-8gsj"
+      ]
+    },
+    "description": {
+      "after": "## 目标\n\n逐项复核候选素材授权及署名，检查暗景、窄屏和静音线索；可旋转物件核对层数、枢轴、八方向轮廓与接触点。"
+    },
+    "non_goals": {
+      "after": []
+    },
+    "acceptance": {
+      "after": [
+        {
+          "id": "AC-1",
+          "text": "交付逐编号的可用、返工或替换结论，附授权依据及存在问题的具体画面或规格。",
+          "evidence_required": true
+        },
+        {
+          "id": "AC-2",
+          "text": "以渡灯与镜台为样本检查完整慢转和两种朝向接光；清单区分已审候选和仍缺实物的项目。",
+          "evidence_required": true
+        }
+      ]
+    },
+    "contract_version": {
+      "after": 1
+    },
+    "priority": {
+      "after": "normal"
+    },
+    "assignee": {
+      "after": {
+        "display_name": "james (opencode)",
+        "email": "hyhkjiy@163.com"
+      }
+    },
+    "target_branch": {
+      "after": "main"
+    },
+    "worktree_policy": {
+      "after": "create"
+    },
+    "requires_git_delivery": {
+      "after": false
+    },
+    "auto_run": {
+      "after": false
+    },
+    "capability_policy": {
+      "after": null
+    }
+  }
+}
