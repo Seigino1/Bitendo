@@ -4,7 +4,7 @@ import {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
 import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js';
 import {z} from 'zod';
 
-const endpoint=new URL('/api/drafts',process.env.BITENDO_ORIGIN || 'https://bitendo-drafts-dev.hyhkjiy-491.workers.dev');
+const endpoint=new URL('/api/drafts',process.env.BITENDO_ORIGIN || 'https://bitendo.online');
 const server=new McpServer({name:'bitendo',version:'1.0.0'});
 async function localFile(path,limit){
   const handle=await open(path,'r');

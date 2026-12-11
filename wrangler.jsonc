@@ -9,6 +9,7 @@
   "migrations": [{"tag": "v1", "new_sqlite_classes": ["DraftLedger"]}],
   "vars": {
     "CLERK_ISSUER": "https://cuddly-wren-1299.clerk.accounts.dev",
+    "CLERK_PUBLISHABLE_KEY": "pk_test_Y3VkZGx5LXdyZW4tMTI5OS5jbGVyay5hY2NvdW50cy5kZXYk",
     "SITE_ORIGIN": "https://bitendo-drafts-dev.hyhkjiy-491.workers.dev",
     "SANDBOX_ORIGIN": "https://bitendo-player-dev.hyhkjiy-491.workers.dev",
     "HOURLY_UPLOADS": "12", "MAX_STORED_BYTES": "268435456"

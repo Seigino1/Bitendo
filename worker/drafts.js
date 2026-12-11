@@ -91,7 +91,7 @@ export class DraftLedger extends DurableObject {
 async function api(request, env) {
   const url = new URL(request.url), path = url.pathname;
   if (url.origin !== env.SITE_ORIGIN || !env.SANDBOX_ORIGIN || env.SANDBOX_ORIGIN === url.origin) return json({error:'站点配置未就绪。'},503);
-  if (path === '/api/drafts/config' && request.method === 'GET') return json({sandboxOrigin:env.SANDBOX_ORIGIN,clerkIssuer:env.CLERK_ISSUER});
+  if (path === '/api/drafts/config' && request.method === 'GET') return json({sandboxOrigin:env.SANDBOX_ORIGIN,clerkIssuer:env.CLERK_ISSUER,clerkPublishableKey:env.CLERK_PUBLISHABLE_KEY});
   const ledger = env.LEDGER.getByName('drafts');
   if(path==='/api/catalog'&&request.method==='GET')return json(await ledger.listing(false));
   if(path.startsWith('/api/admin/'))return admin(request,env,ledger);
@@ -179,7 +179,7 @@ async function works(request,env,ledger){
   return json({error:'接口不存在。'},404);
 }
 export default {async fetch(request, env) {
-  if(!new URL(request.url).pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
+  if(!new URL(request.url).pathname.startsWith('/api/')) return env.ASSETS ? env.ASSETS.fetch(request) : new Response(null,{status:404});
   try {return await api(request,env);} catch(e) {
     if (!(e instanceof InputError)) console.error('Draft API failed', e.name, e.message);
     return json({error:e instanceof InputError?e.message:'暂时无法处理作品，请稍后重试。'}, e instanceof InputError?e.status:503);

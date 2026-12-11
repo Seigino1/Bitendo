@@ -30,6 +30,8 @@
 
 ## 部署
 
+生产首页由 Pages 提供。生产 API 使用 `worker/production.jsonc`，独立播放器使用 `worker/sandbox.jsonc` 的 `production` 环境。在已登录目标 Cloudflare 账户的环境运行 `npm ci`、`npx wrangler deploy -c worker/sandbox.jsonc --env production` 和 `npx wrangler deploy -c worker/production.jsonc`。确认 `/api/drafts/config` 返回生产配置后再推送 Pages 标签。管理员通过 `npx wrangler secret put ADMIN_USERS -c worker/production.jsonc` 配置，值为生产 Clerk 用户 ID。开发站和生产站使用各自的 R2 桶与 Durable Object。
+
 仓库启用 Issues 和 Actions，Pages 来源使用 GitHub Actions。发布工作流仅部署 `site/`。投稿工作流读取限定名称的文件、验证格式和尺寸，将互动 HTML 作为数据保存。管理员可以在目录和作品文件中移除投稿。
 
 Cloudflare Pages 项目 `bitendo` 由 GitHub Actions 发布。推送新的 `deploy-*` 标签时，工作流检查该提交已经进入 `main`，然后将该版本的 `site/` 发布到生产环境。新投稿随下一个部署标签上线。仓库变量 `CLOUDFLARE_ACCOUNT_ID` 指定账户，仓库密钥 `CLOUDFLARE_API_TOKEN` 需要该账户的 Pages 编辑权限。

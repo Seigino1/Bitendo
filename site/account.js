@@ -4,7 +4,7 @@ async function clerkClient(){
  if(!clerkReady)clerkReady=(async()=>{
   const config=await draftConfig,issuer=new URL(config.clerkIssuer);
   const script=document.createElement('script');script.crossOrigin='anonymous';
-  script.dataset.clerkPublishableKey='pk_test_'+btoa(issuer.host+'$').replace(/=+$/,'');
+  script.dataset.clerkPublishableKey=config.clerkPublishableKey;
   script.src=issuer.origin+'/npm/@clerk/clerk-js@6.50.2/dist/clerk.browser.js';
   await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=()=>reject(Error('登录服务未能加载。'));document.head.append(script);});
   await window.Clerk.load();return window.Clerk;
