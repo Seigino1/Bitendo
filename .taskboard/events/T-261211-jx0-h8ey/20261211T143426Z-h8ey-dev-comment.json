@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "transaction_id": "h8ey-dev-comment",
+  "task_id": "T-261211-jx0-h8ey",
+  "operation": "task_comment",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:s46cc18f0392e38390a28",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "s46cc18f0392e38390a28"
+  },
+  "occurred_at": "2026-12-11T22:34:26+08:00",
+  "note": "添加评论",
+  "before_version": 3,
+  "after_version": 4,
+  "changes": {},
+  "body": "GitHub 已实际登录并返回 MCP 草稿。认领后公开访问 404，作者确认发布成功。四项自动化测试通过，包括两个签名身份抢占、发布故障和回滚保护。Google 登录验收进行中。"
+}
