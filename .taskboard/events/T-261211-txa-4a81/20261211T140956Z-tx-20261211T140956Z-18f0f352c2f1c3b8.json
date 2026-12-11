@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "transaction_id": "tx-20261211T140956Z-18f0f352c2f1c3b8",
+  "task_id": "T-261211-txa-4a81",
+  "operation": "task_check_done",
+  "actor": {
+    "type": "human",
+    "id": "hyhkjiy@163.com",
+    "display_name": "james",
+    "email": "hyhkjiy@163.com"
+  },
+  "occurred_at": "2026-12-11T22:09:56+08:00",
+  "note": "勾选验收项 AC-2",
+  "before_version": 6,
+  "after_version": 7,
+  "changes": {
+    "acceptance": {
+      "before": [
+        {
+          "id": "AC-1",
+          "text": "保存前已导出或截图完整记录，核实业务记录及 DNSSEC；若有额外记录或 DNSSEC 已启用，在用户完成核对前暂停切换。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-2",
+          "text": "保存经用户确认，重新打开的 GoDaddy Nameservers 页面仅列出 gail.ns.cloudflare.com 和 milan.ns.cloudflare.com；若接手时已生效，通过重新打开同一页面核验。",
+          "evidence_required": true
+        },
+        {
+          "id": "AC-3",
+          "text": "回传真实页面截图，裁切后仅显示 bitendo.online 与这两个名称服务器。",
+          "evidence_required": true
+        }
+      ],
+      "after": [
+        {
+          "id": "AC-1",
+          "text": "保存前已导出或截图完整记录，核实业务记录及 DNSSEC；若有额外记录或 DNSSEC 已启用，在用户完成核对前暂停切换。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-2",
+          "text": "保存经用户确认，重新打开的 GoDaddy Nameservers 页面仅列出 gail.ns.cloudflare.com 和 milan.ns.cloudflare.com；若接手时已生效，通过重新打开同一页面核验。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-3",
+          "text": "回传真实页面截图，裁切后仅显示 bitendo.online 与这两个名称服务器。",
+          "evidence_required": true
+        }
+      ]
+    },
+    "review": {
+      "acceptance_id": "AC-2",
+      "result": "passed",
+      "review_version": 5,
+      "evidence": null,
+      "method": "human_confirmation"
+    }
+  }
+}
