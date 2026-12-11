@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "transaction_id": "h8ey-dev-review",
+  "task_id": "T-261211-jx0-h8ey",
+  "operation": "task_transition",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:s46cc18f0392e38390a28",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "s46cc18f0392e38390a28"
+  },
+  "occurred_at": "2026-12-11T22:36:56+08:00",
+  "note": "",
+  "before_version": 5,
+  "after_version": 6,
+  "changes": {
+    "status": {
+      "before": "in_progress",
+      "after": "in_review"
+    },
+    "ordinary_claim": {
+      "before": {
+        "claim": {
+          "task_id": "T-261211-jx0-h8ey",
+          "actor": {
+            "kind": "agent",
+            "id": "opencode:s13f6418f038bbd6855510",
+            "display_name": "james (opencode)"
+          },
+          "device_id": "046ac1bcad3a67d1852657ec00f531a1",
+          "owner_email": "hyhkjiy@163.com",
+          "epoch": "tx-20261211T142015Z-18f0f3e2e9676d78",
+          "version": 2,
+          "request_id": "begin-dev-h8ey",
+          "origin": {
+            "checkout_id": "5af6b93a3f50f64e5b6b7d07de4a28944dd7fbfb46338962f2490afb6f10e8e0",
+            "attempt_id": "79a4b2bf094dd0de782189a81798af90"
+          }
+        },
+        "revision": "db680ad1ba932b68344dc812ec56c81e16f36e6b"
+      },
+      "after": null
+    }
+  }
+}
