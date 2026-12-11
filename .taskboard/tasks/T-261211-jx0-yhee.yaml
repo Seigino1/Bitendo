@@ -1,8 +1,10 @@
 schema_version: 1
 id: T-261211-jx0-yhee
-version: 1
+version: 2
 contract_version: 1
-last_transaction_id: bitendo-v1-version-moderation-20261211
+last_transaction_id: tx-20261211T142024Z-18f0f3ecfe98c5c8
+tags:
+- mvp
 depends_on:
 - T-261211-jx0-h8ey
 title: 管理员按版本收录首页并控制作品下架与恢复
@@ -54,11 +56,9 @@ delivery:
   worktree_branch: task/t-261211-jx0-yhee
   updated_at: 2026-12-11T22:08:33+08:00
 last_actor:
-  type: agent
-  id: opencode:s159ca18f035d724e02510
-  display_name: james (opencode)
+  type: human
+  id: hyhkjiy@163.com
+  display_name: james
   email: hyhkjiy@163.com
-  client_name: opencode
-  session_id: s159ca18f035d724e02510
 created_at: 2026-12-11T22:08:33+08:00
-updated_at: 2026-12-11T22:08:33+08:00
+updated_at: 2026-12-11T22:20:24+08:00
