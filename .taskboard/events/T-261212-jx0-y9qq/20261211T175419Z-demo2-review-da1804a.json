@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "transaction_id": "demo2-review-da1804a",
+  "task_id": "T-261212-jx0-y9qq",
+  "operation": "task_transition",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:sd6e118f03c5ef528a188",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "sd6e118f03c5ef528a188"
+  },
+  "occurred_at": "2026-12-12T01:54:19+08:00",
+  "note": "样章已合入 main，私密播放器实测通过，提交评审。",
+  "before_version": 4,
+  "after_version": 5,
+  "changes": {
+    "status": {
+      "before": "in_progress",
+      "after": "in_review"
+    },
+    "ordinary_claim": {
+      "before": {
+        "claim": {
+          "task_id": "T-261212-jx0-y9qq",
+          "actor": {
+            "kind": "agent",
+            "id": "opencode:sd6e118f03c5ef528a188",
+            "display_name": "james (opencode)"
+          },
+          "device_id": "046ac1bcad3a67d1852657ec00f531a1",
+          "owner_email": "hyhkjiy@163.com",
+          "epoch": "bahoudu-proto",
+          "version": 1,
+          "request_id": "start-demo-T-261212-jx0-y9qq",
+          "origin": {
+            "checkout_id": "5af6b93a3f50f64e5b6b7d07de4a28944dd7fbfb46338962f2490afb6f10e8e0",
+            "attempt_id": "0beb79dde00ca4ac3859c855d54ccb3d"
+          }
+        },
+        "revision": "3beccd82bb8187731a1cb99c2a4f3179ea604997"
+      },
+      "after": null
+    }
+  }
+}
