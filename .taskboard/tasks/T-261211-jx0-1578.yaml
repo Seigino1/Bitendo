@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261211-jx0-1578
-version: 3
+version: 4
 contract_version: 1
-last_transaction_id: tx-20261211T142010Z-18f0f3e1bf5c4f40
+last_transaction_id: drafts1578-comment
 tags:
 - mvp
 title: 网页匿名上传离线作品并生成 24 小时私密试玩链接
@@ -53,9 +53,11 @@ delivery:
   worktree_branch: task/t-261211-jx0-1578
   updated_at: 2026-12-11T22:16:57+08:00
 last_actor:
-  type: human
-  id: hyhkjiy@163.com
-  display_name: james
+  type: agent
+  id: opencode:s13f6418f038bbd6855510
+  display_name: james (opencode)
   email: hyhkjiy@163.com
+  client_name: opencode
+  session_id: s13f6418f038bbd6855510
 created_at: 2026-12-11T22:07:38+08:00
-updated_at: 2026-12-11T22:20:10+08:00
+updated_at: 2026-12-11T22:23:30+08:00
