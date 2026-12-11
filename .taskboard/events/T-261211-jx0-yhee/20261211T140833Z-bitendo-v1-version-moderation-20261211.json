@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "transaction_id": "bitendo-v1-version-moderation-20261211",
+  "task_id": "T-261211-jx0-yhee",
+  "operation": "task_create",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:s159ca18f035d724e02510",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "s159ca18f035d724e02510"
+  },
+  "occurred_at": "2026-12-11T22:08:33+08:00",
+  "note": "创建任务",
+  "before_version": null,
+  "after_version": 1,
+  "changes": {
+    "status": {
+      "after": "todo"
+    },
+    "title": {
+      "after": "管理员按版本收录首页并控制作品下架与恢复"
+    },
+    "task_type": {
+      "after": null
+    },
+    "tags": {
+      "after": []
+    },
+    "preferred_devices": {
+      "after": []
+    },
+    "preferred_cli": {
+      "after": null
+    },
+    "preferred_model": {
+      "after": null
+    },
+    "routing_reason": {
+      "after": null
+    },
+    "depends_on": {
+      "after": [
+        "T-261211-jx0-h8ey"
+      ]
+    },
+    "description": {
+      "after": "## 现状\n\n首页按 `site/catalog.json` 展示各分区。新发布流程将公开分享与首页收录分开。\n\n## 目标\n\n管理员按看过的版本决定首页收录，并可停止或恢复整件作品的公开访问。\n\n## 范围与约束\n\n- 管理员由指定的 Clerk 用户 ID 确定，服务端核实管理权限。\n- 作者发布新版后沿用分享链接并退出首页，等待管理员复核当前版本。\n- 管理员下架后，作者可提交修订版，但只有管理员能恢复公开。访问状态覆盖分享页、沙箱、下载和历史版本，包含已缓存的地址。\n- 保留现有游戏、模型和互动展品的访问体验。\n\n## 依赖与验证条件\n\n验收需要管理员和普通作者测试身份，以及至少一件发布过两个版本的作品。"
+    },
+    "non_goals": {
+      "after": []
+    },
+    "acceptance": {
+      "after": [
+        {
+          "id": "AC-1",
+          "text": "收录第一版后从首页打开该版。发布第二版后原分享链接打开新版，作品退出首页；对第一版的过时审核不能收录新版，管理员确认第二版后首页才恢复。",
+          "evidence_required": true
+        },
+        {
+          "id": "AC-2",
+          "text": "先访问并缓存播放、下载及历史版本地址，再由管理员下架。刷新首页不再显示作品，分享页显示下架；重新请求沙箱直链、历史版本和下载地址均不再返回作品内容。",
+          "evidence_required": true
+        },
+        {
+          "id": "AC-3",
+          "text": "普通作者调用管理操作被拒绝。作者提交修订版后游客仍不能游玩；管理员解除下架后游客才可重新访问。",
+          "evidence_required": true
+        },
+        {
+          "id": "AC-4",
+          "text": "用现有目录中的游戏、模型和互动展品分别在浏览器验证：首页可发现、可打开互动、可下载对应文件。",
+          "evidence_required": true
+        }
+      ]
+    },
+    "contract_version": {
+      "after": 1
+    },
+    "priority": {
+      "after": "normal"
+    },
+    "assignee": {
+      "after": {
+        "display_name": "james (opencode)",
+        "email": "hyhkjiy@163.com"
+      }
+    },
+    "target_branch": {
+      "after": "main"
+    },
+    "worktree_policy": {
+      "after": "create"
+    },
+    "requires_git_delivery": {
+      "after": true
+    },
+    "auto_run": {
+      "after": false
+    },
+    "capability_policy": {
+      "after": null
+    }
+  }
+}
