@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261211-jx0-hjar
-version: 2
+version: 3
 contract_version: 1
-last_transaction_id: tx-20261211T142021Z-18f0f3ec43420078
+last_transaction_id: begin-dev-hjar
 tags:
 - mvp
 depends_on:
@@ -21,13 +21,13 @@ description: |-
   ## 依赖与验证条件
 
   接口开发依赖匿名草稿任务，可与网页登录开发并行。作者认领的集成验收需要网页登录发布功能可用。
-status: todo
+status: in_progress
 priority: normal
 assignee:
   display_name: james (opencode)
   email: hyhkjiy@163.com
 workspace_key: github.com/Seigino1/Bitendo
-base_commit: 38e38e8
+base_commit: 4b61242
 target_branch: main
 worktree_policy: create
 requires_git_delivery: true
@@ -40,13 +40,31 @@ acceptance:
   text: 经网页和 MCP 分别提交同一份超限或格式错误的文件，两者均拒绝创建草稿。MCP 成功上传后，游客无法通过公开入口访问该草稿；MCP 无作者发布或管理权限。
   evidence_required: true
 delivery:
-  status: pending
+  status: worktree
   worktree_branch: task/t-261211-jx0-hjar
-  updated_at: 2026-12-11T22:08:25+08:00
+  updated_at: 2026-12-11T22:25:02+08:00
+ordinary_claim:
+  claim:
+    task_id: T-261211-jx0-hjar
+    actor:
+      kind: agent
+      id: opencode:s13f6418f038bbd6855510
+      display_name: james (opencode)
+    device_id: 046ac1bcad3a67d1852657ec00f531a1
+    owner_email: hyhkjiy@163.com
+    epoch: tx-20261211T142021Z-18f0f3ec43420078
+    version: 2
+    request_id: begin-dev-hjar
+    origin:
+      checkout_id: 5af6b93a3f50f64e5b6b7d07de4a28944dd7fbfb46338962f2490afb6f10e8e0
+      attempt_id: 77b852453b6c92d83d7e64972d8ffb65
+  revision: 5ff91e19125d1545ee62967246aa07151a21ab59
 last_actor:
-  type: human
-  id: hyhkjiy@163.com
-  display_name: james
+  type: agent
+  id: opencode:s13f6418f038bbd6855510
+  display_name: james (opencode)
   email: hyhkjiy@163.com
+  client_name: opencode
+  session_id: s13f6418f038bbd6855510
 created_at: 2026-12-11T22:08:25+08:00
-updated_at: 2026-12-11T22:20:21+08:00
+updated_at: 2026-12-11T22:25:02+08:00
