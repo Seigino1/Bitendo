@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "transaction_id": "T-261211-jx0-h8ey-verify-AC-1",
+  "task_id": "T-261211-jx0-h8ey",
+  "operation": "task_check_done",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:s10ce718f039dc10290908",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "s10ce718f039dc10290908"
+  },
+  "occurred_at": "2026-12-11T22:47:03+08:00",
+  "note": "勾选验收项 AC-1",
+  "before_version": 7,
+  "after_version": 8,
+  "changes": {
+    "acceptance": {
+      "before": [
+        {
+          "id": "AC-1",
+          "text": "用 GitHub 和 Google 测试账号分别实际登录并返回原草稿。确认发布前游客无法访问，点击发布后在另一未登录浏览器立即游玩并下载；期间无需部署，首页尚未收录。",
+          "evidence_required": true
+        },
+        {
+          "id": "AC-2",
+          "text": "两个账号并发认领同一草稿，仅一个成为作者，原认领链接随即失效。另一账号不能更新、发布或下架。重复确认发布仍得到同一分享链接。",
+          "evidence_required": true
+        },
+        {
+          "id": "AC-3",
+          "text": "作者上传第二版后通过原链接仍玩到第一版。模拟新版发布失败，第一版继续可用；成功发布后同一链接打开第二版。作者主动下架后，新发起的播放和下载均不再返回作品内容。",
+          "evidence_required": true
+        }
+      ],
+      "after": [
+        {
+          "id": "AC-1",
+          "text": "用 GitHub 和 Google 测试账号分别实际登录并返回原草稿。确认发布前游客无法访问，点击发布后在另一未登录浏览器立即游玩并下载；期间无需部署，首页尚未收录。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-2",
+          "text": "两个账号并发认领同一草稿，仅一个成为作者，原认领链接随即失效。另一账号不能更新、发布或下架。重复确认发布仍得到同一分享链接。",
+          "evidence_required": true
+        },
+        {
+          "id": "AC-3",
+          "text": "作者上传第二版后通过原链接仍玩到第一版。模拟新版发布失败，第一版继续可用；成功发布后同一链接打开第二版。作者主动下架后，新发起的播放和下载均不再返回作品内容。",
+          "evidence_required": true
+        }
+      ]
+    },
+    "review": {
+      "acceptance_id": "AC-1",
+      "result": "passed",
+      "review_version": 6,
+      "evidence": {
+        "acceptance_id": "AC-1",
+        "summary": "GitHub 和 Google 两个不同 Clerk 身份均回到原草稿、认领并确认发布；发布前 404，发布后独立未登录 Chrome 游玩并下载。",
+        "command": "ego-browser nodejs (Cloudflare dev Worker, Clerk Development) and npm test",
+        "result": "GitHub 和 Google 两个不同 Clerk 身份均回到原草稿、认领并确认发布；发布前 404，发布后独立未登录 Chrome 游玩并下载。",
+        "commit": "2117a2a7e7a670de73d2213d94f0b6ee8babc0e8",
+        "observed_at": "2026-12-11T14:47:02.918Z"
+      }
+    }
+  },
+  "body": "{\"acceptance_id\":\"AC-1\",\"summary\":\"GitHub 和 Google 两个不同 Clerk 身份均回到原草稿、认领并确认发布；发布前 404，发布后独立未登录 Chrome 游玩并下载。\",\"command\":\"ego-browser nodejs (Cloudflare dev Worker, Clerk Development) and npm test\",\"result\":\"GitHub 和 Google 两个不同 Clerk 身份均回到原草稿、认领并确认发布；发布前 404，发布后独立未登录 Chrome 游玩并下载。\",\"commit\":\"2117a2a7e7a670de73d2213d94f0b6ee8babc0e8\",\"observed_at\":\"2026-12-11T14:47:02.918Z\"}"
+}
