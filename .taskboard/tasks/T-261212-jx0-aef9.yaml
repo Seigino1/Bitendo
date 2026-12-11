@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261212-jx0-aef9
-version: 2
+version: 3
 contract_version: 1
-last_transaction_id: start-T-261212-jx0-aef9
+last_transaction_id: deliver-design-aef9
 tags:
 - bahoudu
 title: 乾·九三｜暮桥关卡详设
@@ -60,4 +60,4 @@ last_actor:
   client_name: opencode
   session_id: sd6e118f03c5ef528a188
 created_at: 2026-12-12T01:10:14+08:00
-updated_at: 2026-12-12T01:29:31+08:00
+updated_at: 2026-12-12T01:32:53+08:00

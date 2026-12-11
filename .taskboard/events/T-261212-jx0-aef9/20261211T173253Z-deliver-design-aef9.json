@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "transaction_id": "deliver-design-aef9",
+  "task_id": "T-261212-jx0-aef9",
+  "operation": "task_comment",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:sd6e118f03c5ef528a188",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "sd6e118f03c5ef528a188"
+  },
+  "occurred_at": "2026-12-12T01:32:53+08:00",
+  "note": "添加评论",
+  "before_version": 2,
+  "after_version": 3,
+  "changes": {},
+  "body": "## 暮桥 · 灰盒关卡图与状态表\n\n桥头安全墩 → 第一松结 → 中墩 → 第二松结 → 云隙避风墩。暮色压低时仍能看见浅色绳头。\n\n**动作与判定**　每段先甩动散绳、再倾板。站稳墩旁交互扣结，结由开到实，桥板平落；下一段仍独立松动。允许在已扣段自由折返。\n\n**桌面走查与复位**　未扣便跨 → 桥板倾向脚外 → 拉回最近墩，已扣结保留。扣两结后踩上末墩一次点第三爻。读档从已确认安全墩继续，旧爻灯保持。\n\n**主动举灯提示**　「先看绳头，再看脚下。」\n\n**占位与成品素材**　灰盒先用与实物同位置的轮廓块、方向线和开闭两态。两态绳结、斜板和稳墩；松绳拍板与扣合声各一，静音看绳端摆幅。\n\n**结算约定**　以当前卦和爻序校验事件，首次完成后才能推进。暂停冻结机关，手动重开只清本爻临时状态。"
+}
