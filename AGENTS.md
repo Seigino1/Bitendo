@@ -16,3 +16,16 @@
 - 执行记录用 `task_comment` 写入；需要 Git 交付时，自行 merge/push 后用 `task_deliver` 登记提交；MCP 结项时核实远端，和 Worktree 策略无关。不要直接修改 `.taskboard/` YAML 或绕过 MCP 改状态。
 - 人可能同时在看板拖动或编辑；不要覆盖未确认的本地改动。
 
+## 发布到 Cloudflare Pages
+
+生产站点为 <https://bitendo.online>，对应 Cloudflare Pages 项目 `bitendo`（`bitendo.pages.dev`）。日常提交和投稿随 `main` 推送到 GitHub。需要上线时，推送一个新的 `deploy-*` 标签。GitHub Actions 工作流 `.github/workflows/cloudflare.yml` 会确认标签指向的提交已进入 `main`，然后直接上传该提交的 `site/` 静态文件。
+
+发布时先确认本地 `main` 指向要上线的提交，再选择一个未使用的标签名。以下以 `deploy-v1.2.0` 为例，主分支和标签在同一次推送中更新：
+
+```sh
+git tag deploy-v1.2.0 main
+git push --atomic origin main refs/tags/deploy-v1.2.0
+```
+
+在 GitHub Actions 中确认该标签的 `Deploy Bitendo to Cloudflare Pages` 运行成功，再通过生产域名核对首页和 `/catalog.json` 与标签版本一致。工作流从 GitHub 仓库变量 `CLOUDFLARE_ACCOUNT_ID` 和仓库密钥 `CLOUDFLARE_API_TOKEN` 读取部署凭据，令牌需要目标账户的 Pages 编辑权限。
+
