@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261212-jx0-as0n
-version: 2
+version: 3
 contract_version: 1
-last_transaction_id: start-T-261212-jx0-as0n
+last_transaction_id: deliver-design-as0n
 tags:
 - bahoudu
 title: 制定离线运行、关卡判定与像素渲染技术方案
@@ -56,4 +56,4 @@ last_actor:
   client_name: opencode
   session_id: sd6e118f03c5ef528a188
 created_at: 2026-12-12T01:09:24+08:00
-updated_at: 2026-12-12T01:30:05+08:00
+updated_at: 2026-12-12T01:35:01+08:00
