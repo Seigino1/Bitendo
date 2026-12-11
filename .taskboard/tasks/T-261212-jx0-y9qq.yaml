@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261212-jx0-y9qq
-version: 2
+version: 3
 contract_version: 1
-last_transaction_id: start-demo-T-261212-jx0-y9qq
+last_transaction_id: demo-comment-da1804a
 tags:
 - bahoudu
 depends_on:
@@ -64,4 +64,4 @@ last_actor:
   client_name: opencode
   session_id: sd6e118f03c5ef528a188
 created_at: 2026-12-12T01:12:19+08:00
-updated_at: 2026-12-12T01:51:04+08:00
+updated_at: 2026-12-12T01:53:54+08:00

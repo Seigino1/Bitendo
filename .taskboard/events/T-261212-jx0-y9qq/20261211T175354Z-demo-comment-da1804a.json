@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "transaction_id": "demo-comment-da1804a",
+  "task_id": "T-261212-jx0-y9qq",
+  "operation": "task_comment",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:sd6e118f03c5ef528a188",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "sd6e118f03c5ef528a188"
+  },
+  "occurred_at": "2026-12-12T01:53:54+08:00",
+  "note": "添加评论",
+  "before_version": 2,
+  "after_version": 3,
+  "changes": {},
+  "body": "交付 examples/bahoudu.html。Chrome 在生产私密试玩页的隔离播放器从推窗走到「渡亭 · 云桥有灯」，覆盖探雾失败、单拉桥索、暮桥失足、九四保存渡签、刷新凭签恢复及本爻重走。低径归渡后恢复同一渡签，上径触高铃也抵达九五。"
+}
