@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261212-jx0-aef9
-version: 1
+version: 2
 contract_version: 1
-last_transaction_id: bahoudu-qian-3
+last_transaction_id: start-T-261212-jx0-aef9
 tags:
 - bahoudu
 title: 乾·九三｜暮桥关卡详设
@@ -14,7 +14,7 @@ description: |-
   ## 交付
 
   标注入场视线、交互物、判定顺序、错误反馈、安全落点与前后景衔接；列出灰盒占位、美术音效需求及主动提示文案。
-status: todo
+status: in_progress
 priority: high
 assignee:
   display_name: james (opencode)
@@ -36,6 +36,22 @@ delivery:
   status: pending
   worktree_branch: task/t-261212-jx0-aef9
   updated_at: 2026-12-12T01:10:14+08:00
+ordinary_claim:
+  claim:
+    task_id: T-261212-jx0-aef9
+    actor:
+      kind: agent
+      id: opencode:sd6e118f03c5ef528a188
+      display_name: james (opencode)
+    device_id: 046ac1bcad3a67d1852657ec00f531a1
+    owner_email: hyhkjiy@163.com
+    epoch: bahoudu-qian-3
+    version: 1
+    request_id: start-T-261212-jx0-aef9
+    origin:
+      checkout_id: 5af6b93a3f50f64e5b6b7d07de4a28944dd7fbfb46338962f2490afb6f10e8e0
+      attempt_id: 059d826a7826f48f886d016fa01956aa
+  revision: 96200b2d5a7757b81293e6e9391f5e1cc408e868
 last_actor:
   type: agent
   id: opencode:sd6e118f03c5ef528a188
@@ -44,4 +60,4 @@ last_actor:
   client_name: opencode
   session_id: sd6e118f03c5ef528a188
 created_at: 2026-12-12T01:10:14+08:00
-updated_at: 2026-12-12T01:10:14+08:00
+updated_at: 2026-12-12T01:29:31+08:00
