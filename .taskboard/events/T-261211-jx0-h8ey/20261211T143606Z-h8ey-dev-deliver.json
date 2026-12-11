@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "transaction_id": "h8ey-dev-deliver",
+  "task_id": "T-261211-jx0-h8ey",
+  "operation": "delivery_update",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:s46cc18f0392e38390a28",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "s46cc18f0392e38390a28"
+  },
+  "occurred_at": "2026-12-11T22:36:06+08:00",
+  "note": "",
+  "before_version": 4,
+  "after_version": 5,
+  "changes": {
+    "delivery": {
+      "before": {
+        "status": "worktree",
+        "worktree_branch": "task/t-261211-jx0-h8ey",
+        "updated_at": "2026-12-11T22:24:48+08:00"
+      },
+      "after": {
+        "status": "pushed",
+        "worktree_branch": "task/t-261211-jx0-h8ey",
+        "merge_commit": "7b863bf0ed72019ce3c046754dd49f634aded9fb",
+        "pushed_commit": "7b863bf0ed72019ce3c046754dd49f634aded9fb",
+        "change_manifest": {
+          "base_commit": "4b61242b43ec8667317de0b0007c038af4244d7f",
+          "head_commit": "2117a2a7e7a670de73d2213d94f0b6ee8babc0e8",
+          "changed_files": [
+            {
+              "status": "M",
+              "path": "package-lock.json"
+            },
+            {
+              "status": "M",
+              "path": "package.json"
+            },
+            {
+              "status": "A",
+              "path": "site/account.js"
+            },
+            {
+              "status": "M",
+              "path": "site/app.js"
+            },
+            {
+              "status": "M",
+              "path": "site/index.html"
+            },
+            {
+              "status": "M",
+              "path": "site/upload.js"
+            },
+            {
+              "status": "M",
+              "path": "worker/drafts.js"
+            },
+            {
+              "status": "M",
+              "path": "worker/drafts.test.mjs"
+            },
+            {
+              "status": "A",
+              "path": "worker/identity.js"
+            },
+            {
+              "status": "M",
+              "path": "wrangler.jsonc"
+            }
+          ],
+          "ignored_build_cache": [
+            "node_modules/"
+          ],
+          "unattributed_paths": [
+            {
+              "path": ".wrangler/",
+              "reason": "被 Git 忽略且不在构建缓存白名单内；未计入业务交付"
+            }
+          ],
+          "commits": [
+            {
+              "oid": "2117a2a7e7a670de73d2213d94f0b6ee8babc0e8",
+              "subject": "Claim drafts with Clerk and publish ready versions at stable links"
+            }
+          ]
+        },
+        "updated_at": "2026-12-11T22:36:06+08:00"
+      }
+    }
+  }
+}
