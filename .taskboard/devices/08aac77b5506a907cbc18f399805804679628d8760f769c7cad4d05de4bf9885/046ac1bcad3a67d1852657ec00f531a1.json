@@ -107,7 +107,7 @@
         ]
       },
       "opencode": {
-        "default_model": "google-ai-plan/gemini-4-neon",
+        "default_model": "magpie/codex/gpt-6.2-astra",
         "available_models": [
           "google-ai-plan/gemini-4-neon",
           "magpie/bifrost/ark/deepseek-v4-1-flash-261017",
@@ -119,5 +119,5 @@
       }
     }
   },
-  "updated": "2026-12-11T14:19:32.470183+00:00"
+  "updated": "2026-12-11T14:19:35.278895+00:00"
 }
