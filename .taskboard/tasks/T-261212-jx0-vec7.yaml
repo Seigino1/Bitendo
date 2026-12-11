@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261212-jx0-vec7
-version: 3
+version: 4
 contract_version: 1
-last_transaction_id: deliver-design-vec7
+last_transaction_id: review-design-vec7
 tags:
 - bahoudu
 title: 乾·九四｜云隙关卡详设
@@ -14,7 +14,7 @@ description: |-
   ## 交付
 
   标注入场视线、交互物、判定顺序、错误反馈、安全落点与前后景衔接；列出灰盒占位、美术音效需求及主动提示文案。
-status: in_progress
+status: in_review
 priority: high
 assignee:
   display_name: james (opencode)
@@ -36,22 +36,6 @@ delivery:
   status: pending
   worktree_branch: task/t-261212-jx0-vec7
   updated_at: 2026-12-12T01:10:22+08:00
-ordinary_claim:
-  claim:
-    task_id: T-261212-jx0-vec7
-    actor:
-      kind: agent
-      id: opencode:sd6e118f03c5ef528a188
-      display_name: james (opencode)
-    device_id: 046ac1bcad3a67d1852657ec00f531a1
-    owner_email: hyhkjiy@163.com
-    epoch: bahoudu-qian-4
-    version: 1
-    request_id: start-T-261212-jx0-vec7
-    origin:
-      checkout_id: 5af6b93a3f50f64e5b6b7d07de4a28944dd7fbfb46338962f2490afb6f10e8e0
-      attempt_id: 9510bd836161daa627253a581c32dff2
-  revision: d975ed2e13f8d1c315b84b11cdcf364e3a8b96e3
 last_actor:
   type: agent
   id: opencode:sd6e118f03c5ef528a188
@@ -60,4 +44,4 @@ last_actor:
   client_name: opencode
   session_id: sd6e118f03c5ef528a188
 created_at: 2026-12-12T01:10:22+08:00
-updated_at: 2026-12-12T01:33:00+08:00
+updated_at: 2026-12-12T01:37:13+08:00

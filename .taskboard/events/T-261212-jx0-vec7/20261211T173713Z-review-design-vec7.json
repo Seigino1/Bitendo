@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "transaction_id": "review-design-vec7",
+  "task_id": "T-261212-jx0-vec7",
+  "operation": "task_transition",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:sd6e118f03c5ef528a188",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "sd6e118f03c5ef528a188"
+  },
+  "occurred_at": "2026-12-12T01:37:13+08:00",
+  "note": "设计交付全文已记录在本卡评论，可按本卡标准审阅。",
+  "before_version": 3,
+  "after_version": 4,
+  "changes": {
+    "status": {
+      "before": "in_progress",
+      "after": "in_review"
+    },
+    "ordinary_claim": {
+      "before": {
+        "claim": {
+          "task_id": "T-261212-jx0-vec7",
+          "actor": {
+            "kind": "agent",
+            "id": "opencode:sd6e118f03c5ef528a188",
+            "display_name": "james (opencode)"
+          },
+          "device_id": "046ac1bcad3a67d1852657ec00f531a1",
+          "owner_email": "hyhkjiy@163.com",
+          "epoch": "bahoudu-qian-4",
+          "version": 1,
+          "request_id": "start-T-261212-jx0-vec7",
+          "origin": {
+            "checkout_id": "5af6b93a3f50f64e5b6b7d07de4a28944dd7fbfb46338962f2490afb6f10e8e0",
+            "attempt_id": "9510bd836161daa627253a581c32dff2"
+          }
+        },
+        "revision": "d975ed2e13f8d1c315b84b11cdcf364e3a8b96e3"
+      },
+      "after": null
+    }
+  }
+}
