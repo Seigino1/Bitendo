@@ -1,5 +1,14 @@
 [
   {
+    "id": "community-1",
+    "author": "Seigino1",
+    "cover": "works/community-1.png",
+    "category": "models",
+    "title": "掌上终端 · 五层切片",
+    "description": "互动展品《掌上剖面》的五层原始切片，可独立旋转查看，也可下载到自己的项目中使用。",
+    "layers": 5
+  },
+  {
     "id": "tide",
     "title": "潮汐来信",
     "category": "games",
