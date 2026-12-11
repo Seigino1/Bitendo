@@ -1,0 +1,61 @@
+schema_version: 1
+id: T-261211-jx0-1578
+version: 1
+contract_version: 1
+last_transaction_id: bitendo-v1-private-upload-20261211
+title: 网页匿名上传离线作品并生成 24 小时私密试玩链接
+description: |-
+  ## 现状
+
+  `site/upload.js` 在本地预览后生成 GitHub Issue 投稿包。`site/app.js` 的 `openWork()` 已用于预览和正式播放。
+
+  ## 目标
+
+  让未登录的作者上传离线游戏、互动展示或 PNG 切片模型，通过私密链接在另一浏览器试玩。网页和后续 MCP 共用服务端草稿接口。
+
+  ## 范围与约束
+
+  - 服务端按实际文件验证类型、大小、切片和封面，沿用 `tools/import_work.py` 的有效限制。作品上限 8 MiB，PNG 封面上限 1 MiB。
+  - 限制匿名上传频率和总量，清理过期未认领文件。认领前由持有私密链接的人访问，链接与公开作品 ID 分开。
+  - 自包含 HTML 在独立沙箱域名运行，预览与正式播放共用隔离策略。元数据作为文本展示，保留 PNG 模型交互。
+
+  ## 依赖与验证条件
+
+  真实浏览器验收需要测试存储和独立沙箱域名。
+status: todo
+priority: high
+assignee:
+  display_name: james (opencode)
+  email: hyhkjiy@163.com
+workspace_key: github.com/Seigino1/Bitendo
+base_commit: 38e38e8
+target_branch: main
+worktree_policy: create
+requires_git_delivery: true
+branch: task/t-261211-jx0-1578
+acceptance:
+- id: AC-1
+  text: 匿名分别上传离线游戏、互动展示、PNG 模型，在第二个浏览器通过私密链接试玩或旋转模型。公开目录不列出草稿，单凭作品 ID 无法读取。
+  evidence_required: true
+- id: AC-2
+  text: 浏览器中验证游戏交互可用，作品不能读取主站会话，外部资源请求受阻，元数据中的标记显示为文本。直接访问沙箱内容地址仍有访问控制和执行隔离。
+  evidence_required: true
+- id: AC-3
+  text: 分别提交超限文件、无效 PNG 和层数不匹配的模型，服务端拒绝且不产生可访问草稿。达到配置的频率或总量限制后再上传，无法继续占用存储。
+  evidence_required: true
+- id: AC-4
+  text: 用可控时钟跨过 24 小时后，未认领链接失效。运行清理后查验存储，对应草稿文件已删除。
+  evidence_required: true
+delivery:
+  status: pending
+  worktree_branch: task/t-261211-jx0-1578
+  updated_at: 2026-12-11T22:07:38+08:00
+last_actor:
+  type: agent
+  id: opencode:s159ca18f035d724e02510
+  display_name: james (opencode)
+  email: hyhkjiy@163.com
+  client_name: opencode
+  session_id: s159ca18f035d724e02510
+created_at: 2026-12-11T22:07:38+08:00
+updated_at: 2026-12-11T22:07:38+08:00
