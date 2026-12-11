@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "transaction_id": "bahoudu-qian-2",
+  "task_id": "T-261212-jx0-5aer",
+  "operation": "task_create",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:sd6e118f03c5ef528a188",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "sd6e118f03c5ef528a188"
+  },
+  "occurred_at": "2026-12-12T01:10:07+08:00",
+  "note": "创建任务",
+  "before_version": null,
+  "after_version": 1,
+  "changes": {
+    "status": {
+      "after": "todo"
+    },
+    "title": {
+      "after": "乾·九二｜云田关卡详设"
+    },
+    "task_type": {
+      "after": null
+    },
+    "tags": {
+      "after": [
+        "bahoudu"
+      ]
+    },
+    "preferred_devices": {
+      "after": []
+    },
+    "preferred_cli": {
+      "after": null
+    },
+    "preferred_model": {
+      "after": null
+    },
+    "routing_reason": {
+      "after": null
+    },
+    "depends_on": {
+      "after": []
+    },
+    "description": {
+      "after": "## 目标\n\n把「见龙在田」转成苍穹高原第2段的可实施关卡图。环境线索为独自拉索只抬起半桥。核心行为为向老人搭手，两端同时拉平桥面。\n\n## 交付\n\n标注入场视线、交互物、判定顺序、错误反馈、安全落点与前后景衔接；列出灰盒占位、美术音效需求及主动提示文案。"
+    },
+    "non_goals": {
+      "after": []
+    },
+    "acceptance": {
+      "after": [
+        {
+          "id": "AC-1",
+          "text": "沿图演练「向老人搭手，两端同时拉平桥面」，标明触发前后状态、爻灯变化和唯一结算点。",
+          "evidence_required": true
+        },
+        {
+          "id": "AC-2",
+          "text": "从「独自拉索只抬起半桥」推导错误尝试，记录反馈、复位和静音提示；重试仍可通关且保留已亮爻。",
+          "evidence_required": true
+        }
+      ]
+    },
+    "contract_version": {
+      "after": 1
+    },
+    "priority": {
+      "after": "high"
+    },
+    "assignee": {
+      "after": {
+        "display_name": "james (opencode)",
+        "email": "hyhkjiy@163.com"
+      }
+    },
+    "target_branch": {
+      "after": "main"
+    },
+    "worktree_policy": {
+      "after": "create"
+    },
+    "requires_git_delivery": {
+      "after": false
+    },
+    "auto_run": {
+      "after": false
+    },
+    "capability_policy": {
+      "after": null
+    }
+  }
+}
