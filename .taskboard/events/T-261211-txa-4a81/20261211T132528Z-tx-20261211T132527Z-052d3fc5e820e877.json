@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "transaction_id": "tx-20261211T132527Z-052d3fc5e820e877",
+  "task_id": "T-261211-txa-4a81",
+  "operation": "task_transition",
+  "actor": {
+    "type": "human",
+    "id": "hyhkjiy@163.com",
+    "display_name": "james",
+    "email": "hyhkjiy@163.com"
+  },
+  "occurred_at": "2026-12-11T21:25:28+08:00",
+  "note": "从看板拖动移入待验收",
+  "before_version": 4,
+  "after_version": 5,
+  "changes": {
+    "status": {
+      "before": "in_progress",
+      "after": "in_review"
+    },
+    "desktop_transition": {
+      "worktree_preparation_failed": false,
+      "completion": null
+    },
+    "runtime": {
+      "before": {
+        "schema_version": 1,
+        "active_run_id": "orchestrator-b36c74fb58954cda282dd13df975c964",
+        "runs": [
+          {
+            "run_id": "orchestrator-b36c74fb58954cda282dd13df975c964",
+            "relation": "initial",
+            "phase": "running",
+            "contract_version": 1,
+            "claimant": {
+              "actor_id": "codex:orchestrator-b36c74fb58954cda282dd13df975c964"
+            },
+            "created_at": "2026-12-11T18:07:09+08:00"
+          }
+        ],
+        "version": 4
+      },
+      "after": {
+        "schema_version": 1,
+        "runs": [
+          {
+            "run_id": "orchestrator-b36c74fb58954cda282dd13df975c964",
+            "relation": "initial",
+            "phase": "submitted_for_review",
+            "contract_version": 1,
+            "claimant": {
+              "actor_id": "codex:orchestrator-b36c74fb58954cda282dd13df975c964"
+            },
+            "result": {
+              "outcome": "submitted_for_review",
+              "at": "2026-12-11T21:25:28+08:00",
+              "detail": "任务已提交待验收"
+            },
+            "created_at": "2026-12-11T18:07:09+08:00",
+            "ended_at": "2026-12-11T21:25:28+08:00"
+          }
+        ],
+        "version": 5
+      }
+    }
+  }
+}

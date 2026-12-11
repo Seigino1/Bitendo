@@ -1,15 +1,15 @@
 schema_version: 1
 id: T-261211-txa-4a81
-version: 4
+version: 5
 contract_version: 1
-last_transaction_id: bind-a6da138c29a9ec9a12d5bc5ab7689bef
+last_transaction_id: tx-20261211T132527Z-052d3fc5e820e877
 title: 将 bitendo.online 的名称服务器切换到 Cloudflare 并回传 GoDaddy 截图
 description: |-
   在 https://dcc.godaddy.com/control/portfolio 打开 bitendo.online。域名继续在 GoDaddy 续费，Cloudflare 端已配置好。
   已在本机导出完整区域到 ~/Downloads/bitendo.online.txt。GoDaddy 面板根域 A 显示 WebsiteBuilder Site，解析结果为 13.248.243.5 和 76.223.105.230。CNAME www 指向 bitendo.online，CNAME _domainconnect 指向 _domainconnect.gd.domaincontrol.com，TXT _dmarc 为 `v=DMARC1; p=quarantine; adkim=r; aspf=r; rua=mailto:dmarc_rua@onsecureserver.net;`。另有两条系统 NS 及一条 SOA。DNSSEC 面板显示 Turn On DNSSEC。
   从 DNS → Nameservers 接续。旧委派为 ns65.domaincontrol.com、ns66.domaincontrol.com。上一次打开的自定义表单已填写，尚未保存。若会话已变化，复核当前全部记录和 DNSSEC。发现额外或不匹配的记录时发给用户补齐，若 DNSSEC 已启用则先发状态给用户核对。若已经是目标委派，直接核验并截图。
   选择自定义名称服务器，只填 gail.ns.cloudflare.com 和 milan.ns.cloudflare.com，每行一条。提交时请用户确认将该域名委派给这两台服务器，确认后保存，并按 GoDaddy 提示完成验证。重新打开 Nameservers 后仅回传域名和两条名称服务器的截图。此任务限定为 GoDaddy 配置，无需改代码、修改续费、解锁、转移或购买服务。
-status: in_progress
+status: in_review
 priority: normal
 assignee:
   display_name: SeigiKon (codex-mcp-client)
@@ -41,23 +41,24 @@ managed_execution:
   fence_credential_digest: ce4a0d48d194f7e738be63ba0f53e5e23787b5262f9c0928af6c1142258ac153
 runtime:
   schema_version: 1
-  active_run_id: orchestrator-b36c74fb58954cda282dd13df975c964
   runs:
   - run_id: orchestrator-b36c74fb58954cda282dd13df975c964
     relation: initial
-    phase: running
+    phase: submitted_for_review
     contract_version: 1
     claimant:
       actor_id: codex:orchestrator-b36c74fb58954cda282dd13df975c964
+    result:
+      outcome: submitted_for_review
+      at: 2026-12-11T21:25:28+08:00
+      detail: 任务已提交待验收
     created_at: 2026-12-11T18:07:09+08:00
-  version: 4
+    ended_at: 2026-12-11T21:25:28+08:00
+  version: 5
 last_actor:
-  type: agent
-  id: codex:orchestrator-b36c74fb58954cda282dd13df975c964
-  display_name: SeigiKon (codex)
-  email: 175933640+Seigino1@users.noreply.github.com
-  client_name: codex
-  session_id: orchestrator-b36c74fb58954cda282dd13df975c964
-  execution_id: orchestrator-b36c74fb58954cda282dd13df975c964
+  type: human
+  id: hyhkjiy@163.com
+  display_name: james
+  email: hyhkjiy@163.com
 created_at: 2026-12-11T17:28:58+08:00
-updated_at: 2026-12-11T18:07:48+08:00
+updated_at: 2026-12-11T21:25:28+08:00
