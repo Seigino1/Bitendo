@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "transaction_id": "T-261211-jx0-yhee-verify-AC-4",
+  "task_id": "T-261211-jx0-yhee",
+  "operation": "task_check_done",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:s10ce718f039dc10290908",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "s10ce718f039dc10290908"
+  },
+  "occurred_at": "2026-12-11T22:48:38+08:00",
+  "note": "勾选验收项 AC-4",
+  "before_version": 9,
+  "after_version": 10,
+  "changes": {
+    "acceptance": {
+      "before": [
+        {
+          "id": "AC-1",
+          "text": "收录第一版后从首页打开该版。发布第二版后原分享链接打开新版，作品退出首页；对第一版的过时审核不能收录新版，管理员确认第二版后首页才恢复。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-2",
+          "text": "先访问并缓存播放、下载及历史版本地址，再由管理员下架。刷新首页不再显示作品，分享页显示下架；重新请求沙箱直链、历史版本和下载地址均不再返回作品内容。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-3",
+          "text": "普通作者调用管理操作被拒绝。作者提交修订版后游客仍不能游玩；管理员解除下架后游客才可重新访问。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-4",
+          "text": "用现有目录中的游戏、模型和互动展品分别在浏览器验证：首页可发现、可打开互动、可下载对应文件。",
+          "evidence_required": true
+        }
+      ],
+      "after": [
+        {
+          "id": "AC-1",
+          "text": "收录第一版后从首页打开该版。发布第二版后原分享链接打开新版，作品退出首页；对第一版的过时审核不能收录新版，管理员确认第二版后首页才恢复。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-2",
+          "text": "先访问并缓存播放、下载及历史版本地址，再由管理员下架。刷新首页不再显示作品，分享页显示下架；重新请求沙箱直链、历史版本和下载地址均不再返回作品内容。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-3",
+          "text": "普通作者调用管理操作被拒绝。作者提交修订版后游客仍不能游玩；管理员解除下架后游客才可重新访问。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-4",
+          "text": "用现有目录中的游戏、模型和互动展品分别在浏览器验证：首页可发现、可打开互动、可下载对应文件。",
+          "evidence_required": true,
+          "checked": true
+        }
+      ]
+    },
+    "review": {
+      "acceptance_id": "AC-4",
+      "result": "passed",
+      "review_version": 6,
+      "evidence": {
+        "acceptance_id": "AC-4",
+        "summary": "独立 Chrome 从首页分区打开《潮汐来信》《掌上终端 · 五层切片》《掌上剖面》并互动，检查下载文件类型与内容。",
+        "command": "[sensitive line omitted]",
+        "result": "独立 Chrome 从首页分区打开《潮汐来信》《掌上终端 · 五层切片》《掌上剖面》并互动，检查下载文件类型与内容。",
+        "commit": "2d2e40f6b57d96714317b5b6236bf4338d6c3c24",
+        "observed_at": "2026-12-11T14:48:38.068Z"
+      }
+    }
+  },
+  "body": "{\"acceptance_id\":\"AC-4\",\"summary\":\"独立 Chrome 从首页分区打开《潮汐来信》《掌上终端 · 五层切片》《掌上剖面》并互动，检查下载文件类型与内容。\",\"command\":\"[sensitive line omitted]\",\"result\":\"独立 Chrome 从首页分区打开《潮汐来信》《掌上终端 · 五层切片》《掌上剖面》并互动，检查下载文件类型与内容。\",\"commit\":\"2d2e40f6b57d96714317b5b6236bf4338d6c3c24\",\"observed_at\":\"2026-12-11T14:48:38.068Z\"}"
+}
