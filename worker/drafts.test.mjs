@@ -3,6 +3,8 @@ import {readFile} from 'node:fs/promises';
 import {DatabaseSync} from 'node:sqlite';
 import {registerHooks} from 'node:module';
 import test from 'node:test';
+import {createServer} from 'node:http';
+import {exportJWK,generateKeyPair,SignJWT} from 'jose';
 
 registerHooks({resolve(specifier,context,next) {
   if (specifier === 'cloudflare:workers') return {shortCircuit:true,url:'data:text/javascript,export class DurableObject { constructor(ctx,env){this.ctx=ctx;this.env=env} }'};
@@ -14,10 +16,10 @@ const origin='https://test.example';
 export function fixture() {
   const db=new DatabaseSync(':memory:'),files=new Map();
   const env={SITE_ORIGIN:origin,SANDBOX_ORIGIN:'https://player.example',MAX_STORED_BYTES:'100000',HOURLY_UPLOADS:'12',FILES:{
-    put:(id,data)=>files.set(id,data),delete:id=>files.delete(id),get:(id,{range})=>({body:files.get(id).slice(range.offset,range.offset+range.length)})
+    put:(id,data)=>files.set(id,data),head:id=>files.has(id),delete:id=>files.delete(id),get:(id,{range})=>({body:files.get(id).slice(range.offset,range.offset+range.length)})
   }};
   const sql={exec(query,...args){if(query.includes(';')){db.exec(query);return;} const rows=db.prepare(query).all(...args);return {toArray:()=>rows};}};
-  const ledger=new DraftLedger({storage:{sql,setAlarm:async()=>{}}},env);env.LEDGER={getByName:()=>ledger};
+  const ledger=new DraftLedger({storage:{sql,setAlarm:async()=>{},transactionSync:fn=>{db.exec('BEGIN');try{const value=fn();db.exec('COMMIT');return value;}catch(e){db.exec('ROLLBACK');throw e;}}}},env);env.LEDGER={getByName:()=>ledger};
   const request=(path,options)=>worker.fetch(new Request(origin+path,options),env);
   async function upload(file='<html>game', fields={}) {
     const form=new FormData();
@@ -35,6 +37,39 @@ test('invalid input is rejected without storing files; both quotas hold',async()
   assert.equal(f.files.size,0);f.env.MAX_STORED_BYTES='10';
   assert.equal((await f.upload()).status,201);assert.equal((await f.upload()).status,429);
   f.env.MAX_STORED_BYTES='100000';f.env.HOURLY_UPLOADS='6';assert.equal((await f.upload()).status,429);assert.equal(f.files.size,1);
+});
+test('only one author claims; publication swaps the reviewed version atomically',async()=>{
+  const f=fixture();async function draft(content){const {url}=await(await f.upload(content)).json();const hash=Buffer.from(await crypto.subtle.digest('SHA-256',Buffer.from(url.split('=')[1]))).toString('hex');return hash;}
+  const first=await draft('<html>first');const [id,other]=await Promise.all(['alice','bob'].map(async owner=>f.ledger.claim(first,owner,null)));
+  assert.ok(id);assert.equal(other,null);assert.equal(f.ledger.lookup(first),null);assert.equal(f.ledger.version(id,null),null);
+  const v1=f.ledger.version(id,'alice').id;assert.equal(f.ledger.publish(id,'bob',v1),false);assert.equal(f.ledger.withdraw(id,'bob'),false);
+  assert.ok(f.ledger.publish(id,'alice',v1));assert.ok(f.ledger.publish(id,'alice',v1));
+  const second=await draft('<html>second');assert.equal(f.ledger.claim(second,'bob',id),null);assert.equal(f.ledger.claim(second,'alice',id),id);
+  const v2=f.ledger.version(id,'alice').id;assert.equal(f.ledger.publish(id,'alice',v1),false);assert.equal(f.ledger.version(id,null).id,v1);
+  assert.ok(f.ledger.publish(id,'alice',v2));assert.equal(f.ledger.version(id,null).id,v2);assert.ok(f.ledger.withdraw(id,'alice'));assert.equal(f.ledger.version(id,null),null);
+});
+test('signed sessions compete to claim; a failed storage check preserves the public version',async()=>{
+ const f=fixture(),keys=await generateKeyPair('RS256'),key=await exportJWK(keys.publicKey);
+ const jwks=createServer((_,res)=>res.end(JSON.stringify({keys:[{...key,kid:'test'}]})));
+ await new Promise(resolve=>jwks.listen(0,'127.0.0.1',resolve));
+ try{
+  f.env.CLERK_ISSUER='http://127.0.0.1:'+jwks.address().port;
+  async function jwt(user,azp=origin){return new SignJWT({sid:'session',azp}).setSubject('user_'+user).setIssuedAt().setExpirationTime('5m').setIssuer(f.env.CLERK_ISSUER).setProtectedHeader({alg:'RS256',kid:'test'}).sign(keys.privateKey);}
+  const sessions=await Promise.all(['one','two'].map(name=>jwt(name)));
+  const call=(path,token,data)=>f.request('/api/works'+path,{method:data?'POST':'GET',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:data?JSON.stringify(data):undefined});
+  async function token(body){return (await (await f.upload(body)).json()).url.split('=')[1];}
+  const first=await token('<html>one');assert.equal((await call('/claim',await jwt('one','https://other.example'),{token:first})).status,401);
+  const claims=await Promise.all(sessions.map(s=>call('/claim',s,{token:first})));assert.deepEqual(claims.map(r=>r.status).sort(),[200,409]);
+  const winner=claims.findIndex(r=>r.ok),owner=sessions[winner],other=sessions[1-winner];const {id}=await claims[winner].json();
+  const path='/'+id;const revision=async()=>(await (await call(path+'/manage',owner)).json()).revision;
+  const v1=await revision();assert.equal((await call(path,other)).status,404);
+  assert.equal((await call(path+'/publish',other,{revision:v1})).status,403);assert.equal((await call(path+'/withdraw',other,{})).status,403);
+  const publish=rev=>call(path+'/publish',owner,{revision:rev});const link=(await (await publish(v1)).json()).url;assert.equal((await (await publish(v1)).json()).url,link);
+  const second=await token('<html>two');assert.equal((await call(path+'/claim',other,{token:second})).status,409);assert.ok((await call(path+'/claim',owner,{token:second})).ok);
+  const v2=await revision(),head=f.env.FILES.head;f.env.FILES.head=()=>null;assert.equal((await publish(v2)).status,409);assert.equal(await (await call(path+'/file',other)).text(),'<html>one');
+  f.env.FILES.head=head;assert.equal((await (await publish(v2)).json()).url,link);assert.equal(await (await call(path+'/file',other)).text(),'<html>two');
+  assert.ok((await call(path+'/withdraw',owner,{})).ok);assert.equal((await call(path+'/file',other)).status,404);
+ }finally{await new Promise(resolve=>jwks.close(resolve));}
 });
 test('private access and physical cleanup at the 24 hour boundary',async t=>{
   t.mock.timers.enable({apis:['Date'],now:Date.UTC(2026,1,1)});

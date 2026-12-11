@@ -4,7 +4,7 @@ function uploadKind(){
  const model=fields.category.value==='models';el('layerRow').hidden=!model;fields.layers.disabled=!model;fields.file.accept=model?'image/png':'.html,.htm';
  el('fileLabel').textContent=model?'横排透明 PNG 切片条（最大 8 MiB）':fields.category.value==='games'?'单文件 HTML 游戏（最大 8 MiB）':'单文件 HTML 互动 3D 展示（最大 8 MiB）';
 }
-el('upload').onclick=()=>{fields.category.value=category();uploadKind();el('handoff').replaceChildren();el('publish').showModal();};
+el('upload').onclick=()=>{delete form.dataset.update;fields.category.value=category();uploadKind();el('handoff').replaceChildren();el('publish').showModal();};
 fields.category.onchange=uploadKind;form.oninput=()=>el('handoff').replaceChildren();
 async function png(file,layers){
  const image=await createImageBitmap(file);
@@ -41,6 +41,7 @@ form.onsubmit=async e=>{e.preventDefault();const out=el('handoff');out.textConte
  await readForm();const data=new FormData(form);
  if(!fields.cover.files.length)data.delete('cover');
  const result=await (await draftRequest('',{method:'POST',body:data})).json();
+ if(form.dataset.update){const id=form.dataset.update;await workRequest('/'+id+'/claim',{privateAccess:true,body:{token:new URL(result.url).hash.slice(7)}});el('publish').close();if(location.hash==='#manage='+id)await route();else location.hash='manage='+id;return;}
  const link=node('a','打开私密试玩');link.href=result.url;link.target='_blank';link.rel='noopener noreferrer';
  const address=document.createElement('input');address.readOnly=true;address.value=result.url;address.setAttribute('aria-label','私密试玩链接');address.onclick=()=>address.select();
  out.replaceChildren(node('p','复制链接即可在其他浏览器试玩，有效期 24 小时。'),address,link);return;

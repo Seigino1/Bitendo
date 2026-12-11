@@ -55,6 +55,7 @@ function encode64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.f
 function bytes64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
 async function getBytes(work){
  if(work.bytes)return work.bytes;
+ if(work.revision){const response=await workRequest('/'+work.id+'/'+(work.manage?'preview':'file')+'?version='+work.revision,{privateAccess:work.manage});return new Uint8Array(await response.arrayBuffer());}
  if(work.draftToken){const response=await draftRequest('/file',{headers:{Authorization:'Bearer '+work.draftToken}});return new Uint8Array(await response.arrayBuffer());}
  const response=await fetch('works/'+encodeURIComponent(work.id)+'.json');if(!response.ok)throw Error('读取作品失败，请刷新重试。');
  return bytes64((await response.json()).data);
@@ -63,7 +64,7 @@ function downloadBlob(blob,name){
  const url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 async function downloadWork(work){
- try{const data=activeWork===work&&loaded?loaded:await getBytes(work),model=work.category==='models';
+ try{const data=activeWork===work&&loaded&&!work.revision&&!work.draftToken?loaded:await getBytes(work),model=work.category==='models';
  downloadBlob(new Blob([data],{type:model?'image/png':'text/html'}),work.title+(model?'-'+work.layers+'层.png':'.html'));}
  catch(e){el('notice').textContent=e.message;}
 }
@@ -89,7 +90,8 @@ function showModel(data,count,token){
 async function openWork(work){
  const token=++session;activeWork=work;loaded=null;el('save').disabled=true;el('viewTitle').textContent=work.title;el('viewType').textContent=sections[work.category].label+' / '+work.author;
  el('viewDesc').textContent=work.description;el('stage').textContent='正在载入…';if(!el('viewer').open)el('viewer').showModal();
- try{const data=await getBytes(work);if(token!==session)return;loaded=data;el('save').disabled=false;
+  ownerControls(work);
+  try{const data=await getBytes(work);if(token!==session)return;loaded=data;el('save').disabled=false;
  if(work.category==='models')showModel(data,work.layers,token);
  else{
  const frame=node('iframe');frame.title=work.title;frame.setAttribute('sandbox','allow-scripts');frame.referrerPolicy='no-referrer';
@@ -103,7 +105,11 @@ el('viewer').onclose=()=>{session++;activeWork=null;loaded=null;el('stage').repl
 el('save').onclick=()=>activeWork&&downloadWork(activeWork);
 for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close();
 async function route(){
- render();const hash=location.hash;
+ render();const hash=location.hash;el('notice').textContent='';
+ if(el('viewer').open){const closed=new Promise(resolve=>el('viewer').addEventListener('close',resolve,{once:true}));el('viewer').close();await closed;}
+ if(hash==='#mine'){try{await listMine();}catch(e){el('notice').textContent=e.message;}return;}
+ const shared=hash.match(/^#(work|manage)=([0-9a-f-]{36})$/);
+ if(shared){const manage=shared[1]==='manage';try{const work=await (await workRequest('/'+shared[2]+(manage?'/manage':''),{privateAccess:manage})).json();if(location.hash===hash)await openWork({...work,manage,author:manage?'我的作品':'分享作品'});}catch(e){el('notice').textContent=e.message;}return;}
  if(!hash.startsWith('#draft='))return;
  const draftToken=hash.slice(7);
  try{const response=await draftRequest('/current',{headers:{Authorization:'Bearer '+draftToken}});
@@ -111,4 +117,5 @@ async function route(){
  }catch(error){if(location.hash===hash)el('notice').textContent=error.message;}
 }
 onhashchange=route;route();
-(async()=>{try{const response=await fetch('catalog.json',{cache:'no-cache'});if(!response.ok)throw Error();catalog=await response.json();ready=true;render();}catch{el('notice').textContent='作品目录载入失败，请刷新页面重试。';}})();
+(async()=>{try{const response=await fetch('catalog.json',{cache:'no-cache'});if(!response.ok)throw Error();catalog=await response.json();ready=true;if(location.hash!=='#mine')render();}catch{el('notice').textContent='作品目录载入失败，请刷新页面重试。';}})();
+draftConfig.then(config=>{if(config?.clerkIssuer){const mine=node('a','我的作品');mine.href='#mine';document.querySelector('nav').append(mine);}}).catch(()=>{});
