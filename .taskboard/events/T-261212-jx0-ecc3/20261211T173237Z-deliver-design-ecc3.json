@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "transaction_id": "deliver-design-ecc3",
+  "task_id": "T-261212-jx0-ecc3",
+  "operation": "task_comment",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:sd6e118f03c5ef528a188",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "sd6e118f03c5ef528a188"
+  },
+  "occurred_at": "2026-12-12T01:32:37+08:00",
+  "note": "添加评论",
+  "before_version": 2,
+  "after_version": 3,
+  "changes": {},
+  "body": "## 雾谷 · 灰盒关卡图与状态表\n\n缆绳落下 → 避风石凹面（存档）→ 草梢 → 三阶石路。出口藏在草后，开场镜头同时框住石与草。\n\n**动作与判定**　石外移动使雾涌回；走进凹面松开方向键，草先从弯到直，再露出第一阶。草未直时离开只打断这一轮。阶露出后锁住雾退状态，允许慢走或停留。\n\n**桌面走查与复位**　硬闯 → 雾纹逆流、鞋印消失 → 送回石旁；重走凹面，待草直踏上末阶才点第一爻。读档回石旁，桥仍在远处。\n\n**主动举灯提示**　「草比你先等到了路。」\n\n**占位与成品素材**　灰盒先用与实物同位置的轮廓块、方向线和开闭两态。避风石、两态草、三阶、两层雾；风声由闷转通，静音看草尖和鞋印。\n\n**结算约定**　以当前卦和爻序校验事件，首次完成后才能推进。暂停冻结机关，手动重开只清本爻临时状态。"
+}
