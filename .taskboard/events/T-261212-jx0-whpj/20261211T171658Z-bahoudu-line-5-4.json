@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "transaction_id": "bahoudu-line-5-4",
+  "task_id": "T-261212-jx0-whpj",
+  "operation": "task_create",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:sd6e118f03c5ef528a188",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "sd6e118f03c5ef528a188"
+  },
+  "occurred_at": "2026-12-12T01:16:58+08:00",
+  "note": "创建任务",
+  "before_version": null,
+  "after_version": 1,
+  "changes": {
+    "status": {
+      "after": "todo"
+    },
+    "title": {
+      "after": "坎·六四｜小窗关卡详设"
+    },
+    "task_type": {
+      "after": null
+    },
+    "tags": {
+      "after": [
+        "bahoudu"
+      ]
+    },
+    "preferred_devices": {
+      "after": []
+    },
+    "preferred_cli": {
+      "after": null
+    },
+    "preferred_model": {
+      "after": null
+    },
+    "routing_reason": {
+      "after": null
+    },
+    "depends_on": {
+      "after": [
+        "T-261212-jx0-h9ea",
+        "T-261212-jx0-3bvm"
+      ]
+    },
+    "description": {
+      "after": "## 目标\n\n将坎卦六四的爻义转成第4段可玩的行为解谜。小窗的线索是大门受压窗内伸碗，通关动作是递缶入窗让守水人松桥。校对本爻经文并说明演绎依据。\n\n## 交付\n\n依据乾卦盲测反馈，绘制入场、观察、误判、行动和离场分镜，标出交互物、前后区衔接、安全落点、美术音效需求和主动提示词。"
+    },
+    "non_goals": {
+      "after": []
+    },
+    "acceptance": {
+      "after": [
+        {
+          "id": "AC-1",
+          "text": "沿图走通「递缶入窗让守水人松桥」，状态表写明输入、判定、一次性点爻和到下一爻的出口。",
+          "evidence_required": true
+        },
+        {
+          "id": "AC-2",
+          "text": "从「大门受压窗内伸碗」构造一次误判，给出玩家可见的后果、静音线索和复位步骤；重试仍可完成本爻。",
+          "evidence_required": true
+        }
+      ]
+    },
+    "contract_version": {
+      "after": 1
+    },
+    "priority": {
+      "after": "normal"
+    },
+    "assignee": {
+      "after": {
+        "display_name": "james (opencode)",
+        "email": "hyhkjiy@163.com"
+      }
+    },
+    "target_branch": {
+      "after": "main"
+    },
+    "worktree_policy": {
+      "after": "create"
+    },
+    "requires_git_delivery": {
+      "after": false
+    },
+    "auto_run": {
+      "after": false
+    },
+    "capability_policy": {
+      "after": null
+    }
+  }
+}
