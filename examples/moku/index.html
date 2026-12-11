@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moku 的小屋</title>
+<style>
+  * { box-sizing: border-box }
+  html, body { width:100%; height:100%; margin:0 }
+  body { background:#30323e; color:#f5dfbe; font:14px/1.5 system-ui,"PingFang SC",sans-serif; display:grid; grid-template-rows:minmax(0,1fr) auto }
+  main { min-height:0; display:grid; place-items:center; container-type:size }
+  canvas { display:block; width:min(100cqw,157.8947cqh); aspect-ratio:360/228; image-rendering:pixelated; touch-action:manipulation; outline:none; cursor:crosshair }
+  footer { display:flex; align-items:center; justify-content:space-between; gap:10px; border-top:1px solid #53505a; padding:6px max(12px,4%); background:#2b2d37 }
+  #status { margin:0; font-size:13px }
+  details { position:relative; flex:none }
+  summary { cursor:pointer; color:#e5c597; padding:3px 0 }
+  details p { position:absolute; right:0; bottom:100%; width:min(250px,74vw); padding:12px 14px; background:#363843; border:1px solid #887e70; box-shadow:3px 3px #242631 }
+</style>
+<main><canvas width="360" height="228" tabindex="0" aria-label="Moku 的小屋。方向键走动，空格与附近家具互动。"></canvas></main>
+<footer><p id="status" role="status">点地板走走，或点一件家具。</p><details><summary>操作</summary><p>点地板走动，点家具使用，再点一次继续互动。键盘可用方向键或 WASD 走动，空格互动。点床头灯切换灯光。</p></details></footer>
+<img hidden id="room" src="room.png" alt=""><img hidden id="furniture" src="furniture.png" alt=""><img hidden id="moku" src="moku.png" alt="">
+<script src="room.js"></script>
+</html>

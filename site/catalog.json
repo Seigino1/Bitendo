@@ -9,6 +9,15 @@
     "layers": 5
   },
   {
+    "id": "moku-room",
+    "title": "Moku 的小屋",
+    "category": "games",
+    "description": "陪 Moku 在自己的像素小屋里散步、推火车、读绘本，累了就钻进被窝。",
+    "author": "Bitendo",
+    "cover": "assets/moku-room-cover.png",
+    "layers": 1
+  },
+  {
     "id": "tide",
     "title": "潮汐来信",
     "category": "games",
