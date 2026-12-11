@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "transaction_id": "T-261211-jx0-yhee-verify-review",
+  "task_id": "T-261211-jx0-yhee",
+  "operation": "task_transition",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:s10ce718f039dc10290908",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "s10ce718f039dc10290908"
+  },
+  "occurred_at": "2026-12-11T22:47:58+08:00",
+  "note": "",
+  "before_version": 5,
+  "after_version": 6,
+  "changes": {
+    "status": {
+      "before": "in_progress",
+      "after": "in_review"
+    },
+    "ordinary_claim": {
+      "before": {
+        "claim": {
+          "task_id": "T-261211-jx0-yhee",
+          "actor": {
+            "kind": "agent",
+            "id": "opencode:s46cc18f0392e38390a28",
+            "display_name": "james (opencode)"
+          },
+          "device_id": "046ac1bcad3a67d1852657ec00f531a1",
+          "owner_email": "hyhkjiy@163.com",
+          "epoch": "tx-20261211T142024Z-18f0f3ecfe98c5c8",
+          "version": 2,
+          "request_id": "yhee-dev-start",
+          "origin": {
+            "checkout_id": "5af6b93a3f50f64e5b6b7d07de4a28944dd7fbfb46338962f2490afb6f10e8e0",
+            "attempt_id": "5c145c68c5dcf3dc246ff0a8eb643265"
+          }
+        },
+        "revision": "00edd5890928361065642134c0d22811002cfd1e"
+      },
+      "after": null
+    }
+  }
+}
