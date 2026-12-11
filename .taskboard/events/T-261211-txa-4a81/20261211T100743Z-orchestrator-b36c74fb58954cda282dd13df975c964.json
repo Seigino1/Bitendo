@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "transaction_id": "orchestrator-b36c74fb58954cda282dd13df975c964",
+  "task_id": "T-261211-txa-4a81",
+  "operation": "task_transition",
+  "actor": {
+    "type": "agent",
+    "id": "bosun-orchestrator:98ceec22bd251d8e8f64fea509adc011",
+    "display_name": "SeigiKon (bosun-orchestrator)",
+    "email": "175933640+Seigino1@users.noreply.github.com",
+    "client_name": "bosun-orchestrator",
+    "session_id": "98ceec22bd251d8e8f64fea509adc011"
+  },
+  "occurred_at": "2026-12-11T18:07:43+08:00",
+  "note": "经桌面确认领取并启动执行器",
+  "before_version": 2,
+  "after_version": 3,
+  "changes": {
+    "status": {
+      "before": "todo",
+      "after": "in_progress"
+    },
+    "runtime": {
+      "before": {
+        "schema_version": 1,
+        "active_run_id": "orchestrator-b36c74fb58954cda282dd13df975c964",
+        "runs": [
+          {
+            "run_id": "orchestrator-b36c74fb58954cda282dd13df975c964",
+            "relation": "initial",
+            "phase": "offered",
+            "contract_version": 1,
+            "created_at": "2026-12-11T18:07:09+08:00"
+          }
+        ],
+        "version": 2
+      },
+      "after": {
+        "schema_version": 1,
+        "active_run_id": "orchestrator-b36c74fb58954cda282dd13df975c964",
+        "runs": [
+          {
+            "run_id": "orchestrator-b36c74fb58954cda282dd13df975c964",
+            "relation": "initial",
+            "phase": "claimed",
+            "contract_version": 1,
+            "created_at": "2026-12-11T18:07:09+08:00"
+          }
+        ],
+        "version": 3
+      }
+    }
+  }
+}
