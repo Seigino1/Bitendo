@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "transaction_id": "drafts1578-AC-4",
+  "task_id": "T-261211-jx0-1578",
+  "operation": "task_check_done",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:s13f6418f038bbd6855510",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "s13f6418f038bbd6855510"
+  },
+  "occurred_at": "2026-12-11T22:24:19+08:00",
+  "note": "勾选验收项 AC-4",
+  "before_version": 9,
+  "after_version": 10,
+  "changes": {
+    "acceptance": {
+      "before": [
+        {
+          "id": "AC-1",
+          "text": "匿名分别上传离线游戏、互动展示、PNG 模型，在第二个浏览器通过私密链接试玩或旋转模型。公开目录不列出草稿，单凭作品 ID 无法读取。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-2",
+          "text": "浏览器中验证游戏交互可用，作品不能读取主站会话，外部资源请求受阻，元数据中的标记显示为文本。直接访问沙箱内容地址仍有访问控制和执行隔离。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-3",
+          "text": "分别提交超限文件、无效 PNG 和层数不匹配的模型，服务端拒绝且不产生可访问草稿。达到配置的频率或总量限制后再上传，无法继续占用存储。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-4",
+          "text": "用可控时钟跨过 24 小时后，未认领链接失效。运行清理后查验存储，对应草稿文件已删除。",
+          "evidence_required": true
+        }
+      ],
+      "after": [
+        {
+          "id": "AC-1",
+          "text": "匿名分别上传离线游戏、互动展示、PNG 模型，在第二个浏览器通过私密链接试玩或旋转模型。公开目录不列出草稿，单凭作品 ID 无法读取。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-2",
+          "text": "浏览器中验证游戏交互可用，作品不能读取主站会话，外部资源请求受阻，元数据中的标记显示为文本。直接访问沙箱内容地址仍有访问控制和执行隔离。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-3",
+          "text": "分别提交超限文件、无效 PNG 和层数不匹配的模型，服务端拒绝且不产生可访问草稿。达到配置的频率或总量限制后再上传，无法继续占用存储。",
+          "evidence_required": true,
+          "checked": true
+        },
+        {
+          "id": "AC-4",
+          "text": "用可控时钟跨过 24 小时后，未认领链接失效。运行清理后查验存储，对应草稿文件已删除。",
+          "evidence_required": true,
+          "checked": true
+        }
+      ]
+    },
+    "review": {
+      "acceptance_id": "AC-4",
+      "result": "passed",
+      "review_version": 6,
+      "evidence": {
+        "acceptance_id": "AC-4",
+        "summary": "可控时钟到达 24 小时，读取返回 404；执行 alarm 后测试存储为空。",
+        "command": "npm test",
+        "result": "2 tests passed",
+        "commit": "4b61242b43ec8667317de0b0007c038af4244d7f",
+        "observed_at": "2026-12-11T14:24:19.113Z"
+      }
+    }
+  },
+  "body": "{\"acceptance_id\":\"AC-4\",\"summary\":\"可控时钟到达 24 小时，读取返回 404；执行 alarm 后测试存储为空。\",\"command\":\"npm test\",\"result\":\"2 tests passed\",\"commit\":\"4b61242b43ec8667317de0b0007c038af4244d7f\",\"observed_at\":\"2026-12-11T14:24:19.113Z\"}"
+}
