@@ -4,7 +4,22 @@ function uploadKind(){
  const model=fields.category.value==='models';el('layerRow').hidden=!model;fields.layers.disabled=!model;fields.file.accept=model?'image/png':'.html,.htm';
  el('fileLabel').textContent=model?'横排透明 PNG 切片条（最大 8 MiB）':fields.category.value==='games'?'单文件 HTML 游戏（最大 8 MiB）':'单文件 HTML 互动 3D 展示（最大 8 MiB）';
 }
-el('upload').onclick=()=>{delete form.dataset.update;fields.category.value=category();uploadKind();el('handoff').replaceChildren();el('publish').showModal();};
+let updateWork=null,draftsAvailable=false;
+const submitButton=form.querySelector('[type="submit"]'),instruction=form.querySelector('p'),staticHint=instruction.textContent;
+function uploadLabels(){
+ el('publish').querySelector('h2').textContent=updateWork?'上传《'+updateWork.title+'》的新版':'上传作品';
+ submitButton.textContent=updateWork?'保存新版草稿':draftsAvailable?'生成私密试玩链接':'准备投稿 →';
+ instruction.textContent=updateWork?'保存后可预览新版。确认发布后，分享链接才会切换到新版。':draftsAvailable?'持有链接的人可试玩。未认领的草稿会在 24 小时后过期。':staticHint;
+}
+function openUpload(work=null){
+ if(work||updateWork)form.reset();
+ updateWork=work;fields.category.value=work?.category||category();
+ if(work){fields.title.value=work.title;fields.description.value=work.description;fields.layers.value=work.layers;}
+ uploadKind();uploadLabels();el('handoff').replaceChildren();el('publish').showModal();el('publish').scrollTop=0;
+}
+el('upload').onclick=()=>openUpload();
+el('publish').addEventListener('close',()=>{if(updateWork && location.hash==='#manage='+updateWork.id)route();});
+el('publish').oncancel=e=>{if(submitButton.disabled)e.preventDefault();};
 fields.category.onchange=uploadKind;form.oninput=()=>el('handoff').replaceChildren();
 async function png(file,layers){
  const image=await createImageBitmap(file);
@@ -34,14 +49,14 @@ function zip(files){
  const [end,e16,e32]=record(22,0x06054b50);e16(8,files.length);e16(10,files.length);e32(12,dirLength);e32(16,offset);
  return new Blob([...parts,...directory,end],{type:'application/zip'});
 }
-const submitButton=form.querySelector('[type="submit"]');
-draftConfig.then(config=>{if(config){submitButton.textContent='生成私密试玩链接';form.querySelector('p').textContent='持有链接的人可试玩。未认领的草稿会在 24 小时后过期。';}}).catch(()=>{});
-form.onsubmit=async e=>{e.preventDefault();const out=el('handoff');out.textContent='正在处理作品…';submitButton.disabled=true;
+draftConfig.then(config=>{draftsAvailable=Boolean(config);uploadLabels();}).catch(()=>{});
+form.onsubmit=async e=>{e.preventDefault();if(submitButton.disabled)return;
+ const out=el('handoff'),close=el('publish').querySelector('.close');out.textContent='正在处理作品…';submitButton.disabled=true;form.inert=true;close.disabled=true;
  try{if(await draftConfig){
  await readForm();const data=new FormData(form);
  if(!fields.cover.files.length)data.delete('cover');
  const result=await (await draftRequest('',{method:'POST',body:data})).json();
- if(form.dataset.update){const id=form.dataset.update;await workRequest('/'+id+'/claim',{privateAccess:true,body:{token:new URL(result.url).hash.slice(7)}});el('publish').close();if(location.hash==='#manage='+id)await route();else location.hash='manage='+id;return;}
+ if(updateWork){await workRequest('/'+updateWork.id+'/claim',{privateAccess:true,body:{token:new URL(result.url).hash.slice(7)}});el('publish').close();return;}
  const link=node('a','打开私密试玩');link.href=result.url;link.target='_blank';link.rel='noopener noreferrer';
  const address=document.createElement('input');address.readOnly=true;address.value=result.url;address.setAttribute('aria-label','私密试玩链接');address.onclick=()=>address.select();
  out.replaceChildren(node('p','复制链接即可在其他浏览器试玩，有效期 24 小时。'),address,link);return;
@@ -55,4 +70,7 @@ form.onsubmit=async e=>{e.preventDefault();const out=el('handoff');out.textConte
  if(!small)out.append(action('① 保存作品包',()=>downloadBlob(archive,'bitendo-work.zip')));
  const link=node('a',small?'在 GitHub 提交作品 ↗':'② 打开 GitHub 投稿 ↗');link.href=url.href;link.target='_blank';link.rel='noopener';out.append(link);
  if(!small)out.querySelector('button').type='button';
- }catch(err){out.textContent=err.message;}finally{submitButton.disabled=false;}};
+ }catch(err){out.textContent=err.message;}finally{
+  submitButton.disabled=false;form.inert=false;close.disabled=false;
+  if(el('publish').open){out.tabIndex=-1;out.focus({preventScroll:true});out.scrollIntoView({block:'nearest'});}
+ }};

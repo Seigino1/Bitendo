@@ -43,6 +43,16 @@ function list(title,items){
  el('more').append(head,grid);
 }
 function render(){
+  const hash=location.hash;
+  if(hash==='#mine'||hash==='#review'||hash.startsWith('#manage=')){
+    const review=hash==='#review',title=review?'审核公开作品':'我的作品';
+    document.title=title+' · Bitendo';el('heading').textContent=title;el('sectionEn').textContent=review?'REVIEW':'MY WORKS';
+    el('intro').textContent=review?'试玩公开版本，管理首页收录和公开访问。':'管理已认领作品的版本和公开状态。';
+    for(const link of document.querySelectorAll('nav a')){
+      if(link.hash==='#mine')link.setAttribute('aria-current',hash==='#mine'?'page':'location');else link.removeAttribute('aria-current');
+    }
+    el('feature').replaceChildren();el('more').replaceChildren();return;
+  }
  const key=category(),section=sections[key],items=catalog.filter(w=>w.category===key);
  document.title=section.label+' · Bitendo';el('sectionEn').textContent=section.en;el('heading').textContent=section.label;el('intro').textContent=section.intro;
  for(const link of document.querySelectorAll('nav a')){if(link.hash==='#'+key)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
@@ -105,6 +115,12 @@ async function openWork(work){
 el('viewer').onclose=()=>{session++;activeWork=null;loaded=null;el('stage').replaceChildren();};
 el('save').onclick=()=>activeWork&&downloadWork(activeWork);
 for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close();
+function exitViewer(){
+ if(activeWork?.manage && location.hash==='#manage='+activeWork.id)location.hash='mine';
+ el('viewer').close();
+}
+el('viewer').querySelector('.close').onclick=exitViewer;
+el('viewer').oncancel=e=>{e.preventDefault();exitViewer();};
 async function route(){
  render();const hash=location.hash;el('notice').textContent='';
  if(el('viewer').open){const closed=new Promise(resolve=>el('viewer').addEventListener('close',resolve,{once:true}));el('viewer').close();await closed;}
@@ -119,11 +135,17 @@ async function route(){
  }catch(error){if(location.hash===hash)el('notice').textContent=error.message;}
 }
 onhashchange=route;route();
+let catalogRequest=0;
+function renderCatalogPage(){if(!['#mine','#review'].includes(location.hash)&&!location.hash.startsWith('#manage='))render();}
 async function refreshCatalog(){
+ const request=++catalogRequest;
  try{const response=await fetch('catalog.json',{cache:'no-cache'});if(!response.ok)throw Error();const legacy=await response.json();
- catalog=legacy;ready=true;if(!['#mine','#review'].includes(location.hash))render();
- if(await draftConfig){const dynamic=await fetch('/api/catalog',{cache:'no-store'});if(!dynamic.ok)throw Error();catalog=[...await dynamic.json(),...legacy];if(!['#mine','#review'].includes(location.hash))render();}
- }catch{el('notice').textContent='作品目录载入失败，请刷新页面重试。';}
+ if(request!==catalogRequest)return;
+ if(!ready){catalog=legacy;ready=true;renderCatalogPage();}
+ if(await draftConfig){const dynamic=await fetch('/api/catalog',{cache:'no-store'});if(!dynamic.ok)throw Error();const works=await dynamic.json();
+ if(request===catalogRequest){catalog=[...works,...legacy];renderCatalogPage();}}
+ }catch{if(request===catalogRequest)el('notice').textContent='作品目录载入失败，请刷新页面重试。';}
 }
 refreshCatalog();
-draftConfig.then(config=>{if(config?.clerkIssuer){const mine=node('a','我的作品');mine.href='#mine';document.querySelector('nav').append(mine);}}).catch(()=>{});
+draftConfig.then(config=>{if(config?.clerkIssuer){const mine=node('a','我的作品');mine.href='#mine';document.querySelector('nav').append(mine);
+ if(location.hash==='#mine')mine.setAttribute('aria-current','page');else if(location.hash==='#review'||location.hash.startsWith('#manage='))mine.setAttribute('aria-current','location');}}).catch(()=>{});

@@ -62,11 +62,14 @@ test('signed sessions compete to claim; a failed storage check preserves the pub
   const claims=await Promise.all(sessions.map(s=>call('/claim',s,{token:first})));assert.deepEqual(claims.map(r=>r.status).sort(),[200,409]);
   const winner=claims.findIndex(r=>r.ok),owner=sessions[winner],other=sessions[1-winner];const {id}=await claims[winner].json();
   const path='/'+id;const revision=async()=>(await (await call(path+'/manage',owner)).json()).revision;
-  const v1=await revision();assert.equal((await call(path,other)).status,404);
+   const manage=async()=>(await call(path+'/manage',owner)).json();
+   const v1=await revision();assert.equal((await call(path,other)).status,404);
+   assert.equal((await manage()).hasPublishedVersion,false);
   assert.equal((await call(path+'/publish',other,{revision:v1})).status,403);assert.equal((await call(path+'/withdraw',other,{})).status,403);
   const publish=rev=>call(path+'/publish',owner,{revision:rev});const link=(await (await publish(v1)).json()).url;assert.equal((await (await publish(v1)).json()).url,link);
   const second=await token('<html>two');assert.equal((await call(path+'/claim',other,{token:second})).status,409);assert.ok((await call(path+'/claim',owner,{token:second})).ok);
-  const v2=await revision(),head=f.env.FILES.head;f.env.FILES.head=()=>null;assert.equal((await publish(v2)).status,409);assert.equal(await (await call(path+'/file',other)).text(),'<html>one');
+   const newerDraft=await manage();assert.equal(newerDraft.published,false);assert.equal(newerDraft.hasPublishedVersion,true);
+   const v2=await revision(),head=f.env.FILES.head;f.env.FILES.head=()=>null;assert.equal((await publish(v2)).status,409);assert.equal(await (await call(path+'/file',other)).text(),'<html>one');
   f.env.FILES.head=head;
   f.env.ADMIN_USERS='user_reviewer';const reviewer=await jwt('reviewer');
   const moderate=(op,rev,session=reviewer)=>f.request('/api/admin/works'+path+'/'+op,{method:'POST',headers:{Authorization:'Bearer '+session,'Content-Type':'application/json'},body:JSON.stringify({revision:rev})});
@@ -80,7 +83,7 @@ test('signed sessions compete to claim; a failed storage check preserves the pub
   const third=await token('<html>three');assert.ok((await call(path+'/claim',owner,{token:third})).ok);const v3=await revision();assert.ok((await publish(v3)).ok);
   assert.equal((await call(path+'/file',other)).status,404);assert.equal((await moderate('restore',v3,owner)).status,403);assert.ok((await moderate('restore',v3)).ok);
   assert.equal(await (await call(path+'/file',other)).text(),'<html>three');assert.deepEqual(await catalog(),[]);
-  assert.ok((await call(path+'/withdraw',owner,{})).ok);assert.equal((await call(path+'/file',other)).status,404);
+   assert.ok((await call(path+'/withdraw',owner,{})).ok);assert.equal((await call(path+'/file',other)).status,404);assert.equal((await manage()).hasPublishedVersion,false);
  }finally{await new Promise(resolve=>jwks.close(resolve));}
 });
 test('private access and physical cleanup at the 24 hour boundary',async t=>{

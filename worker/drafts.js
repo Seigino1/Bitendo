@@ -174,7 +174,8 @@ async function works(request,env,ledger){
     const row=await ledger.version(id,owner);
     if(!row || (url.searchParams.has('version') && url.searchParams.get('version')!==row.id))return json({error:'作品尚未公开或已下架。'},404);
     if(['preview','file','cover'].includes(op))return fileResponse(env,row,op==='cover');
-    return json({...JSON.parse(row.meta),id,revision:row.id,published:row.published===row.id,blocked:Boolean(row.blocked)});
+    return json({...JSON.parse(row.meta),id,revision:row.id,published:row.published===row.id,blocked:Boolean(row.blocked),
+      ...(op==='manage'?{hasPublishedVersion:Boolean(row.published)}:{})});
   }
   return json({error:'接口不存在。'},404);
 }
