@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "transaction_id": "deliver-design-5aer",
+  "task_id": "T-261212-jx0-5aer",
+  "operation": "task_comment",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:sd6e118f03c5ef528a188",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "sd6e118f03c5ef528a188"
+  },
+  "occurred_at": "2026-12-12T01:32:45+08:00",
+  "note": "添加评论",
+  "before_version": 2,
+  "after_version": 3,
+  "changes": {},
+  "body": "## 云田 · 灰盒关卡图与状态表\n\n雾谷出口 → 单侧拉索桩（存档）→ 老人田埂 → 双索桥 → 暮桥桥墩。桥板倾角贯穿视野。\n\n**动作与判定**　独拉近索只抬近端，松手即落。到老人面前交互，老人走到对桩并握绳；玩家回近桩拉索，两端同高时插销自动落下，老人可放手。\n\n**桌面走查与复位**　单拉后松手 → 桥回斜位 → 找老人 → 再拉至插销闭合 → 过桥尾界线点第二爻。插销闭合后连按无效。复位回近桩，第一爻仍亮。\n\n**主动举灯提示**　「另一头的手，还空着。」\n\n**占位与成品素材**　灰盒先用与实物同位置的轮廓块、方向线和开闭两态。斜平桥板、插销、两根绳、老人握绳动作；双索同步绷直与木销落下供静音识别。\n\n**结算约定**　以当前卦和爻序校验事件，首次完成后才能推进。暂停冻结机关，手动重开只清本爻临时状态。"
+}
