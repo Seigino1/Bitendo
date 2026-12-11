@@ -91,5 +91,33 @@
   "last_seen_at": "2026-12-11T08:07:57.045794+00:00",
   "public_key": "907aac981d481614945f3d768ae2cb2d39d467ff79be30b70d37fb2d70c81a9f",
   "short_code": "jx0",
-  "updated": "2026-12-11T08:07:57.096578+00:00"
+  "execution_config": {
+    "default_cli": "opencode",
+    "clis": {
+      "antigravity": {
+        "default_model": "gemini-4-neon-medium",
+        "available_models": [
+          "gemini-4-neon-medium"
+        ]
+      },
+      "codex": {
+        "default_model": "bifrost/ark/deepseek-v4-1-flash-261017",
+        "available_models": [
+          "bifrost/ark/deepseek-v4-1-flash-261017"
+        ]
+      },
+      "opencode": {
+        "default_model": "google-ai-plan/gemini-4-neon",
+        "available_models": [
+          "google-ai-plan/gemini-4-neon",
+          "magpie/bifrost/ark/deepseek-v4-1-flash-261017",
+          "magpie/codex/gpt-6.2-astra"
+        ],
+        "model_reasoning_levels": {
+          "google-ai-plan/gemini-4-neon": "medium"
+        }
+      }
+    }
+  },
+  "updated": "2026-12-11T14:19:32.470183+00:00"
 }
