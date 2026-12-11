@@ -3,5 +3,10 @@
   "main": "sandbox.js",
   "compatibility_date": "2026-06-01",
   "rules": [{"type": "Text", "globs": ["**/player.html"], "fallthrough": true}],
-  "env": {"production": {"name": "bitendo-player", "workers_dev": true, "preview_urls": false}}
+  "env": {"production": {
+    "name": "bitendo-player",
+    "workers_dev": true,
+    "preview_urls": false,
+    "routes": [{"pattern": "player.bitendo.online", "custom_domain": true}]
+  }}
 }

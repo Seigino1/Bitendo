@@ -11,7 +11,7 @@
   "migrations": [{"tag": "v1", "new_sqlite_classes": ["DraftLedger"]}],
   "vars": {
     "SITE_ORIGIN": "https://bitendo.online",
-    "SANDBOX_ORIGIN": "https://bitendo-player.hyhkjiy-491.workers.dev",
+    "SANDBOX_ORIGIN": "https://player.bitendo.online",
     "CLERK_ISSUER": "https://clerk.bitendo.online",
     "CLERK_PUBLISHABLE_KEY": "pk_live_Y2xlcmsuYml0ZW5kby5vbmxpbmUk",
     "HOURLY_UPLOADS": "12",
