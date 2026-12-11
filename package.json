@@ -1,0 +1,17 @@
+{
+  "name": "bitendo",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev --port 8787 --var SITE_ORIGIN:http://localhost:8787 --var SANDBOX_ORIGIN:http://127.0.0.1:8788",
+    "dev:sandbox": "wrangler dev -c worker/sandbox.jsonc --port 8788",
+    "test": "node --test worker/*.test.mjs"
+  },
+  "dependencies": {
+    "pngjs": "7.0.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0",
+    "wrangler": "4.172.1"
+  }
+}

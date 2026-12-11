@@ -18,6 +18,10 @@
 
 ## 本地运行
 
+匿名草稿服务使用 Cloudflare Worker、SQLite Durable Object 和私有 R2 桶。在 Node 24 下运行 `npm ci`，分别运行 `npm run dev:sandbox` 和 `npm run dev`，访问 `http://localhost:8787`。两个开发进程使用本地资源。`npm test` 检查服务端校验、配额和过期清理；`node tools/browser-drafts.mjs <测试站点源>` 使用已安装的 Chrome 从两个独立会话试玩三类作品。测试 Worker 的站点、播放器与 R2 绑定见 `wrangler.jsonc` 和 `worker/sandbox.jsonc`。
+
+草稿服务接收 `POST /api/drafts` 的 multipart 表单，字段为 `title`、`description`、`category`、`layers`、`file` 及可选的 `cover`，成功返回 `url` 和毫秒时间戳 `expires`。浏览器从链接片段取得凭证，经 Bearer 请求获取元数据与文件。草稿不加入静态目录。独立播放器只接收作品字节，不持有链接凭证。静态部署仍可使用原有 GitHub 投稿流程。
+
 在项目目录运行 `python3 -m http.server 8000 --directory site`，打开 <http://localhost:8000>。网站无前端构建依赖。
 
 `examples/` 存放内置互动作品的 HTML 模板。`tools/make_art.py` 绘制原创场景和切片条，`tools/build_examples.py` 生成内置作品。运行示例构建脚本需要 Pillow。公开投稿存放在 `site/works/`，目录由 `site/catalog.json` 管理。

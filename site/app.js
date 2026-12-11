@@ -6,6 +6,17 @@ const sections={
   other:{label:'其他像素',en:'INTERACTIVE EXHIBITS',intro:'用切片讲解结构，探索可以亲手转动的 3D 展览。',action:'◈ 进入展示'}
 };
 let catalog=[],activeWork=null,loaded=null,session=0,ready=false;
+const draftConfig=fetch('/api/drafts/config').then(async response=>{
+ if(response.status===404 || !response.headers.get('Content-Type')?.includes('application/json'))return null;
+ if(!response.ok)throw Error('草稿服务暂时不可用。');
+ return response.json();
+});
+draftConfig.catch(()=>{});
+async function draftRequest(path, options){
+ const response=await fetch('/api/drafts'+path,options);
+ if(!response.ok)throw Error((await response.json()).error||'无法读取草稿。');
+ return response;
+}
 function node(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;}
 function action(text,fn,cls){const b=node('button',text,cls);b.onclick=fn;return b;}
 function category(){const hash=location.hash.slice(1);return Object.hasOwn(sections,hash)?hash:'games';}
@@ -44,6 +55,7 @@ function encode64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.f
 function bytes64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0));}
 async function getBytes(work){
  if(work.bytes)return work.bytes;
+ if(work.draftToken){const response=await draftRequest('/file',{headers:{Authorization:'Bearer '+work.draftToken}});return new Uint8Array(await response.arrayBuffer());}
  const response=await fetch('works/'+encodeURIComponent(work.id)+'.json');if(!response.ok)throw Error('读取作品失败，请刷新重试。');
  return bytes64((await response.json()).data);
 }
@@ -81,13 +93,22 @@ async function openWork(work){
  if(work.category==='models')showModel(data,work.layers,token);
  else{
  const frame=node('iframe');frame.title=work.title;frame.setAttribute('sandbox','allow-scripts');frame.referrerPolicy='no-referrer';
- const policy="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; style-src 'unsafe-inline' data:; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'";
- frame.srcdoc='<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="'+policy+'">'+new TextDecoder().decode(data).replace(/^\s*<!doctype html>/i,'');
+  const config=await draftConfig;if(token!==session)return;
+  frame.onload=()=>frame.contentWindow.postMessage(data.slice().buffer,'*');
+  frame.src=config?config.sandboxOrigin+'/player.html':'player.html';
  el('stage').replaceChildren(frame);
  }}catch(e){if(token===session)el('stage').textContent=e.message;}
 }
 el('viewer').onclose=()=>{session++;activeWork=null;loaded=null;el('stage').replaceChildren();};
 el('save').onclick=()=>activeWork&&downloadWork(activeWork);
 for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close();
-onhashchange=render;render();
+async function route(){
+ render();const hash=location.hash;
+ if(!hash.startsWith('#draft='))return;
+ const draftToken=hash.slice(7);
+ try{const response=await draftRequest('/current',{headers:{Authorization:'Bearer '+draftToken}});
+ const work=await response.json();if(location.hash===hash)await openWork({...work,draftToken,author:'私密试玩'});
+ }catch(error){if(location.hash===hash)el('notice').textContent=error.message;}
+}
+onhashchange=route;route();
 (async()=>{try{const response=await fetch('catalog.json',{cache:'no-cache'});if(!response.ok)throw Error();catalog=await response.json();ready=true;render();}catch{el('notice').textContent='作品目录载入失败，请刷新页面重试。';}})();

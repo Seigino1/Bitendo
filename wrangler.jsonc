@@ -1,0 +1,15 @@
+{
+  "name": "bitendo-drafts-dev",
+  "main": "worker/drafts.js",
+  "compatibility_date": "2026-06-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {"directory": "site", "binding": "ASSETS", "run_worker_first": ["/api/*"]},
+  "r2_buckets": [{"binding": "FILES", "bucket_name": "bitendo"}],
+  "durable_objects": {"bindings": [{"name": "LEDGER", "class_name": "DraftLedger"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["DraftLedger"]}],
+  "vars": {
+    "SITE_ORIGIN": "https://bitendo-drafts-dev.hyhkjiy-491.workers.dev",
+    "SANDBOX_ORIGIN": "https://bitendo-player-dev.hyhkjiy-491.workers.dev",
+    "HOURLY_UPLOADS": "12", "MAX_STORED_BYTES": "268435456"
+  }
+}

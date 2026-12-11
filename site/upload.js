@@ -34,8 +34,18 @@ function zip(files){
  const [end,e16,e32]=record(22,0x06054b50);e16(8,files.length);e16(10,files.length);e32(12,dirLength);e32(16,offset);
  return new Blob([...parts,...directory,end],{type:'application/zip'});
 }
-form.onsubmit=async e=>{e.preventDefault();const out=el('handoff');out.textContent='正在打包…';
- try{const {bytes,coverBytes,...meta}=await readForm(),files=[['manifest.json',new TextEncoder().encode(JSON.stringify(meta))],[meta.category==='models'?'slices.png':'index.html',bytes]];
+const submitButton=form.querySelector('[type="submit"]');
+draftConfig.then(config=>{if(config){submitButton.textContent='生成私密试玩链接';form.querySelector('p').textContent='持有链接的人可试玩。未认领的草稿会在 24 小时后过期。';}}).catch(()=>{});
+form.onsubmit=async e=>{e.preventDefault();const out=el('handoff');out.textContent='正在处理作品…';submitButton.disabled=true;
+ try{if(await draftConfig){
+ await readForm();const data=new FormData(form);
+ if(!fields.cover.files.length)data.delete('cover');
+ const result=await (await draftRequest('',{method:'POST',body:data})).json();
+ const link=node('a','打开私密试玩');link.href=result.url;link.target='_blank';link.rel='noopener noreferrer';
+ const address=document.createElement('input');address.readOnly=true;address.value=result.url;address.setAttribute('aria-label','私密试玩链接');address.onclick=()=>address.select();
+ out.replaceChildren(node('p','复制链接即可在其他浏览器试玩，有效期 24 小时。'),address,link);return;
+ }
+ const {bytes,coverBytes,...meta}=await readForm(),files=[['manifest.json',new TextEncoder().encode(JSON.stringify(meta))],[meta.category==='models'?'slices.png':'index.html',bytes]];
  if(coverBytes)files.push(['cover.png',coverBytes]);const archive=zip(files);
  const url=new URL('https://github.com/Seigino1/Bitendo/issues/new');url.searchParams.set('title','[Bitendo] '+meta.title);
  const small=archive.size<=3000;
@@ -44,4 +54,4 @@ form.onsubmit=async e=>{e.preventDefault();const out=el('handoff');out.textConte
  if(!small)out.append(action('① 保存作品包',()=>downloadBlob(archive,'bitendo-work.zip')));
  const link=node('a',small?'在 GitHub 提交作品 ↗':'② 打开 GitHub 投稿 ↗');link.href=url.href;link.target='_blank';link.rel='noopener';out.append(link);
  if(!small)out.querySelector('button').type='button';
- }catch(err){out.textContent=err.message;}};
+ }catch(err){out.textContent=err.message;}finally{submitButton.disabled=false;}};

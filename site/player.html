@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src about:; script-src 'unsafe-inline' 'unsafe-eval' blob:; style-src 'unsafe-inline' data:; img-src data: blob:; media-src data: blob:; font-src data:; form-action 'none'; base-uri 'none'">
+<title>Bitendo 离线播放器</title>
+<style>html,body,iframe{width:100%;height:100%;margin:0;border:0;display:block}</style>
+<body><script>
+function play(event) {
+  if (window.parent === window || event.source !== window.parent || !(event.data instanceof ArrayBuffer)) return;
+  removeEventListener('message', play);
+  const frame = document.createElement('iframe');
+  frame.title = '作品内容';
+  frame.sandbox = 'allow-scripts';
+  frame.referrerPolicy = 'no-referrer';
+  frame.srcdoc = new TextDecoder().decode(event.data);
+  document.body.append(frame);
+}
+addEventListener('message', play);
+</script></body></html>
