@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261211-jx0-yhee
-version: 2
+version: 3
 contract_version: 1
-last_transaction_id: tx-20261211T142024Z-18f0f3ecfe98c5c8
+last_transaction_id: yhee-dev-start
 tags:
 - mvp
 depends_on:
@@ -27,13 +27,13 @@ description: |-
   ## 依赖与验证条件
 
   验收需要管理员和普通作者测试身份，以及至少一件发布过两个版本的作品。
-status: todo
+status: in_progress
 priority: normal
 assignee:
   display_name: james (opencode)
   email: hyhkjiy@163.com
 workspace_key: github.com/Seigino1/Bitendo
-base_commit: 38e38e8
+base_commit: 7b863bf
 target_branch: main
 worktree_policy: create
 requires_git_delivery: true
@@ -52,13 +52,31 @@ acceptance:
   text: 用现有目录中的游戏、模型和互动展品分别在浏览器验证：首页可发现、可打开互动、可下载对应文件。
   evidence_required: true
 delivery:
-  status: pending
+  status: worktree
   worktree_branch: task/t-261211-jx0-yhee
-  updated_at: 2026-12-11T22:08:33+08:00
+  updated_at: 2026-12-11T22:37:18+08:00
+ordinary_claim:
+  claim:
+    task_id: T-261211-jx0-yhee
+    actor:
+      kind: agent
+      id: opencode:s46cc18f0392e38390a28
+      display_name: james (opencode)
+    device_id: 046ac1bcad3a67d1852657ec00f531a1
+    owner_email: hyhkjiy@163.com
+    epoch: tx-20261211T142024Z-18f0f3ecfe98c5c8
+    version: 2
+    request_id: yhee-dev-start
+    origin:
+      checkout_id: 5af6b93a3f50f64e5b6b7d07de4a28944dd7fbfb46338962f2490afb6f10e8e0
+      attempt_id: 5c145c68c5dcf3dc246ff0a8eb643265
+  revision: 00edd5890928361065642134c0d22811002cfd1e
 last_actor:
-  type: human
-  id: hyhkjiy@163.com
-  display_name: james
+  type: agent
+  id: opencode:s46cc18f0392e38390a28
+  display_name: james (opencode)
   email: hyhkjiy@163.com
+  client_name: opencode
+  session_id: s46cc18f0392e38390a28
 created_at: 2026-12-11T22:08:33+08:00
-updated_at: 2026-12-11T22:20:24+08:00
+updated_at: 2026-12-11T22:37:18+08:00
