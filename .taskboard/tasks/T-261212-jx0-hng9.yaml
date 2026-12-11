@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261212-jx0-hng9
-version: 2
+version: 3
 contract_version: 1
-last_transaction_id: start-T-261212-jx0-hng9
+last_transaction_id: deliver-design-hng9
 tags:
 - bahoudu
 title: 确定乾卦 MVP 盲测问题与记录方式
@@ -56,4 +56,4 @@ last_actor:
   client_name: opencode
   session_id: sd6e118f03c5ef528a188
 created_at: 2026-12-12T01:09:00+08:00
-updated_at: 2026-12-12T01:30:45+08:00
+updated_at: 2026-12-12T01:34:54+08:00
