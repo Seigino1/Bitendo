@@ -1,0 +1,47 @@
+schema_version: 1
+id: T-261212-jx0-aef9
+version: 1
+contract_version: 1
+last_transaction_id: bahoudu-qian-3
+tags:
+- bahoudu
+title: 乾·九三｜暮桥关卡详设
+description: |-
+  ## 目标
+
+  把「夕惕若」转成苍穹高原第3段的可实施关卡图。环境线索为松绳先抖后落。核心行为为在桥墩逐段扣紧松结后穿过。
+
+  ## 交付
+
+  标注入场视线、交互物、判定顺序、错误反馈、安全落点与前后景衔接；列出灰盒占位、美术音效需求及主动提示文案。
+status: todo
+priority: high
+assignee:
+  display_name: james (opencode)
+  email: hyhkjiy@163.com
+workspace_key: github.com/Seigino1/Bitendo
+base_commit: 78d00a9
+target_branch: main
+worktree_policy: create
+requires_git_delivery: false
+branch: task/t-261212-jx0-aef9
+acceptance:
+- id: AC-1
+  text: 沿图演练「在桥墩逐段扣紧松结后穿过」，标明触发前后状态、爻灯变化和唯一结算点。
+  evidence_required: true
+- id: AC-2
+  text: 从「松绳先抖后落」推导错误尝试，记录反馈、复位和静音提示；重试仍可通关且保留已亮爻。
+  evidence_required: true
+delivery:
+  status: pending
+  worktree_branch: task/t-261212-jx0-aef9
+  updated_at: 2026-12-12T01:10:14+08:00
+last_actor:
+  type: agent
+  id: opencode:sd6e118f03c5ef528a188
+  display_name: james (opencode)
+  email: hyhkjiy@163.com
+  client_name: opencode
+  session_id: sd6e118f03c5ef528a188
+created_at: 2026-12-12T01:10:14+08:00
+updated_at: 2026-12-12T01:10:14+08:00
