@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261212-jx0-y9qq
-version: 1
+version: 2
 contract_version: 1
-last_transaction_id: bahoudu-proto
+last_transaction_id: start-demo-T-261212-jx0-y9qq
 tags:
 - bahoudu
 depends_on:
@@ -18,7 +18,7 @@ description: |-
   ## 目标
 
   以可替换占位图串起推窗选门、锁定乾卦、六爻顺行与挂灯归渡。在作品播放器内提供可重复试玩的固定版本。
-status: todo
+status: in_progress
 priority: high
 assignee:
   display_name: james (opencode)
@@ -37,9 +37,25 @@ acceptance:
   text: 九四两解分别实测；中途退出后续玩和本爻失败复位均保留已亮爻。
   evidence_required: true
 delivery:
-  status: pending
+  status: worktree
   worktree_branch: task/t-261212-jx0-y9qq
-  updated_at: 2026-12-12T01:12:19+08:00
+  updated_at: 2026-12-12T01:51:04+08:00
+ordinary_claim:
+  claim:
+    task_id: T-261212-jx0-y9qq
+    actor:
+      kind: agent
+      id: opencode:sd6e118f03c5ef528a188
+      display_name: james (opencode)
+    device_id: 046ac1bcad3a67d1852657ec00f531a1
+    owner_email: hyhkjiy@163.com
+    epoch: bahoudu-proto
+    version: 1
+    request_id: start-demo-T-261212-jx0-y9qq
+    origin:
+      checkout_id: 5af6b93a3f50f64e5b6b7d07de4a28944dd7fbfb46338962f2490afb6f10e8e0
+      attempt_id: 0beb79dde00ca4ac3859c855d54ccb3d
+  revision: 3beccd82bb8187731a1cb99c2a4f3179ea604997
 last_actor:
   type: agent
   id: opencode:sd6e118f03c5ef528a188
@@ -48,4 +64,4 @@ last_actor:
   client_name: opencode
   session_id: sd6e118f03c5ef528a188
 created_at: 2026-12-12T01:12:19+08:00
-updated_at: 2026-12-12T01:12:19+08:00
+updated_at: 2026-12-12T01:51:04+08:00
