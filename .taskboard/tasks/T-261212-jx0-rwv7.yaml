@@ -1,0 +1,50 @@
+schema_version: 1
+id: T-261212-jx0-rwv7
+version: 1
+contract_version: 1
+last_transaction_id: bahoudu-line-8-6
+tags:
+- bahoudu
+depends_on:
+- T-261212-jx0-h9ea
+- T-261212-jx0-3bvm
+title: 兑·上六｜散场湾关卡详设
+description: |-
+  ## 目标
+
+  将兑卦上六的爻义转成第6段可玩的行为解谜。散场湾的线索是水中掌声不断岸上乐师已收鼓，通关动作是解镜台缆接乐师同舟返渡。校对本爻经文并说明演绎依据。
+
+  ## 交付
+
+  依据乾卦盲测反馈，绘制入场、观察、误判、行动和离场分镜，标出交互物、前后区衔接、安全落点、美术音效需求和主动提示词。
+status: todo
+priority: normal
+assignee:
+  display_name: james (opencode)
+  email: hyhkjiy@163.com
+workspace_key: github.com/Seigino1/Bitendo
+base_commit: 78d00a9
+target_branch: main
+worktree_policy: create
+requires_git_delivery: false
+branch: task/t-261212-jx0-rwv7
+acceptance:
+- id: AC-1
+  text: 沿图走通「解镜台缆接乐师同舟返渡」，状态表写明输入、判定、一次性点爻和归渡的出口。
+  evidence_required: true
+- id: AC-2
+  text: 从「水中掌声不断岸上乐师已收鼓」构造一次误判，给出玩家可见的后果、静音线索和复位步骤；重试仍可完成本爻。
+  evidence_required: true
+delivery:
+  status: pending
+  worktree_branch: task/t-261212-jx0-rwv7
+  updated_at: 2026-12-12T01:19:36+08:00
+last_actor:
+  type: agent
+  id: opencode:sd6e118f03c5ef528a188
+  display_name: james (opencode)
+  email: hyhkjiy@163.com
+  client_name: opencode
+  session_id: sd6e118f03c5ef528a188
+created_at: 2026-12-12T01:19:36+08:00
+updated_at: 2026-12-12T01:19:36+08:00
