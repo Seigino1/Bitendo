@@ -3,7 +3,7 @@
   "device": "046ac1bcad3a67d1852657ec00f531a1",
   "platform": "macos",
   "computer_name": "James的MacBook Pro",
-  "enabled": false,
+  "enabled": true,
   "clients": [
     {
       "client": "Codex",
@@ -28,7 +28,7 @@
     {
       "client": "OpenCode",
       "configuration": "已配置",
-      "connected": "2026-12-11T14:19:13.980345+00:00"
+      "connected": "2026-12-11T14:19:49.601511+00:00"
     }
   ],
   "task_agents": [],
@@ -78,7 +78,7 @@
   "active_load": {
     "active_count": 0
   },
-  "last_seen_at": "2026-12-11T14:19:46.401667+00:00",
+  "last_seen_at": "2026-12-11T14:19:53.603576+00:00",
   "public_key": "907aac981d481614945f3d768ae2cb2d39d467ff79be30b70d37fb2d70c81a9f",
   "short_code": "jx0",
   "execution_config": {
@@ -109,5 +109,5 @@
       }
     }
   },
-  "updated": "2026-12-11T14:19:46.493245+00:00"
+  "updated": "2026-12-11T14:19:53.700156+00:00"
 }
