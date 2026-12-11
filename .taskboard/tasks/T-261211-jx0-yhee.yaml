@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261211-jx0-yhee
-version: 3
+version: 4
 contract_version: 1
-last_transaction_id: yhee-dev-start
+last_transaction_id: T-261211-jx0-yhee-verify-comment
 tags:
 - mvp
 depends_on:
@@ -73,10 +73,10 @@ ordinary_claim:
   revision: 00edd5890928361065642134c0d22811002cfd1e
 last_actor:
   type: agent
-  id: opencode:s46cc18f0392e38390a28
+  id: opencode:s10ce718f039dc10290908
   display_name: james (opencode)
   email: hyhkjiy@163.com
   client_name: opencode
-  session_id: s46cc18f0392e38390a28
+  session_id: s10ce718f039dc10290908
 created_at: 2026-12-11T22:08:33+08:00
-updated_at: 2026-12-11T22:37:18+08:00
+updated_at: 2026-12-11T22:47:42+08:00

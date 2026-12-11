@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "transaction_id": "T-261211-jx0-yhee-verify-comment",
+  "task_id": "T-261211-jx0-yhee",
+  "operation": "task_comment",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:s10ce718f039dc10290908",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "s10ce718f039dc10290908"
+  },
+  "occurred_at": "2026-12-11T22:47:42+08:00",
+  "note": "添加评论",
+  "before_version": 3,
+  "after_version": 4,
+  "changes": {},
+  "body": "测试站先收录第一版，发布第二版后同一链接更新且动态目录为空；过时审核被拒，试玩并收录第二版后恢复。\n在测试站先访问分享信息、文件和固定版本文件，再下架并重访三者均返回 404。R2 dev URL 关闭且无自定义域名，独立播放器不持有作品数据。\n真实 Google 普通身份请求管理接口得到 403。管理员下架后作者提交修订版仍返回 404，管理员恢复后文件返回 200。\n独立 Chrome 从首页分区打开《潮汐来信》《掌上终端 · 五层切片》《掌上剖面》并互动，检查下载文件类型与内容。"
+}
