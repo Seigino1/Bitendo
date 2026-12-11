@@ -25,3 +25,12 @@
 ## 部署
 
 仓库启用 Issues 和 Actions，Pages 来源使用 GitHub Actions。发布工作流仅部署 `site/`。投稿工作流读取限定名称的文件、验证格式和尺寸，将互动 HTML 作为数据保存。管理员可以在目录和作品文件中移除投稿。
+
+Cloudflare Pages 项目 `bitendo` 由 GitHub Actions 发布。推送新的 `deploy-*` 标签时，工作流检查该提交已经进入 `main`，然后将该版本的 `site/` 发布到生产环境。新投稿随下一个部署标签上线。仓库变量 `CLOUDFLARE_ACCOUNT_ID` 指定账户，仓库密钥 `CLOUDFLARE_API_TOKEN` 需要该账户的 Pages 编辑权限。
+
+在本地 `main` 上为当前提交选择一个新标签，连同主分支一起推送。例如：
+
+```sh
+git tag deploy-v1.2.0
+git push --atomic origin main refs/tags/deploy-v1.2.0
+```
