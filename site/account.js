@@ -34,9 +34,15 @@ function ownerControls(work){
   const result=await (await workRequest('/claim',{privateAccess:true,body:{token:work.draftToken}})).json();
   location.replace('#manage='+result.id);
  });
+ if(work.review){
+  async function moderate(op){await adminRequest('/'+work.id+'/'+op,{revision:work.revision});el('viewer').close();await listReview();}
+  if(work.blocked)button('恢复公开访问',()=>moderate('restore'));
+  else{if(!work.featured)button('将此版本收录到首页',()=>moderate('feature'));button('管理员下架',()=>moderate('block'));}
+ }
  if(!work.manage)return;
  button(work.published?'查看分享链接':'确认发布此版本',async()=>{
   const result=await (await workRequest('/'+work.id+'/publish',{privateAccess:true,body:{revision:work.revision}})).json();
+  if(result.blocked){el('viewDesc').textContent='已提交此版本，等待管理员恢复公开访问。';return;}
   const link=node('a','打开已发布作品');link.href=result.url;link.target='_blank';link.rel='noopener';
   const field=document.createElement('input');field.readOnly=true;field.value=result.url;field.setAttribute('aria-label','分享链接');field.onclick=()=>field.select();controls.append(field,link);
  });
@@ -44,10 +50,22 @@ function ownerControls(work){
  button('下架作品',async()=>{await workRequest('/'+work.id+'/withdraw',{privateAccess:true,body:{}});await route();el('viewDesc').textContent='作品已下架。';});
 }
 async function listMine(){
- const works=await (await workRequest('/mine',{privateAccess:true})).json();
+ const response=await workRequest('/mine',{privateAccess:true});const works=await response.json();
  const box=el('feature');box.replaceChildren(node('h2','我的作品'));
  for(const work of works){const link=node('a',work.title);link.href='#manage='+work.id;box.append(link,document.createElement('br'));}
  if(!works.length)box.append(node('p','还没有认领的作品。'));
+ if(response.headers.get('X-Bitendo-Admin')==='true'){const admin=node('a','审核公开作品');admin.href='#review';box.append(admin);}
+}
+async function adminRequest(path,data){
+ const headers=await sessionHeaders();const options={headers,cache:'no-store'};
+ if(data){headers['Content-Type']='application/json';options.method='POST';options.body=JSON.stringify(data);}
+ const response=await fetch('/api/admin/works'+path,options);if(!response.ok)throw Error((await response.json()).error);return response;
+}
+async function listReview(){
+ const items=await (await adminRequest('')).json();if(location.hash!=='#review')return;
+ const box=el('feature');box.replaceChildren(node('h2','审核公开作品'));el('more').replaceChildren();
+ for(const work of items){const row=node('p'),label=work.blocked?'已下架':work.featured?'首页已收录':'待收录';row.append(action(work.title+' · '+label,()=>openWork({...work,review:true})));box.append(row);}
+ if(!items.length)box.append(node('p','暂时没有已发布作品。'));
 }
 if(location.search.includes('resume=1')){
  const hash=sessionStorage.getItem('bitendo-return')||'#mine';sessionStorage.removeItem('bitendo-return');const url=new URL(location.href);url.searchParams.delete('resume');url.hash=hash;history.replaceState(null,'',url);

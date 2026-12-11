@@ -22,6 +22,8 @@
 
 草稿服务接收 `POST /api/drafts` 的 multipart 表单，字段为 `title`、`description`、`category`、`layers`、`file` 及可选的 `cover`，成功返回 `url` 和毫秒时间戳 `expires`。浏览器从链接片段取得凭证，经 Bearer 请求获取元数据与文件。草稿不加入静态目录。独立播放器只接收作品字节，不持有链接凭证。静态部署仍可使用原有 GitHub 投稿流程。
 
+在动态站点中，通过作品的私密链接使用 GitHub 或 Google 登录 Clerk。认领后可在「我的作品」中确认发布、上传新版或下架。公开分享链接始终指向作者确认发布的版本。管理员从「我的作品 → 审核公开作品」试玩并收录当前版本，可下架整件作品、检查修订版并恢复访问。用 Worker 配置 `CLERK_ISSUER` 指定开发实例，`ADMIN_USERS` 为逗号分隔的 Clerk 用户 ID，仅服务端读取。内置静态作品和动态收录的作品在首页共同展示。运行 `node tools/browser-catalog.mjs <测试站点源>` 可检查内置作品的浏览、互动和实际下载内容。
+
 在项目目录运行 `python3 -m http.server 8000 --directory site`，打开 <http://localhost:8000>。网站无前端构建依赖。
 
 `examples/` 存放内置互动作品的 HTML 模板。`tools/make_art.py` 绘制原创场景和切片条，`tools/build_examples.py` 生成内置作品。运行示例构建脚本需要 Pillow。公开投稿存放在 `site/works/`，目录由 `site/catalog.json` 管理。

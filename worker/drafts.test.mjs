@@ -67,7 +67,19 @@ test('signed sessions compete to claim; a failed storage check preserves the pub
   const publish=rev=>call(path+'/publish',owner,{revision:rev});const link=(await (await publish(v1)).json()).url;assert.equal((await (await publish(v1)).json()).url,link);
   const second=await token('<html>two');assert.equal((await call(path+'/claim',other,{token:second})).status,409);assert.ok((await call(path+'/claim',owner,{token:second})).ok);
   const v2=await revision(),head=f.env.FILES.head;f.env.FILES.head=()=>null;assert.equal((await publish(v2)).status,409);assert.equal(await (await call(path+'/file',other)).text(),'<html>one');
-  f.env.FILES.head=head;assert.equal((await (await publish(v2)).json()).url,link);assert.equal(await (await call(path+'/file',other)).text(),'<html>two');
+  f.env.FILES.head=head;
+  f.env.ADMIN_USERS='user_reviewer';const reviewer=await jwt('reviewer');
+  const moderate=(op,rev,session=reviewer)=>f.request('/api/admin/works'+path+'/'+op,{method:'POST',headers:{Authorization:'Bearer '+session,'Content-Type':'application/json'},body:JSON.stringify({revision:rev})});
+  const catalog=async()=>(await (await f.request('/api/catalog')).json()).map(work=>work.revision);
+  assert.equal((await moderate('feature',v1,owner)).status,403);assert.ok((await moderate('feature',v1)).ok);assert.deepEqual(await catalog(),[v1]);
+  assert.equal((await (await publish(v2)).json()).url,link);assert.equal(await (await call(path+'/file',other)).text(),'<html>two');
+  assert.deepEqual(await catalog(),[]);assert.equal((await moderate('feature',v1)).status,409);assert.ok((await moderate('feature',v2)).ok);
+  assert.deepEqual(await catalog(),[v2]);const old=path+'/file?version='+v2;const cached=await call(old,other);assert.match(cached.headers.get('cache-control'),/no-store/);
+  assert.ok((await moderate('block',v2)).ok);assert.deepEqual(await catalog(),[]);
+  for(const address of [path,path+'/file',old,path+'/file?version='+v1,path+'/cover'])assert.equal((await call(address,other)).status,404);
+  const third=await token('<html>three');assert.ok((await call(path+'/claim',owner,{token:third})).ok);const v3=await revision();assert.ok((await publish(v3)).ok);
+  assert.equal((await call(path+'/file',other)).status,404);assert.equal((await moderate('restore',v3,owner)).status,403);assert.ok((await moderate('restore',v3)).ok);
+  assert.equal(await (await call(path+'/file',other)).text(),'<html>three');assert.deepEqual(await catalog(),[]);
   assert.ok((await call(path+'/withdraw',owner,{})).ok);assert.equal((await call(path+'/file',other)).status,404);
  }finally{await new Promise(resolve=>jwks.close(resolve));}
 });
