@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261211-jx0-yhee
-version: 10
+version: 11
 contract_version: 1
-last_transaction_id: T-261211-jx0-yhee-verify-AC-4
+last_transaction_id: T-261211-jx0-yhee-verify-done
 tags:
 - mvp
 depends_on:
@@ -27,7 +27,7 @@ description: |-
   ## 依赖与验证条件
 
   验收需要管理员和普通作者测试身份，以及至少一件发布过两个版本的作品。
-status: in_review
+status: done
 priority: normal
 assignee:
   display_name: james (opencode)
@@ -60,6 +60,9 @@ delivery:
   worktree_branch: task/t-261211-jx0-yhee
   merge_commit: 2d2e40f6b57d96714317b5b6236bf4338d6c3c24
   pushed_commit: 2d2e40f6b57d96714317b5b6236bf4338d6c3c24
+  verification:
+    state: verified
+    detail: 已核实合并与推送提交均可从远端目标分支 main 的 2d2e40f6b57d 追溯
   change_manifest:
     base_commit: 7b863bf0ed72019ce3c046754dd49f634aded9fb
     head_commit: 2d2e40f6b57d96714317b5b6236bf4338d6c3c24
@@ -93,4 +96,4 @@ last_actor:
   client_name: opencode
   session_id: s10ce718f039dc10290908
 created_at: 2026-12-11T22:08:33+08:00
-updated_at: 2026-12-11T22:48:38+08:00
+updated_at: 2026-12-11T22:48:46+08:00
