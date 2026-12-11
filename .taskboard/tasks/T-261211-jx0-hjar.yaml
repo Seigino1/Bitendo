@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261211-jx0-hjar
-version: 6
+version: 7
 contract_version: 1
-last_transaction_id: hjar-dev-review
+last_transaction_id: hjar-dev-AC-1
 tags:
 - mvp
 depends_on:
@@ -36,6 +36,7 @@ acceptance:
 - id: AC-1
   text: 从真实 MCP 客户端提交客户端可读的本地 HTML，取得私密链接；在另一浏览器试玩成功，作者可接续网页认领流程。远程服务不依赖客户端磁盘路径。
   evidence_required: true
+  checked: true
 - id: AC-2
   text: 经网页和 MCP 分别提交同一份超限或格式错误的文件，两者均拒绝创建草稿。MCP 成功上传后，游客无法通过公开入口访问该草稿；MCP 无作者发布或管理权限。
   evidence_required: true
@@ -73,4 +74,4 @@ last_actor:
   client_name: opencode
   session_id: s10ce718f039dc10290908
 created_at: 2026-12-11T22:08:25+08:00
-updated_at: 2026-12-11T22:41:19+08:00
+updated_at: 2026-12-11T22:41:33+08:00
