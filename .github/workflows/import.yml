@@ -1,0 +1,49 @@
+name: Import submission
+on:
+  issues:
+    types: [opened, edited, reopened]
+permissions:
+  contents: write
+  issues: write
+jobs:
+  import:
+    if: startsWith(github.event.issue.title, '[Bitendo] ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: Pillow
+      - name: Validate and publish immutable submission
+        env:
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          set -eu
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5 6 7 8; do
+            git fetch -q origin main
+            git reset --hard origin/main
+            python tools/import_work.py
+            git add -- site/catalog.json site/works
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -qm "Publish community work #$ISSUE"
+            if git push origin HEAD:main; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1
+      - name: Report accepted submission
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: gh issue close "$ISSUE" --comment "作品已收录，网站更新后即可在线体验和下载。"
+      - name: Report import failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: gh issue comment "$ISSUE" --body "未能导入作品。请检查附件是否为 Bitendo 网站生成的 ZIP，修正投稿正文后会自动重试。"

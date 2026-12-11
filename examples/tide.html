@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>潮汐来信</title><style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#1b373b;color:#ffebc7;font:600 15px system-ui}body{display:grid;grid-template-rows:1fr auto}canvas{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;min-height:0;touch-action:none}footer{display:flex;justify-content:space-between;align-items:center;padding:10px 4%;gap:8px}button{border:0;background:#f2c17f;color:#243738;padding:8px 14px;font:inherit;cursor:pointer}</style><canvas id="sea" width="440" height="208" tabindex="0"></canvas><footer><span id="status">驶向亮起的浮标 · 方向键或点按海面</span><button id="start">开始航行</button></footer><script>
+const cv=document.querySelector('canvas'),g=cv.getContext('2d'),statusLine=document.querySelector('#status'),button=document.querySelector('button');
+const coast=new Image(),boat=new Image();coast.src='@harbor';boat.src='@launch';
+const buoys=[[328,143],[54,168],[208,125],[403,186],[131,149]],keys=new Set();
+let x=206,y=173,angle=1.9,playing=false,score=0,last=0,elapsed=0,target=null;
+function stack(x,y,turn){
+ for(let z=0;z<22;z++){g.save();g.translate(Math.round(x),Math.round(y-z*.67));g.scale(1,.63);g.rotate(turn);g.drawImage(boat,z*22,0,22,40,-11,-20,22,40);g.restore();}
+}
+function update(dt){
+ if(!playing)return;
+ elapsed+=dt;
+ let dx=+keys.has('ArrowRight')-keys.has('ArrowLeft'),dy=+keys.has('ArrowDown')-keys.has('ArrowUp');
+ if(dx||dy)target=null;
+ else if(target){dx=target[0]-x;dy=target[1]-y;if(Math.hypot(dx,dy)<2){target=null;dx=dy=0;}}
+ let n=Math.hypot(dx,dy);if(n){x=Math.max(12,Math.min(428,x+dx/n*64*dt));y=Math.max(121,Math.min(198,y+dy/n*64*dt));angle=Math.atan2(dy,dx)-Math.PI/2;}
+ if(Math.hypot(x-buoys[score][0],y-buoys[score][1])<12){score++;if(score===5){playing=false;button.textContent='再航行一次';statusLine.textContent='五封来信已送达 · '+elapsed.toFixed(1)+' 秒';return;}}
+ statusLine.textContent='已投递 '+score+' / 5　·　'+elapsed.toFixed(1)+' s';
+}
+function draw(t){
+ const dt=Math.min(.07,(t-last)/1000);last=t;update(dt);g.imageSmoothingEnabled=false;
+ if(coast.complete&&coast.naturalWidth)g.drawImage(coast,0,0);
+ buoys.forEach(([bx,by],i)=>{let by2=by+Math.round(Math.sin(t*.002+i));g.fillStyle='#406e70';g.fillRect(bx-4,by+1,9,2);g.fillStyle=i<score?'#a7c9b4':'#f2b675';g.fillRect(bx-3,by2-4,7,5);g.fillStyle='#514a45';g.fillRect(bx,by2-9,2,6);g.fillStyle=i===score?'#fff9b5':'#c27958';g.fillRect(bx-1,by2-11,4,4);if(i===score){g.strokeStyle='#ffda88';g.beginPath();g.ellipse(bx,by+1,9+Math.sin(t*.004)*2,3,0,0,Math.PI*2);g.stroke();}});
+ if(boat.complete&&boat.naturalWidth){g.fillStyle='#2c6970';g.beginPath();g.ellipse(x+2,y+2,14,5,0,0,7);g.fill();stack(x,y+Math.sin(t*.002)*.6,angle);}
+ requestAnimationFrame(draw);
+}
+button.onclick=()=>{x=206;y=173;score=elapsed=0;playing=true;target=null;button.textContent='重新开始';cv.focus();};
+cv.onpointerdown=e=>{if(!playing)button.click();const r=cv.getBoundingClientRect(),s=Math.min(r.width/440,r.height/208);target=[Math.max(12,Math.min(428,(e.clientX-r.left-(r.width-440*s)/2)/s)),Math.max(121,Math.min(198,(e.clientY-r.top-(r.height-208*s)/2)/s))];};
+onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();keys.add(e.key);}};onkeyup=e=>keys.delete(e.key);onblur=()=>keys.clear();requestAnimationFrame(draw);
+</script></html>

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "tide",
+    "title": "潮汐来信",
+    "category": "games",
+    "description": "驾驶一艘橘红色邮船，沿灯塔海岸寻找五座浮标，把来信送到海上。",
+    "author": "Bitendo",
+    "cover": "assets/tide-cover.png",
+    "layers": 1
+  },
+  {
+    "id": "launch",
+    "title": "灯塔邮船",
+    "category": "models",
+    "description": "22 张水平切片叠成一艘沿岸邮船，甲板、驾驶舱和烟囱均可旋转查看。",
+    "author": "Bitendo",
+    "cover": "assets/launch-cover.png",
+    "layers": 22
+  },
+  {
+    "id": "pocket",
+    "title": "掌上剖面",
+    "category": "other",
+    "description": "转动这部像素手机，再拉开五层结构，查看中框、主板、电池与屏幕的位置。",
+    "author": "Bitendo",
+    "cover": "assets/pocket-cover.png",
+    "layers": 1
+  }
+]

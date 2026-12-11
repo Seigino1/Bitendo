@@ -1,0 +1,35 @@
+name: Publish Bitendo
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/publish.yml']
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Import submission]
+    types: [completed]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: bitendo-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publish
+        id: publish
+        uses: actions/deploy-pages@v4

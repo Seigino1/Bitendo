@@ -1,0 +1,21 @@
+from pathlib import Path
+import base64, json
+root=Path(__file__).resolve().parents[1]
+site=root/'site'
+def add_example(id,title,category,desc,source,cover,layers=1):
+    if source.endswith('.html'):
+        data=(root/'examples'/source).read_text()
+        for name in ['harbor','launch','phone']:
+            data=data.replace('@'+name,'data:image/png;base64,'+base64.b64encode((site/'assets'/(name+'.png')).read_bytes()).decode())
+        content=data.encode()
+    else:content=(site/'assets'/source).read_bytes()
+    entry=dict(id=id,title=title,category=category,description=desc,author='Bitendo',cover=cover,layers=layers)
+    (site/'works'/(id+'.json')).write_text(json.dumps({'data':base64.b64encode(content).decode()},separators=(',',':')))
+    return entry
+entries=[
+    add_example('tide','潮汐来信','games','驾驶一艘橘红色邮船，沿灯塔海岸寻找五座浮标，把来信送到海上。','tide.html','assets/tide-cover.png'),
+    add_example('launch','灯塔邮船','models','22 张水平切片叠成一艘沿岸邮船，甲板、驾驶舱和烟囱均可旋转查看。','launch.png','assets/launch-cover.png',22),
+    add_example('pocket','掌上剖面','other','转动这部像素手机，再拉开五层结构，查看中框、主板、电池与屏幕的位置。','pocket.html','assets/pocket-cover.png')]
+catalog=site/'catalog.json'
+community=[item for item in json.loads(catalog.read_text()) if item['id'].startswith('community-')] if catalog.exists() else []
+catalog.write_text(json.dumps(community+entries,ensure_ascii=False,indent=2)+'\n')
