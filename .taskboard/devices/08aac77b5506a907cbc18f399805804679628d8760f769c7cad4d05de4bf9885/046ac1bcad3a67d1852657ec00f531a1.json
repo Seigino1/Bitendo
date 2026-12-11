@@ -8,7 +8,7 @@
     {
       "client": "Codex",
       "configuration": "已配置",
-      "connected": "2026-12-11T07:23:35.690320+00:00"
+      "connected": "2026-12-11T12:14:41.513050+00:00"
     },
     {
       "client": "Claude Code",
@@ -23,25 +23,25 @@
     {
       "client": "Antigravity",
       "configuration": "已配置",
-      "connected": "2026-12-11T08:07:48.652507+00:00"
+      "connected": "2026-12-11T14:19:08.979827+00:00"
     },
     {
       "client": "OpenCode",
       "configuration": "已配置",
-      "connected": "2026-12-11T08:07:49.590386+00:00"
+      "connected": "2026-12-11T14:19:13.980345+00:00"
     }
   ],
   "task_agents": [],
   "harness_health": [
     {
-      "kind": "codex",
-      "instance_id": "codex-67063-1795430198278950000-0",
+      "kind": "opencode",
+      "instance_id": "opencode-20207-1796865462548733000-0",
       "status": "ready",
       "supports_dispatch": true,
       "controlled_chat": true,
-      "version": "0.176.0-alpha.10",
-      "detail": "已检测到本机 Codex 登录凭据",
-      "checked_at": "2026-12-11T08:07:57.042124+00:00"
+      "version": "2.5.1",
+      "detail": "已检测到本机 OpenCode 登录凭据",
+      "checked_at": "2026-12-11T14:19:42.546298+00:00"
     },
     {
       "kind": "antigravity",
@@ -51,27 +51,17 @@
       "controlled_chat": true,
       "version": "1.5.29",
       "detail": "Antigravity 尚未登录，请先在终端运行 agy 完成登录",
-      "checked_at": "2026-12-11T08:07:57.042124+00:00"
+      "checked_at": "2026-12-11T14:19:42.546298+00:00"
     },
     {
-      "kind": "opencode",
-      "instance_id": "opencode-20207-1796865462548733000-0",
+      "kind": "codex",
+      "instance_id": "codex-67063-1795430198278950000-0",
       "status": "ready",
       "supports_dispatch": true,
       "controlled_chat": true,
-      "version": "2.5.1",
-      "detail": "已检测到本机 OpenCode 登录凭据",
-      "checked_at": "2026-12-11T08:07:57.042124+00:00"
-    },
-    {
-      "kind": "claude",
-      "instance_id": "claude-40859-1796871169635990000-2",
-      "status": "unauthenticated",
-      "supports_dispatch": true,
-      "controlled_chat": true,
-      "version": "2.1.331",
-      "detail": "Claude Code 登录态检查失败，请先在终端运行 claude auth login",
-      "checked_at": "2026-12-11T08:07:57.042124+00:00"
+      "version": "0.176.0-alpha.10",
+      "detail": "已检测到本机 Codex 登录凭据",
+      "checked_at": "2026-12-11T14:19:42.546298+00:00"
     }
   ],
   "capabilities": [
@@ -88,7 +78,7 @@
   "active_load": {
     "active_count": 0
   },
-  "last_seen_at": "2026-12-11T08:07:57.045794+00:00",
+  "last_seen_at": "2026-12-11T14:19:42.550261+00:00",
   "public_key": "907aac981d481614945f3d768ae2cb2d39d467ff79be30b70d37fb2d70c81a9f",
   "short_code": "jx0",
   "execution_config": {
@@ -119,5 +109,5 @@
       }
     }
   },
-  "updated": "2026-12-11T14:19:35.278895+00:00"
+  "updated": "2026-12-11T14:19:42.651537+00:00"
 }
