@@ -8,7 +8,7 @@
     {
       "client": "Codex",
       "configuration": "已配置",
-      "connected": "2026-12-11T08:17:34.199065+00:00"
+      "connected": "2026-12-11T09:57:22.502957+00:00"
     },
     {
       "client": "Claude Code",
@@ -31,7 +31,11 @@
       "connected": null
     }
   ],
-  "task_agents": [],
+  "task_agents": [
+    "Codex CLI #1 · 已检测到",
+    "Antigravity CLI #2 · 已检测到",
+    "Claude Code CLI #3 · 已检测到"
+  ],
   "harness_health": [
     {
       "kind": "codex",
@@ -76,5 +80,5 @@
   "last_seen_at": "2026-12-11T08:19:30.438640+00:00",
   "public_key": "faae9d8d35ef11d8be67b963167b2e04e9f16d8de1879046e7e8163ec7beb8ae",
   "short_code": "txa",
-  "updated": "2026-12-11T08:19:30.515166+00:00"
+  "updated": "2026-12-11T09:57:43.866781+00:00"
 }
