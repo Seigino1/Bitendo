@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "transaction_id": "T-261211-jx0-h8ey-verify-comment",
+  "task_id": "T-261211-jx0-h8ey",
+  "operation": "task_comment",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:s10ce718f039dc10290908",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "s10ce718f039dc10290908"
+  },
+  "occurred_at": "2026-12-11T22:46:53+08:00",
+  "note": "添加评论",
+  "before_version": 6,
+  "after_version": 7,
+  "changes": {},
+  "body": "GitHub 和 Google 两个不同 Clerk 身份均回到原草稿、认领并确认发布；发布前 404，发布后独立未登录 Chrome 游玩并下载。\n两个独立签名会话并发请求，结果 200/409；其他用户更新、发布和下架被拒。重复发布链接稳定。\n测试 R2 head 暂时失败，旧版继续可读；就绪后同一 URL 返回新版，主动下架后请求返回 404。"
+}
