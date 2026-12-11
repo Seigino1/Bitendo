@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "transaction_id": "bitendo-v1-mcp-draft-20261211",
+  "task_id": "T-261211-jx0-hjar",
+  "operation": "task_create",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:s159ca18f035d724e02510",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "s159ca18f035d724e02510"
+  },
+  "occurred_at": "2026-12-11T22:08:25+08:00",
+  "note": "创建任务",
+  "before_version": null,
+  "after_version": 1,
+  "changes": {
+    "status": {
+      "after": "todo"
+    },
+    "title": {
+      "after": "通过 MCP 上传本地作品并将私密试玩链接交给作者"
+    },
+    "task_type": {
+      "after": null
+    },
+    "tags": {
+      "after": []
+    },
+    "preferred_devices": {
+      "after": []
+    },
+    "preferred_cli": {
+      "after": null
+    },
+    "preferred_model": {
+      "after": null
+    },
+    "routing_reason": {
+      "after": null
+    },
+    "depends_on": {
+      "after": [
+        "T-261211-jx0-1578"
+      ]
+    },
+    "description": {
+      "after": "## 目标\n\n让 Agent 从客户端可读的本地文件创建匿名草稿，返回私密试玩链接，作者可在网页继续认领和确认发布。\n\n## 范围与约束\n\n- 复用网页草稿服务的校验、配额、24 小时过期清理及沙箱。文件内容由客户端传输。\n- MCP 仅拥有匿名创建草稿的能力。作者身份、发布、收录及下架由相应网页流程处理。\n\n## 依赖与验证条件\n\n接口开发依赖匿名草稿任务，可与网页登录开发并行。作者认领的集成验收需要网页登录发布功能可用。"
+    },
+    "non_goals": {
+      "after": []
+    },
+    "acceptance": {
+      "after": [
+        {
+          "id": "AC-1",
+          "text": "从真实 MCP 客户端提交客户端可读的本地 HTML，取得私密链接；在另一浏览器试玩成功，作者可接续网页认领流程。远程服务不依赖客户端磁盘路径。",
+          "evidence_required": true
+        },
+        {
+          "id": "AC-2",
+          "text": "经网页和 MCP 分别提交同一份超限或格式错误的文件，两者均拒绝创建草稿。MCP 成功上传后，游客无法通过公开入口访问该草稿；MCP 无作者发布或管理权限。",
+          "evidence_required": true
+        }
+      ]
+    },
+    "contract_version": {
+      "after": 1
+    },
+    "priority": {
+      "after": "normal"
+    },
+    "assignee": {
+      "after": {
+        "display_name": "james (opencode)",
+        "email": "hyhkjiy@163.com"
+      }
+    },
+    "target_branch": {
+      "after": "main"
+    },
+    "worktree_policy": {
+      "after": "create"
+    },
+    "requires_git_delivery": {
+      "after": true
+    },
+    "auto_run": {
+      "after": false
+    },
+    "capability_policy": {
+      "after": null
+    }
+  }
+}
