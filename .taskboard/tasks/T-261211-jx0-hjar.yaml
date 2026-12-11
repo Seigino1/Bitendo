@@ -1,8 +1,8 @@
 schema_version: 1
 id: T-261211-jx0-hjar
-version: 8
+version: 9
 contract_version: 1
-last_transaction_id: hjar-dev-AC-2
+last_transaction_id: hjar-dev-done
 tags:
 - mvp
 depends_on:
@@ -21,7 +21,7 @@ description: |-
   ## 依赖与验证条件
 
   接口开发依赖匿名草稿任务，可与网页登录开发并行。作者认领的集成验收需要网页登录发布功能可用。
-status: in_review
+status: done
 priority: normal
 assignee:
   display_name: james (opencode)
@@ -46,6 +46,9 @@ delivery:
   worktree_branch: task/t-261211-jx0-hjar
   merge_commit: 7b863bf0ed72019ce3c046754dd49f634aded9fb
   pushed_commit: 7b863bf0ed72019ce3c046754dd49f634aded9fb
+  verification:
+    state: verified
+    detail: 已核实合并与推送提交均可从远端目标分支 main 的 7b863bf0ed72 追溯
   change_manifest:
     base_commit: 4b61242b43ec8667317de0b0007c038af4244d7f
     head_commit: b92278e526a0f61b1c7ac181733d8c007c2eb2e4
@@ -75,4 +78,4 @@ last_actor:
   client_name: opencode
   session_id: s10ce718f039dc10290908
 created_at: 2026-12-11T22:08:25+08:00
-updated_at: 2026-12-11T22:41:40+08:00
+updated_at: 2026-12-11T22:41:48+08:00

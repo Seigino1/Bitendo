@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "transaction_id": "hjar-dev-done",
+  "task_id": "T-261211-jx0-hjar",
+  "operation": "task_transition",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:s10ce718f039dc10290908",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "s10ce718f039dc10290908"
+  },
+  "occurred_at": "2026-12-11T22:41:48+08:00",
+  "note": "",
+  "before_version": 8,
+  "after_version": 9,
+  "changes": {
+    "status": {
+      "before": "in_review",
+      "after": "done"
+    },
+    "delivery": {
+      "before": {
+        "status": "pushed",
+        "worktree_branch": "task/t-261211-jx0-hjar",
+        "merge_commit": "7b863bf0ed72019ce3c046754dd49f634aded9fb",
+        "pushed_commit": "7b863bf0ed72019ce3c046754dd49f634aded9fb",
+        "change_manifest": {
+          "base_commit": "4b61242b43ec8667317de0b0007c038af4244d7f",
+          "head_commit": "b92278e526a0f61b1c7ac181733d8c007c2eb2e4",
+          "changed_files": [
+            {
+              "status": "A",
+              "path": "mcp/README.md"
+            },
+            {
+              "status": "A",
+              "path": "mcp/package-lock.json"
+            },
+            {
+              "status": "A",
+              "path": "mcp/package.json"
+            },
+            {
+              "status": "A",
+              "path": "mcp/server.js"
+            },
+            {
+              "status": "A",
+              "path": "mcp/test-client.js"
+            }
+          ],
+          "unattributed_paths": [
+            {
+              "path": "mcp/node_modules/",
+              "reason": "被 Git 忽略且不在构建缓存白名单内；未计入业务交付"
+            }
+          ],
+          "commits": [
+            {
+              "oid": "b92278e526a0f61b1c7ac181733d8c007c2eb2e4",
+              "subject": "Create private Bitendo drafts from local files over MCP stdio"
+            }
+          ]
+        },
+        "updated_at": "2026-12-11T22:41:10+08:00"
+      },
+      "after": {
+        "status": "pushed",
+        "worktree_branch": "task/t-261211-jx0-hjar",
+        "merge_commit": "7b863bf0ed72019ce3c046754dd49f634aded9fb",
+        "pushed_commit": "7b863bf0ed72019ce3c046754dd49f634aded9fb",
+        "verification": {
+          "state": "verified",
+          "detail": "已核实合并与推送提交均可从远端目标分支 main 的 7b863bf0ed72 追溯"
+        },
+        "change_manifest": {
+          "base_commit": "4b61242b43ec8667317de0b0007c038af4244d7f",
+          "head_commit": "b92278e526a0f61b1c7ac181733d8c007c2eb2e4",
+          "changed_files": [
+            {
+              "status": "A",
+              "path": "mcp/README.md"
+            },
+            {
+              "status": "A",
+              "path": "mcp/package-lock.json"
+            },
+            {
+              "status": "A",
+              "path": "mcp/package.json"
+            },
+            {
+              "status": "A",
+              "path": "mcp/server.js"
+            },
+            {
+              "status": "A",
+              "path": "mcp/test-client.js"
+            }
+          ],
+          "unattributed_paths": [
+            {
+              "path": "mcp/node_modules/",
+              "reason": "被 Git 忽略且不在构建缓存白名单内；未计入业务交付"
+            }
+          ],
+          "commits": [
+            {
+              "oid": "b92278e526a0f61b1c7ac181733d8c007c2eb2e4",
+              "subject": "Create private Bitendo drafts from local files over MCP stdio"
+            }
+          ]
+        },
+        "updated_at": "2026-12-11T22:41:10+08:00"
+      }
+    }
+  }
+}
