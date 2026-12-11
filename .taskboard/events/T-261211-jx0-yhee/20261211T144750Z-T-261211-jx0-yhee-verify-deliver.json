@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "transaction_id": "T-261211-jx0-yhee-verify-deliver",
+  "task_id": "T-261211-jx0-yhee",
+  "operation": "delivery_update",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:s10ce718f039dc10290908",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "s10ce718f039dc10290908"
+  },
+  "occurred_at": "2026-12-11T22:47:50+08:00",
+  "note": "",
+  "before_version": 4,
+  "after_version": 5,
+  "changes": {
+    "delivery": {
+      "before": {
+        "status": "worktree",
+        "worktree_branch": "task/t-261211-jx0-yhee",
+        "updated_at": "2026-12-11T22:37:18+08:00"
+      },
+      "after": {
+        "status": "pushed",
+        "worktree_branch": "task/t-261211-jx0-yhee",
+        "merge_commit": "2d2e40f6b57d96714317b5b6236bf4338d6c3c24",
+        "pushed_commit": "2d2e40f6b57d96714317b5b6236bf4338d6c3c24",
+        "change_manifest": {
+          "base_commit": "7b863bf0ed72019ce3c046754dd49f634aded9fb",
+          "head_commit": "2d2e40f6b57d96714317b5b6236bf4338d6c3c24",
+          "changed_files": [
+            {
+              "status": "M",
+              "path": "README.md"
+            },
+            {
+              "status": "M",
+              "path": "site/account.js"
+            },
+            {
+              "status": "M",
+              "path": "site/app.js"
+            },
+            {
+              "status": "A",
+              "path": "tools/browser-catalog.mjs"
+            },
+            {
+              "status": "M",
+              "path": "worker/drafts.js"
+            },
+            {
+              "status": "M",
+              "path": "worker/drafts.test.mjs"
+            }
+          ],
+          "ignored_build_cache": [
+            "node_modules/"
+          ],
+          "unattributed_paths": [
+            {
+              "path": ".wrangler/",
+              "reason": "被 Git 忽略且不在构建缓存白名单内；未计入业务交付"
+            }
+          ],
+          "commits": [
+            {
+              "oid": "2d2e40f6b57d96714317b5b6236bf4338d6c3c24",
+              "subject": "Moderate reviewed versions and gate all public reads after takedown"
+            }
+          ]
+        },
+        "updated_at": "2026-12-11T22:47:50+08:00"
+      }
+    }
+  }
+}
