@@ -1,8 +1,10 @@
 schema_version: 1
 id: T-261211-txa-4a81
-version: 9
+version: 10
 contract_version: 1
-last_transaction_id: tx-20261211T141003Z-c88774fb1cc22663
+last_transaction_id: tx-20261211T142128Z-18f0f3f3d34ebc10
+tags:
+- mvp
 title: 将 bitendo.online 的名称服务器切换到 Cloudflare 并回传 GoDaddy 截图
 description: |-
   在 https://dcc.godaddy.com/control/portfolio 打开 bitendo.online。域名继续在 GoDaddy 续费，Cloudflare 端已配置好。
@@ -64,4 +66,4 @@ last_actor:
   display_name: james
   email: hyhkjiy@163.com
 created_at: 2026-12-11T17:28:58+08:00
-updated_at: 2026-12-11T22:10:03+08:00
+updated_at: 2026-12-11T22:21:28+08:00
