@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "transaction_id": "bahoudu-trial",
+  "task_id": "T-261212-jx0-h9ea",
+  "operation": "task_create",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:sd6e118f03c5ef528a188",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "sd6e118f03c5ef528a188"
+  },
+  "occurred_at": "2026-12-12T01:12:26+08:00",
+  "note": "创建任务",
+  "before_version": null,
+  "after_version": 1,
+  "changes": {
+    "status": {
+      "after": "todo"
+    },
+    "title": {
+      "after": "执行乾卦 MVP 盲测并决定扩章或返修"
+    },
+    "task_type": {
+      "after": null
+    },
+    "tags": {
+      "after": [
+        "bahoudu"
+      ]
+    },
+    "preferred_devices": {
+      "after": []
+    },
+    "preferred_cli": {
+      "after": null
+    },
+    "preferred_model": {
+      "after": null
+    },
+    "routing_reason": {
+      "after": null
+    },
+    "depends_on": {
+      "after": [
+        "T-261212-jx0-hng9",
+        "T-261212-jx0-y9qq"
+      ]
+    },
+    "description": {
+      "after": "## 目标\n\n用同一版样章招募首次接触者试玩，现场记录观察、动作、误解和提示使用。用结果决定其他七章的设计约束。"
+    },
+    "non_goals": {
+      "after": []
+    },
+    "acceptance": {
+      "after": [
+        {
+          "id": "AC-1",
+          "text": "提供样章版本、匿名逐关观察和玩家原话，覆盖静音、上九折返与退出续玩。",
+          "evidence_required": true
+        },
+        {
+          "id": "AC-2",
+          "text": "给出继续、局部返修或重新验证的结论及理由；需返修时标出关卡、修改点和复测条件。",
+          "evidence_required": true
+        }
+      ]
+    },
+    "contract_version": {
+      "after": 1
+    },
+    "priority": {
+      "after": "high"
+    },
+    "assignee": {
+      "after": {
+        "display_name": "james (opencode)",
+        "email": "hyhkjiy@163.com"
+      }
+    },
+    "target_branch": {
+      "after": "main"
+    },
+    "worktree_policy": {
+      "after": "create"
+    },
+    "requires_git_delivery": {
+      "after": false
+    },
+    "auto_run": {
+      "after": false
+    },
+    "capability_policy": {
+      "after": null
+    }
+  }
+}
