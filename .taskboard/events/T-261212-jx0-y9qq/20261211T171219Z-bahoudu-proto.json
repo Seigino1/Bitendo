@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "transaction_id": "bahoudu-proto",
+  "task_id": "T-261212-jx0-y9qq",
+  "operation": "task_create",
+  "actor": {
+    "type": "agent",
+    "id": "opencode:sd6e118f03c5ef528a188",
+    "display_name": "james (opencode)",
+    "email": "hyhkjiy@163.com",
+    "client_name": "opencode",
+    "session_id": "sd6e118f03c5ef528a188"
+  },
+  "occurred_at": "2026-12-12T01:12:19+08:00",
+  "note": "创建任务",
+  "before_version": null,
+  "after_version": 1,
+  "changes": {
+    "status": {
+      "after": "todo"
+    },
+    "title": {
+      "after": "制作乾卦六爻可玩灰盒样章"
+    },
+    "task_type": {
+      "after": null
+    },
+    "tags": {
+      "after": [
+        "bahoudu"
+      ]
+    },
+    "preferred_devices": {
+      "after": []
+    },
+    "preferred_cli": {
+      "after": null
+    },
+    "preferred_model": {
+      "after": null
+    },
+    "routing_reason": {
+      "after": null
+    },
+    "depends_on": {
+      "after": [
+        "T-261212-jx0-as0n",
+        "T-261212-jx0-5aer",
+        "T-261212-jx0-aef9",
+        "T-261212-jx0-ants",
+        "T-261212-jx0-ecc3",
+        "T-261212-jx0-vec7",
+        "T-261212-jx0-vjqr"
+      ]
+    },
+    "description": {
+      "after": "## 目标\n\n以可替换占位图串起推窗选门、锁定乾卦、六爻顺行与挂灯归渡。在作品播放器内提供可重复试玩的固定版本。"
+    },
+    "non_goals": {
+      "after": []
+    },
+    "acceptance": {
+      "after": [
+        {
+          "id": "AC-1",
+          "text": "从新档走完六爻返回渡亭，只有上九结算后才能离卦。",
+          "evidence_required": true
+        },
+        {
+          "id": "AC-2",
+          "text": "九四两解分别实测；中途退出后续玩和本爻失败复位均保留已亮爻。",
+          "evidence_required": true
+        }
+      ]
+    },
+    "contract_version": {
+      "after": 1
+    },
+    "priority": {
+      "after": "high"
+    },
+    "assignee": {
+      "after": {
+        "display_name": "james (opencode)",
+        "email": "hyhkjiy@163.com"
+      }
+    },
+    "target_branch": {
+      "after": "main"
+    },
+    "worktree_policy": {
+      "after": "create"
+    },
+    "requires_git_delivery": {
+      "after": true
+    },
+    "auto_run": {
+      "after": false
+    },
+    "capability_policy": {
+      "after": null
+    }
+  }
+}
