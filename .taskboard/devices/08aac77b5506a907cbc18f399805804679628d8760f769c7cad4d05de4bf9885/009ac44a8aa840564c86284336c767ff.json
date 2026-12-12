@@ -1,0 +1,68 @@
+{
+  "owner": "hyhkjiy@163.com",
+  "device": "009ac44a8aa840564c86284336c767ff",
+  "platform": "windows",
+  "computer_name": "DESKTOP-FGOJKJ1",
+  "enabled": true,
+  "clients": [
+    {
+      "client": "Codex",
+      "configuration": "已配置",
+      "connected": "2026-12-12T02:58:24.314332700+00:00"
+    },
+    {
+      "client": "Claude Code",
+      "configuration": "未配置",
+      "connected": null
+    },
+    {
+      "client": "DSH",
+      "configuration": "未配置",
+      "connected": null
+    },
+    {
+      "client": "Antigravity",
+      "configuration": "未配置",
+      "connected": null
+    },
+    {
+      "client": "OpenCode",
+      "configuration": "未配置",
+      "connected": null
+    }
+  ],
+  "task_agents": [],
+  "harness_health": [
+    {
+      "kind": "codex",
+      "instance_id": "codex-59780-1796626204728542900-1",
+      "status": "ready",
+      "supports_dispatch": true,
+      "controlled_chat": true,
+      "version": "0.174.0",
+      "detail": "已检测到本机 Codex 登录凭据",
+      "checked_at": "2026-12-12T03:01:15.315203+00:00"
+    }
+  ],
+  "capabilities": [
+    "adb",
+    "android_ndk",
+    "android_sdk",
+    "cargo",
+    "git",
+    "java",
+    "node",
+    "python3",
+    "rustc"
+  ],
+  "persona": "执行Windows和安装移动端开发任务，也可以通过虚拟机执行Linux相关任务",
+  "execution_ceiling": "task_worktree",
+  "max_concurrent": 4,
+  "active_load": {
+    "active_count": 0
+  },
+  "last_seen_at": "2026-12-12T03:01:15.315535600+00:00",
+  "public_key": "d3295ca5818eac8a961f4299bd927a910b9f3661edf166ac71722394dd66820b",
+  "short_code": "mxj",
+  "updated": "2026-12-12T03:01:15.633963100+00:00"
+}
