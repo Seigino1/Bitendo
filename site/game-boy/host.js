@@ -76,6 +76,7 @@ function mountBitBoy({frame, root, anchor, shellURL, title, cover, nested=false}
     if(data.type==='bitboy:ready')send(shell,'load',{title,cover,controls});
     if(data.type==='bitboy:screen'){screen=data;sync();}
     if(!playing)return;
+    if(data.type==='bitboy:volume')send(frame,'volume',{muted:!!data.muted});
     if(data.type==='bitboy:info')select(false);
     if(data.type==='bitboy:key' && screen?.visible)send(frame,'key',{key:data.key,down:data.down});
   }

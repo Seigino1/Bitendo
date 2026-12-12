@@ -802,6 +802,7 @@ p{font-size:13px;color:#555967;line-height:1.7;margin:17px 0 0}
   window.addEventListener('blur',pause);
   function toggleSound(){
     muted=!muted; root.setAttribute("data-muted",String(muted));
+    send('volume',{muted});
     if(muted) stopStartupSound();
     else tone(520,780);
     return muted;
