@@ -1,5 +1,28 @@
 [
   {
+    "id": "coffee-timing",
+    "author": "Bitendo Games",
+    "authorAvatar": "assets/coffee-timing-bibi.png",
+    "cover": "assets/coffee-timing-cover.png",
+    "category": "games",
+    "title": "Coffee Timing",
+    "description": "带上手冲壶，从晨雾中的山湖一路开店到极光雪镇。听杯声、接咖啡滴、瞄准滑动的杯垫，完成 12 张订单，收集水滴章和五款咖啡杯。",
+    "layers": 1,
+    "tags": [
+      "节奏卡点",
+      "手冲咖啡",
+      "像素旅行",
+      "收集"
+    ],
+    "controls": {
+      "点击 / 空格": "磨豆进金区时点按，咖啡滴进杯口时接拍",
+      "按住再松开": "称豆、注水、送杯。追踪水位时交替按放",
+      "方向键 / 触控": "选站、选豆，按箭头或顺时针划过金点",
+      "Esc": "暂停或继续",
+      "进度": "在线进度保留到关闭作品。下载 HTML 后用同一浏览器打开可保存"
+    }
+  },
+  {
     "id": "catnap",
     "author": "Seigino1",
     "cover": "assets/catnap-cover.png",
