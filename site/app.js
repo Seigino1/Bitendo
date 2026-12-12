@@ -254,9 +254,21 @@ async function route(){
 onhashchange=route;route();
 let catalogRequest=0;
 function renderCatalogPage(){if(!['#mine','#review'].includes(location.hash)&&!location.hash.startsWith('#manage='))render();}
+// A first-party release may point to a specific published account version.
+// Always fetch the public record before listing it. A blocked, withdrawn or
+// superseded version must disappear, including when the API is unavailable.
+async function releasedWork(entry){
+ try{
+  const record=await (await workRequest('/'+entry.id)).json();
+  if(record.published && !record.blocked && record.id===entry.id && record.revision===entry.revision)
+   return {...entry,...record};
+ }catch{}
+ return null;
+}
 async function refreshCatalog(){
  const request=++catalogRequest;
- try{const response=await fetch('catalog.json',{cache:'no-cache'});if(!response.ok)throw Error();const legacy=await response.json();
+ try{const response=await fetch('catalog.json',{cache:'no-cache'});if(!response.ok)throw Error();const entries=await response.json();
+ const legacy=entries.filter(work=>!work.revision);
  if(request!==catalogRequest)return;
  if(!ready){
   catalog=legacy;ready=true;renderCatalogPage();
@@ -264,8 +276,19 @@ async function refreshCatalog(){
   if(id && legacy.some(w=>w.id===id) && !location.hash.includes('='))history.replaceState(null,'',location.pathname+'#game='+id);
   if(location.hash.startsWith('#game='))await route();
  }
- if(await draftConfig){const dynamic=await fetch('/api/catalog',{cache:'no-store'});if(!dynamic.ok)throw Error();const works=await dynamic.json();
- if(request===catalogRequest){catalog=[...works,...legacy];renderCatalogPage();}}
+ if(await draftConfig){
+  const [dynamic,releases]=await Promise.all([
+   fetch('/api/catalog',{cache:'no-store'}),
+   Promise.all(entries.filter(work=>work.revision).map(releasedWork))
+  ]);
+  if(!dynamic.ok)throw Error();
+  const works=await dynamic.json();
+  if(request!==catalogRequest)return;
+  const published=releases.filter(Boolean);
+  const ids=new Set(published.map(work=>work.id));
+  catalog=[...published,...works.filter(work=>!ids.has(work.id)),...legacy];
+  renderCatalogPage();
+ }
  }catch{if(request===catalogRequest)el('notice').textContent='作品目录载入失败，请刷新页面重试。';}
 }
 refreshCatalog();

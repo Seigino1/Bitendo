@@ -28,7 +28,7 @@ document.title=author+' · Bitendo';
    entries=[{...work,...details,cover:base+'cover'+version}];
   }else{
    const response=await fetch('catalog.json');if(!response.ok)throw Error();
-   entries=(await response.json()).filter(w=>w.author===author);
+   entries=(await response.json()).filter(w=>!w.revision && w.author===author);
   }
   const avatar=entries.find(work=>work.authorAvatar)?.authorAvatar;
   if(avatar){const img=new Image(64,64);img.src=avatar;img.alt='';img.style.cssText='border-radius:50%;object-fit:cover;image-rendering:pixelated';document.querySelector('.heading small').before(img);}

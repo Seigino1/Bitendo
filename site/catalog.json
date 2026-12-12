@@ -1,5 +1,15 @@
 [
   {
+    "id": "5a1c02b8-7449-4b09-9a0e-6cd3471c3a02",
+    "revision": "81a4a9c3-4383-43ca-8bff-3db3e20d8643",
+    "category": "games",
+    "title": "东京街区",
+    "description": "开车穿过东京塔下的樱花商店街，停车步行，或换乘鸥翼飞行车升空。变身恐龙后，蓝色吐息能击碎墙面，连街角的店铺都能轰塌。",
+    "author": "Seigikon",
+    "cover": "/api/works/5a1c02b8-7449-4b09-9a0e-6cd3471c3a02/cover?version=81a4a9c3-4383-43ca-8bff-3db3e20d8643",
+    "layers": 1
+  },
+  {
     "id": "shengbei",
     "author": "Seigino1",
     "cover": "assets/shengbei-cover.png",
