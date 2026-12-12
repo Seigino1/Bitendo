@@ -64,7 +64,16 @@ def unpack(data):
             raise ValueError('需要可独立打开的 UTF-8 HTML。')
         cover=clean_png(z.read('cover.png'),1) if 'cover.png' in names else None
         if len(raw)>8*MIB or cover and len(cover)>MIB:raise ValueError('解码后作品超过文件大小限制。')
-        return dict(category=cat,title=m['title'].strip(),description=m['description'].strip(),layers=count),raw,cover
+        meta=dict(category=cat,title=m['title'].strip(),description=m['description'].strip(),layers=count)
+        tags=m.get('tags',[])
+        if not isinstance(tags,list) or not all(isinstance(t,str) and t.strip() for t in tags):
+            raise ValueError('请检查作品标签。')
+        if tags:meta['tags']=list(dict.fromkeys(t.strip() for t in tags))
+        controls=m.get('controls',{})
+        if not isinstance(controls,dict) or not all(k.strip() and isinstance(v,str) and v.strip() for k,v in controls.items()):
+            raise ValueError('请检查网页操作说明。')
+        if controls:meta['controls']=controls
+        return meta,raw,cover
 
 def ingest(event):
     issue=event['issue'];number=int(issue['number']);id=f'community-{number}'

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>创作者 · Bitendo</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="head-inner"><a class="brand" href="index.html"><span class="logo">B</span>Bitendo</a></div></header>
+<main><div class="heading"><div><small>创作者</small><h1 id="name"></h1></div></div><h2>作品</h2><div class="grid" id="works"></div></main>
+<script src="work-card.js"></script>
+<script>
+let author=new URLSearchParams(location.search).get('author') || '尚未署名';
+document.querySelector('#name').textContent=author;
+document.title=author+' · Bitendo';
+(async()=>{
+ const works=document.querySelector('#works');
+ try{
+  const id=new URLSearchParams(location.search).get('work');
+  let entries;
+  if(id && /^[a-f0-9-]{36}$/.test(id)){
+   // Account IDs are private. Never group uploads merely because their credits match.
+   const response=await fetch('/api/works/'+id,{cache:'no-store'});
+   if(!response.ok)throw Error();
+   const work=await response.json();
+   const base='/api/works/'+id+'/';
+   const version='?version='+encodeURIComponent(work.revision);
+   const file=await fetch(base+'file'+version,{cache:'no-store'});
+   if(!file.ok)throw Error();
+   const details=readGameDetails(await file.arrayBuffer());
+   author=details.author || '社区作者';
+   document.querySelector('#name').textContent=author;
+   document.title=author+' · Bitendo';
+   entries=[{...work,...details,cover:base+'cover'+version}];
+  }else{
+   const response=await fetch('catalog.json');if(!response.ok)throw Error();
+   entries=(await response.json()).filter(w=>w.author===author);
+  }
+  const avatar=entries.find(work=>work.authorAvatar)?.authorAvatar;
+  if(avatar){const img=new Image(64,64);img.src=avatar;img.alt='';img.style.cssText='border-radius:50%;object-fit:cover;image-rendering:pixelated';document.querySelector('.heading small').before(img);}
+  for(const work of entries){
+   const link=document.createElement('a');link.className='card';link.href='./#'+(work.revision?'work=':'game=')+encodeURIComponent(work.id);
+   if(work.cover){const img=new Image();img.onerror=()=>img.remove();img.src=work.cover;img.alt='';img.style.width='100%';link.append(img);}
+   const copy=document.createElement('div');copy.className='body';
+   const title=document.createElement('h3');title.textContent=work.title;
+   const text=document.createElement('p');text.textContent=work.description;
+   copy.append(title,text);link.append(copy);works.append(link);
+  }
+  if(!entries.length)works.textContent='暂无已发布作品';
+ }catch{works.textContent='作品目录加载失败，请刷新重试。';}
+})();
+</script></body></html>

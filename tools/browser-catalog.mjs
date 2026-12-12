@@ -11,6 +11,16 @@ try{
     await page.goto(origin+'/#'+section);await page.getByRole('button',{name:'打开《'+title+'》',exact:true}).click();
     if(section==='models')await page.getByRole('button',{name:'右转 ↷'}).click();
     else await page.frameLocator('#stage iframe').frameLocator('iframe').locator('canvas').first().click();
+    if(section==='games'){
+      assert.ok(await page.locator('#viewCover').isVisible());
+      assert.ok(await page.locator('#viewTags li').count()>0);
+      assert.ok(await page.locator('#viewControls dt').count()>0);
+      const creator=await page.locator('#creatorCard').boundingBox(),controls=await page.locator('#viewControls').boundingBox();
+      assert.ok(Math.abs(creator.y+creator.height-controls.y-controls.height)<1);
+      await page.locator('#viewShare').click();
+      assert.equal(await page.locator('#shareDialog textarea').inputValue(),page.url());
+      await page.locator('#shareDialog .close').click();
+    }
     const pending=page.waitForEvent('download');await page.locator('#save').click();const download=await pending;
     const bytes=await readFile(await download.path());
     if(section==='models')assert.equal(bytes.subarray(1,4).toString(),'PNG');else assert.match(bytes.toString('utf8'),/<html/i);

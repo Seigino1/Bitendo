@@ -15,7 +15,18 @@
     "description": "推窗入乾，走进雾谷与云桥。用脚步、索绳、风、灯和回望走过六爻。",
     "author": "Bitendo",
     "cover": "assets/bahoudu-cover.png",
-    "layers": 1
+    "layers": 1,
+    "tags": [
+      "像素解谜",
+      "探索",
+      "六爻"
+    ],
+    "controls": {
+      "方向键 / A、D": "左右行走",
+      "点按 / 拖动": "移动、拉索或挂灯",
+      "空格": "执行当前动作",
+      "H / Esc": "举灯提示 / 打开灯册"
+    }
   },
   {
     "id": "moku-room",
@@ -24,7 +35,17 @@
     "description": "陪 Moku 在自己的像素小屋里散步、推火车、读绘本，累了就钻进被窝。",
     "author": "Bitendo",
     "cover": "assets/moku-room-cover.png",
-    "layers": 1
+    "layers": 1,
+    "tags": [
+      "像素小屋",
+      "自由探索",
+      "互动家具"
+    ],
+    "controls": {
+      "方向键 / WASD": "在房间里行走",
+      "空格": "与附近的家具互动",
+      "点按": "走到指定位置或使用物件"
+    }
   },
   {
     "id": "tide",
@@ -33,7 +54,17 @@
     "description": "驾驶一艘橘红色邮船，沿灯塔海岸寻找五座浮标，把来信送到海上。",
     "author": "Bitendo",
     "cover": "assets/tide-cover.png",
-    "layers": 1
+    "layers": 1,
+    "tags": [
+      "航行",
+      "送信",
+      "计时挑战"
+    ],
+    "controls": {
+      "点按水面": "出发并驶向指定位置",
+      "方向键": "控制邮船航向",
+      "靠近浮标": "按顺序送达五封信"
+    }
   },
   {
     "id": "launch",

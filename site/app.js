@@ -20,20 +20,26 @@ async function draftRequest(path, options){
 function node(tag,text,cls){const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n;}
 function action(text,fn,cls){const b=node('button',text,cls);b.onclick=fn;return b;}
 function category(){const hash=location.hash.slice(1);return Object.hasOwn(sections,hash)?hash:'games';}
+function visit(work){
+ if(work.category!=='games')return openWork(work);
+ const hash=(work.revision?'#work=':'#game=')+work.id;
+ if(location.hash===hash)return route();
+ location.hash=hash;
+}
 function art(work){
- const b=action('',()=>openWork(work),'art');b.setAttribute('aria-label','打开《'+work.title+'》');
+ const b=action('',()=>visit(work),'art');b.setAttribute('aria-label','打开《'+work.title+'》');
  if(work.cover){const image=node('img');image.src=work.cover;image.alt=work.title+'封面';b.append(image);}
  else b.append(node('div','◇','placeholder'));
  return b;
 }
 function feature(work){
  const box=node('article',null,'feature'),info=node('div',null,'hero-info'),buttons=node('div',null,'actions');
- buttons.append(action(sections[work.category].action,()=>openWork(work),'primary'),action('↓ 下载',()=>downloadWork(work),'secondary'));
+ buttons.append(action(sections[work.category].action,()=>visit(work),'primary'),action('↓ 下载',()=>downloadWork(work),'secondary'));
  info.append(node('small','BY '+work.author),node('h2',work.title),node('p',work.description),buttons);box.append(art(work),info);return box;
 }
 function card(work){
  const box=node('article',null,'card'),body=node('div',null,'body');
- body.append(node('small',sections[work.category].label+' / '+work.author),node('h3',work.title),action(sections[work.category].action+' →',()=>openWork(work),'text-button'));
+ body.append(node('small',sections[work.category].label+' / '+work.author),node('h3',work.title),action(sections[work.category].action+' →',()=>visit(work),'text-button'));
  box.append(art(work),body);return box;
 }
 function list(title,items){
@@ -76,7 +82,7 @@ function downloadBlob(blob,name){
 }
 async function downloadWork(work){
  try{const data=activeWork===work&&loaded&&!work.revision&&!work.draftToken?loaded:await getBytes(work),model=work.category==='models';
- downloadBlob(new Blob([data],{type:model?'image/png':'text/html'}),work.title+(model?'-'+work.layers+'层.png':'.html'));}
+ downloadBlob(new Blob([data],{type:model?'image/png':'text/html'}),work.title+(model?'-'+work.layers+'层.png':'.html'));WorkActivity.record(activityId(work),'downloads');}
  catch(e){el('notice').textContent=e.message;}
 }
 function showModel(data,count,token){
@@ -98,11 +104,109 @@ function showModel(data,count,token){
  img.onerror=()=>{if(token===session)el('stage').textContent='无法读取切片 PNG。';};
  el('stage').replaceChildren(canvas,ctrl);img.src='data:image/png;base64,'+encode64(data);
 }
+function showStories(shots){
+ const rows=el('viewStoryRows');
+ rows.replaceChildren();
+ for(const shot of shots){
+  if(!shot.src)continue;
+  const row=node('article'),img=node('img'),copy=node('div');
+  img.src=shot.src;img.alt=shot.label+'实机画面';
+  copy.append(node('h3',shot.label));
+  if(shot.description)copy.append(node('p',shot.description));
+  row.append(img,copy);rows.append(row);
+ }
+ mountWorkGallery(el('viewStory'));
+}
+function activityId(work){return work.id || 'preview:'+work.title;}
+function showCreator(work){
+ const name=work.author || '尚未署名';
+ el('creatorName').textContent=name;
+ const avatar=el('creatorAvatar');
+ avatar.replaceChildren();
+ if(work.authorAvatar){
+  const img=node('img');img.src=work.authorAvatar;img.alt='';avatar.append(img);
+ }else avatar.textContent=Array.from(name)[0];
+ const link=el('creatorLink');
+ link.removeAttribute('href');
+ if(isPublic(work))link.href=work.revision?'creator.html?work='+encodeURIComponent(work.id):'creator.html?author='+encodeURIComponent(name);
+ WorkActivity.bind(el('creatorCard'),activityId(work));
+}
+function showControls(work){
+ const controls=el('viewControls'),dl=controls.querySelector('dl');
+ dl.replaceChildren();
+ for(const [key,label] of Object.entries(work.controls || {})){
+  dl.append(node('dt',key),node('dd',label));
+ }
+ controls.hidden=!dl.childElementCount;
+ controls.open=matchMedia('(min-width:821px)').matches;
+}
+el('viewShare').onclick=()=>{
+ const work=activeWork;
+ if(!work || !isPublic(work))return;
+ const link=new URL(location.pathname,location.origin);
+ link.hash=(work.revision?'work=':'game=')+work.id;
+ const url=link.href;
+ const onShared=()=>WorkActivity.record(activityId(work),'shares');
+ const share=matchMedia('(pointer:coarse)').matches ? shareWork : options=>options.openFallback();
+ share({title:work.title,text:work.description,url,onShared,openFallback(){
+  const dialog=el('shareDialog'),field=dialog.querySelector('textarea'),status=dialog.querySelector('p');
+  field.value=url;
+  status.textContent='';
+  el('copyShare').textContent='复制作品链接';
+  el('copyShare').onclick=async()=>{
+   if(await copyShareText(field)){onShared();status.textContent='已复制';}
+   else status.textContent='请手动复制已选中的内容。';
+  };
+  dialog.showModal();
+ }});
+};
+
+function isPublic(work){
+ return Boolean(work.id && !work.manage && !work.draftToken && !work.review && !work.bytes);
+}
+function presentWork(work){
+ const game=work.category==='games';
+ el('viewer').classList.toggle('game-view',game);
+ el('viewer').classList.toggle('private-view',!isPublic(work));
+ el('viewShare').hidden=!isPublic(work);
+ const icon=el('viewIcon');
+ icon.hidden=!game || !work.icon;
+ if(!icon.hidden)icon.src=work.icon;else icon.removeAttribute('src');
+ showCreator(work);
+ showControls(work);
+ const tags=Array.isArray(work.tags)?work.tags.filter(t=>typeof t==='string' && t.trim()).map(t=>t.trim()):[];
+ el('viewTags').replaceChildren(...Array.from(new Set(tags),tag=>node('li',tag)));
+ const cover=el('viewCover');
+ const source=game&&(work.cover || (work.coverBytes && 'data:image/png;base64,'+encode64(work.coverBytes)));
+ cover.hidden=!source;
+ if(source){cover.src=source;cover.alt=work.title+'封面';}else cover.removeAttribute('src');
+ showStories(game?(work.screenshots || []):[]);
+ return source;
+}
+let closeBitBoy;
 async function openWork(work){
+ closeBitBoy?.();closeBitBoy=null;
+
  const token=++session;activeWork=work;loaded=null;el('save').disabled=true;el('viewTitle').textContent=work.title;el('viewType').textContent=sections[work.category].label+' / '+work.author;
  el('viewDesc').textContent=work.description;el('stage').textContent='正在载入…';if(!el('viewer').open)el('viewer').showModal();
+  el('viewer').scrollTop=0;
+  el('viewer').classList.toggle('game-view',work.category==='games');
+  el('viewShare').hidden=!isPublic(work);
+  el('viewer').classList.add('loading-work');
   ownerControls({});
   try{const data=await getBytes(work);if(token!==session)return;loaded=data;el('save').disabled=false;ownerControls(work);
+ const details=work.category==='games'?readGameDetails(data):{};
+ const info={...work,...details};
+ if(work.draftToken && work.category==='games'){
+   const response=await fetch('/api/drafts/cover',{headers:{Authorization:'Bearer '+work.draftToken}});
+   if(response.ok)info.coverBytes=new Uint8Array(await response.arrayBuffer());
+   if(token!==session)return;
+ }
+ if(work.revision && !work.manage && !work.review && !work.cover)
+   info.cover='/api/works/'+work.id+'/cover?version='+work.revision;
+ const source=presentWork(info);
+ el('viewCover').onerror=()=>{el('viewCover').hidden=true;};
+ el('viewer').classList.remove('loading-work');
  if(work.category==='models')showModel(data,work.layers,token);
  else{
  const frame=node('iframe');frame.title=work.title;frame.setAttribute('sandbox','allow-scripts');frame.referrerPolicy='no-referrer';
@@ -110,12 +214,19 @@ async function openWork(work){
   frame.onload=()=>frame.contentWindow.postMessage(data.slice().buffer,'*');
   frame.src=config?config.sandboxOrigin+'/player.html':'player.html';
  el('stage').replaceChildren(frame);
+ if(work.category==='games')closeBitBoy=mountBitBoy({
+   frame,root:el('viewer'),anchor:el('viewer').querySelector('.viewer-actions'),
+   shellURL:'game-boy/index.html',title:work.title,nested:true,
+   cover:details.icon || (source?new URL(source,location.href).href:'')
+ });
  }}catch(e){if(token===session)el('stage').textContent=e.message;}
 }
-el('viewer').onclose=()=>{session++;activeWork=null;loaded=null;el('stage').replaceChildren();};
+el('viewer').onclose=()=>{closeBitBoy?.();closeBitBoy=null;session++;activeWork=null;loaded=null;el('stage').replaceChildren();};
 el('save').onclick=()=>activeWork&&downloadWork(activeWork);
 for(const b of document.querySelectorAll('.close'))b.onclick=()=>b.closest('dialog').close();
 function exitViewer(){
+ if(el('viewer').classList.contains('bb-playing')){el('viewer').dispatchEvent(new Event('bitboy-info'));return;}
+ if(/^#(?:game|work)=/.test(location.hash))history.replaceState(null,'',location.pathname+'#'+category());
  if(activeWork?.manage && location.hash==='#manage='+activeWork.id)location.hash='mine';
  el('viewer').close();
 }
@@ -124,6 +235,12 @@ el('viewer').oncancel=e=>{e.preventDefault();exitViewer();};
 async function route(){
  render();const hash=location.hash;el('notice').textContent='';
  if(el('viewer').open){const closed=new Promise(resolve=>el('viewer').addEventListener('close',resolve,{once:true}));el('viewer').close();await closed;}
+ if(hash.startsWith('#game=')){
+  const work=catalog.find(w=>!w.revision && w.id===hash.slice(6));
+  if(work)await openWork(work);
+  else if(ready)el('notice').textContent='找不到这件作品。';
+  return;
+ }
  if(hash==='#mine'){try{await listMine();}catch(e){el('notice').textContent=e.message;}return;}
  if(hash==='#review'){try{await listReview();}catch(e){el('notice').textContent=e.message;}return;}
  const shared=hash.match(/^#(work|manage)=([0-9a-f-]{36})$/);
@@ -141,7 +258,12 @@ async function refreshCatalog(){
  const request=++catalogRequest;
  try{const response=await fetch('catalog.json',{cache:'no-cache'});if(!response.ok)throw Error();const legacy=await response.json();
  if(request!==catalogRequest)return;
- if(!ready){catalog=legacy;ready=true;renderCatalogPage();}
+ if(!ready){
+  catalog=legacy;ready=true;renderCatalogPage();
+  const id=new URLSearchParams(location.search).get('work');
+  if(id && legacy.some(w=>w.id===id) && !location.hash.includes('='))history.replaceState(null,'',location.pathname+'#game='+id);
+  if(location.hash.startsWith('#game='))await route();
+ }
  if(await draftConfig){const dynamic=await fetch('/api/catalog',{cache:'no-store'});if(!dynamic.ok)throw Error();const works=await dynamic.json();
  if(request===catalogRequest){catalog=[...works,...legacy];renderCatalogPage();}}
  }catch{if(request===catalogRequest)el('notice').textContent='作品目录载入失败，请刷新页面重试。';}
