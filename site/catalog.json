@@ -1,5 +1,26 @@
 [
   {
+    "id": "orbit",
+    "author": "Seigino1",
+    "cover": "assets/orbit-cover.png",
+    "category": "games",
+    "title": "ORBIT · SpaceX 发射计划",
+    "description": "从海岸发射台点火，在阵风里稳住火箭，把载荷送入近地轨道。集齐五种飞行器组合，再挑战海上着舰、陆地着陆、开伞溅落和塔架捕获。非官方像素街机模拟。",
+    "layers": 1,
+    "tags": [
+      "像素航天",
+      "精密操控",
+      "火箭回收",
+      "机型收集"
+    ],
+    "controls": {
+      "← → / A D": "轻点微调姿态，抵消惯性",
+      "空格 / 中间按钮": "白线进绿区时执行指令，回收末段按住减速",
+      "Esc": "暂停或继续",
+      "存档": "在线进度仅本次有效，下载后用同一浏览器打开可保存"
+    }
+  },
+  {
     "id": "coffee-timing",
     "author": "Bitendo Games",
     "authorAvatar": "assets/coffee-timing-bibi.png",

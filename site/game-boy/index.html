@@ -988,6 +988,8 @@ document.getElementById('download').onclick = event => {
 
 if(window.parent!==window && location.search==='?player') {
   document.body.classList.add('player');
+  // Pointer capture suppresses the browser's default focus change. Keep keys on the console.
+  game.addEventListener('pointerdown',()=>game.focus({preventScroll:true}),true);
   help.querySelector('dl').tabIndex=0;
   help.addEventListener('close',()=>{help.querySelector('dl').scrollTop=0;});
   const back=document.getElementById('download');
