@@ -1,5 +1,26 @@
 [
   {
+    "id": "shengbei",
+    "author": "Seigino1",
+    "cover": "assets/shengbei-cover.png",
+    "category": "games",
+    "title": "掷圣杯",
+    "description": "在潮汕老厝的香案前，默想一件想做的事。把一对朱红杯珓掷向红砖地，听它们轻响几声，等杯面停稳，看看是圣杯、笑杯还是阴杯。",
+    "layers": 1,
+    "tags": [
+      "潮汕民俗",
+      "像素场景",
+      "掷杯",
+      "木杯弹跳"
+    ],
+    "controls": {
+      "点按 / 空格": "掷杯，停稳后可再掷",
+      "按住再松手": "蓄力后掷出，拖动可调整方向",
+      "Esc": "取消蓄力",
+      "书本图标": "查看杯意、调整后的概率和最近六次结果"
+    }
+  },
+  {
     "id": "orbit",
     "author": "Seigino1",
     "cover": "assets/orbit-cover.png",
