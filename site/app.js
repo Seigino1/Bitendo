@@ -34,7 +34,8 @@ function art(work){
 }
 function feature(work){
  const box=node('article',null,'feature'),info=node('div',null,'hero-info'),buttons=node('div',null,'actions');
- buttons.append(action(sections[work.category].action,()=>visit(work),'primary'),action('↓ 下载',()=>downloadWork(work),'secondary'));
+ buttons.append(action(sections[work.category].action,()=>visit(work),'primary'));
+ if(!work.onlineOnly)buttons.append(action('↓ 下载',()=>downloadWork(work),'secondary'));
  info.append(node('small','BY '+work.author),node('h2',work.title),node('p',work.description),buttons);box.append(art(work),info);return box;
 }
 function card(work){
@@ -74,6 +75,16 @@ async function getBytes(work){
  if(work.review){const response=await adminRequest('/'+work.id+'/preview?version='+work.revision);return new Uint8Array(await response.arrayBuffer());}
  if(work.revision){const response=await workRequest('/'+work.id+'/'+(work.manage?'preview':'file')+'?version='+work.revision,{privateAccess:work.manage});return new Uint8Array(await response.arrayBuffer());}
  if(work.draftToken){const response=await draftRequest('/file',{headers:{Authorization:'Bearer '+work.draftToken}});return new Uint8Array(await response.arrayBuffer());}
+ if(work.onlineOnly){
+  const base='works/'+encodeURIComponent(work.id)+'/';
+  const [page,media]=await Promise.all(['player','media'].map(async name=>{
+   const response=await fetch(base+name+'.json',{cache:'no-store'});
+   if(!response.ok)throw Error('请联网后重新打开作品。');
+   return response.json();
+  }));
+  // Keep the entry as bytes. Only the isolated player interprets it as markup.
+  return new TextEncoder().encode(page.replace(/@@asset-(\d+)@@/g,(_,i)=>media[i]));
+ }
  const response=await fetch('works/'+encodeURIComponent(work.id)+'.json');if(!response.ok)throw Error('读取作品失败，请刷新重试。');
  return bytes64((await response.json()).data);
 }
@@ -81,6 +92,7 @@ function downloadBlob(blob,name){
  const url=URL.createObjectURL(blob),a=node('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
 async function downloadWork(work){
+ if(work.onlineOnly)return;
  try{const data=activeWork===work&&loaded&&!work.revision&&!work.draftToken?loaded:await getBytes(work),model=work.category==='models';
  downloadBlob(new Blob([data],{type:model?'image/png':'text/html'}),work.title+(model?'-'+work.layers+'层.png':'.html'));WorkActivity.record(activityId(work),'downloads');}
  catch(e){el('notice').textContent=e.message;}
@@ -186,6 +198,9 @@ function presentWork(work){
 let closeBitBoy;
 async function openWork(work){
  closeBitBoy?.();closeBitBoy=null;
+ el('save').hidden=!!work.onlineOnly;
+ el('creatorCard').querySelector('[data-count="downloads"]').parentElement.hidden=!!work.onlineOnly;
+ el('playHeader').textContent=work.onlineOnly?'仅限在线游玩':'在线体验';
 
  const token=++session;activeWork=work;loaded=null;el('save').disabled=true;el('viewTitle').textContent=work.title;el('viewType').textContent=sections[work.category].label+' / '+work.author;
  el('viewDesc').textContent=work.description;el('stage').textContent='正在载入…';if(!el('viewer').open)el('viewer').showModal();
@@ -194,7 +209,7 @@ async function openWork(work){
   el('viewShare').hidden=!isPublic(work);
   el('viewer').classList.add('loading-work');
   ownerControls({});
-  try{const data=await getBytes(work);if(token!==session)return;loaded=data;el('save').disabled=false;ownerControls(work);
+  try{const data=await getBytes(work);if(token!==session)return;loaded=work.onlineOnly?null:data;el('save').disabled=!!work.onlineOnly;ownerControls(work);
  const details=work.category==='games'?readGameDetails(data):{};
  const info={...work,...details};
  if(work.draftToken && work.category==='games'){

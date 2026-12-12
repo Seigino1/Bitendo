@@ -46,3 +46,11 @@
   .layout aside dl,.game-view #viewControls dl{width:100%}
  }
 }
+
+#viewer #save[hidden],#creatorCard .metrics [hidden]{display:none!important}
+#viewer.game-view:has(#save[hidden]) #viewCover{width:100%}
+@media(min-width:821px){
+ #viewer.game-view:has(#save[hidden]):not(.bb-playing) .view-media{align-self:start;position:sticky;top:0}
+ #viewer.game-view:has(#save[hidden]):not(.bb-playing) #stage iframe{height:clamp(315px,calc(94dvh - 228px),min(45vw,720px));min-height:0}
+ #viewer.game-view:has(#save[hidden]) .viewer-foot{align-self:stretch}
+}

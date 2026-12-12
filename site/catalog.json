@@ -1,5 +1,53 @@
 [
   {
+    "id": "toyko-2048",
+    "author": "Seigino1",
+    "onlineOnly": true,
+    "cover": "works/toyko-2048/cover.png",
+    "icon": "works/toyko-2048/icon.png",
+    "title": "TOYKO 2048",
+    "description": "1990 年的东京，岚组老大来了一条短信。把相同店铺合成新地标，攒租金、接委托，在白昼和霓虹夜色间，试着将两座晴空塔合成东京铁塔。",
+    "tags": [
+      "2048 合成",
+      "城市经营",
+      "像素模型",
+      "昼夜交替",
+      "地标收藏"
+    ],
+    "controls": {
+      "方向键 / WASD": "先点游戏画面，再沿街合成",
+      "鼠标拖动": "旋转棋盘，点角度回正",
+      "悬停 / 点击": "查看建筑，点空地招商",
+      "消息横幅 / M": "打开或收起手机，查看委托与道具",
+      "P / Esc": "暂停、继续或返回",
+      "进度": "仅本次在线游玩有效，请勿刷新页面"
+    },
+    "category": "games",
+    "layers": 1,
+    "screenshots": [
+      {
+        "src": "works/toyko-2048/street.png",
+        "label": "从两间便利店起步",
+        "description": "把同级店铺推到一起，拉面屋就有机会开张。合成失败会留下两块地，下次合成同一等级一定成功。"
+      },
+      {
+        "src": "works/toyko-2048/message.png",
+        "label": "岚组老大来信",
+        "description": "打开手机，看看下一单要建什么。亲手合成指定地标，报酬和道具就会到账。"
+      },
+      {
+        "src": "works/toyko-2048/clothes.png",
+        "label": "给街角换一家店",
+        "description": "攒够租金，把拉面屋换成吉野家筑地一号店。集齐主题建筑还能解锁整条街的加成。"
+      },
+      {
+        "src": "works/toyko-2048/night.png",
+        "label": "三分钟后，霓虹亮起",
+        "description": "夜里合成更容易失手，也会遇上牛郎店开业和帮派战争。留一张保障券，给高楼合并多一分把握。"
+      }
+    ]
+  },
+  {
     "id": "bean-stack",
     "author": "Bitendo Games",
     "authorAvatar": "assets/coffee-timing-bibi.png",
