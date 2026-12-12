@@ -7,7 +7,7 @@ if(!origin)throw Error('Supply the test site origin');
 const browser=await chromium.launch({channel:'chrome'});
 try{
   const page=await browser.newPage();
-  for(const [section,title] of [['games','潮汐来信'],['models','掌上终端 · 五层切片'],['other','掌上剖面']]){
+  for(const [section,title] of [['games','八候渡 · 乾卦试玩'],['games','潮汐来信'],['models','掌上终端 · 五层切片'],['other','掌上剖面']]){
     await page.goto(origin+'/#'+section);await page.getByRole('button',{name:'打开《'+title+'》',exact:true}).click();
     if(section==='models')await page.getByRole('button',{name:'右转 ↷'}).click();
     else await page.frameLocator('#stage iframe').frameLocator('iframe').locator('canvas').first().click();

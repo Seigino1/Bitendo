@@ -1,40 +1,828 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>八候渡 · 苍穹高原</title>
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>八候渡 · 乾为天</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#142e32;color:#fff5d5;font:16px system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}main{width:min(100%,760px);padding:16px}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{margin-bottom:10px}h1{font:600 clamp(24px,5vw,40px) serif;margin:0}small{color:#d1d7bd;letter-spacing:.12em}figure{margin:0;border:2px solid #7b9c8d;position:relative}canvas{display:block;width:100%;image-rendering:pixelated}#caption{min-height:3em;line-height:1.55;margin:12px 0}nav{justify-content:flex-start}button,input{font:inherit;padding:9px 14px;border:1px solid #83998a;border-radius:3px;background:#24484b;color:#fff5d5}button{cursor:pointer}button:focus-visible,button:hover{outline:2px solid #ffc374}footer{margin-top:16px;border-top:1px solid #54716c;padding-top:10px}footer button{font-size:14px}dialog{background:#203e40;color:#fff5d5;border:1px solid #a9b6a1;max-width:90vw}dialog p{max-width:32em}input{width:100%;margin-bottom:12px}#marks{font-family:monospace;color:#ffd18b}
-</style><main><header><div><small>八候渡 ／ 乾为天</small><h1 id="place"></h1></div><span id="marks"></span></header><figure><canvas width="320" height="154" aria-label="苍穹高原像素场景"></canvas></figure><p id="caption" aria-live="polite"></p><nav id="actions"></nav><footer><small id="progress"></small><div><button id="hint">举灯察看</button> <button id="save">渡签与暂停</button></div></footer></main><dialog id="pause"><h2>渡签</h2><p>复制这枚渡签，关页后可在这里输入，回到当前一爻的起点。</p><input id="ticket" aria-label="渡签" spellcheck="false"><nav><button id="load">凭签续行</button><button id="close">继续游玩</button></nav><p id="error"></p></dialog>
+:root{color-scheme:dark;--ink:#132729;--panel:#203c3e;--line:#789386;--paper:#f0e2bd;--dim:#b8c5ad;--lamp:#ffd178}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{display:grid;place-items:center;padding:10px;background:radial-gradient(circle at 50% 20%,#29484a 0,#122426 64%,#0c191b 100%);color:var(--paper);font:14px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;overflow:hidden}
+main{width:min(100%,900px)}
+.top{display:flex;align-items:end;justify-content:space-between;gap:12px;padding:0 2px 8px;text-shadow:0 1px #000}
+.top small{display:block;color:var(--dim);font-size:11px;letter-spacing:.18em}
+.top strong{display:block;margin-top:2px;font:600 clamp(17px,3vw,24px)/1.1 Georgia,serif;letter-spacing:.08em}
+.marks{display:flex;gap:5px;padding-bottom:4px}
+.marks i{display:block;width:18px;height:4px;border:1px solid #66877b;background:#294b49}
+.marks i.on{background:var(--lamp);border-color:#ffe2a5;box-shadow:0 0 8px #dca95780}
+.stage{position:relative;overflow:hidden;border:1px solid var(--line);background:#172d30;box-shadow:0 18px 60px #0008,inset 0 0 0 1px #0b191b}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;touch-action:none;cursor:crosshair;outline:none}
+canvas:focus-visible{box-shadow:inset 0 0 0 3px #ffd17888}
+.tools{position:absolute;right:10px;bottom:10px;display:flex;gap:6px}
+.tools button{width:36px;height:36px;padding:0;border:1px solid #8ba393;background:#1b3638d9;color:var(--paper);font:600 16px/1 Georgia,serif;cursor:pointer;box-shadow:0 3px 10px #0006}
+.tools button:hover,.tools button:focus-visible{outline:1px solid var(--lamp);background:#264b4b}
+#hint.pulse{animation:lampPulse 1.4s infinite}
+@keyframes lampPulse{50%{box-shadow:0 0 15px #ffd17888;color:#ffe7b4}}
+#narration{position:absolute;left:0;right:0;bottom:0;min-height:42px;padding:22px 62px 10px 12px;background:linear-gradient(transparent,#0b191bd9 42%);color:#fff1c9;font:13px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.02em;opacity:0;transform:translateY(5px);transition:opacity .25s,transform .25s;pointer-events:none;text-shadow:0 1px 2px #000}
+#narration.show{opacity:1;transform:none}
+#guide{position:absolute;left:12px;top:10px;color:#cfdbc5aa;font-size:10px;letter-spacing:.16em;pointer-events:none;animation:guideOut 7s forwards}
+@keyframes guideOut{0%,60%{opacity:.9}100%{opacity:.16}}
+dialog{width:min(92vw,380px);border:1px solid #91a897;background:#1b3436;color:var(--paper);padding:20px;box-shadow:0 22px 70px #000c}
+dialog::backdrop{background:#071416c9;backdrop-filter:blur(3px)}
+dialog h2{margin:0 0 8px;font:600 22px Georgia,serif;letter-spacing:.12em}
+dialog p{color:#cdd6bd;margin:0 0 16px}
+dialog .row{display:flex;gap:8px;flex-wrap:wrap}
+dialog button{padding:8px 12px;border:1px solid #87a08f;background:#274a4b;color:var(--paper);font:inherit;cursor:pointer}
+dialog button:hover,dialog button:focus-visible{outline:1px solid var(--lamp)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:560px){body{padding:0;align-content:center}main{width:100%}.top{padding:7px 8px}.stage{border-left:0;border-right:0}#narration{font-size:11px;padding-right:58px}.tools{right:7px;bottom:7px}.tools button{width:32px;height:32px}}
+</style>
+<main>
+  <div class="top">
+    <div><small>八候渡 ／ 乾为天</small><strong id="place">渡亭</strong></div>
+    <div class="marks" id="marks" aria-label="乾卦进度"></div>
+  </div>
+  <div class="stage">
+    <canvas id="scene" width="480" height="270" tabindex="0" role="img" aria-label="八候渡乾卦互动场景"></canvas>
+    <div id="guide" aria-hidden="true">走 · 停 · 拖</div>
+    <div class="tools">
+      <button id="hint" type="button" aria-label="举灯察看">灯</button>
+      <button id="pause" type="button" aria-label="打开灯册">册</button>
+    </div>
+    <div id="narration" aria-live="polite"></div>
+  </div>
+  <p id="controls" class="sr-only">使用方向键或 A、D 行走，点击或触摸场景移动和操作，拖动物件可拉索、旋灯或挂灯。按空格执行当前动作，按 H 举灯提示，按 Esc 打开灯册。</p>
+</main>
+<dialog id="book">
+  <h2>灯册</h2>
+  <p id="bookNote">停在此处。浏览器允许保存时，下次会从本爻起点继续。</p>
+  <div class="row">
+    <button id="resume" type="button">继续</button>
+    <button id="again" type="button">重走本爻</button>
+    <button id="forget" type="button">从头开始</button>
+  </div>
+</dialog>
 <script>
-const el=id=>document.getElementById(id), ctx=document.querySelector('canvas').getContext('2d');
-const places=['渡亭','初九 · 雾谷','九二 · 云田','九三 · 暮桥','九四 · 云隙','九五 · 灯台','上九 · 无尽阶','渡亭 · 云桥有灯'];
-const opening=['窗外传来两声叩木。木牌写着「一程六候，走尽回津」。','风贴着石头走，脚下的草弯向深雾。','桥板一头沉在云里。田埂上，老人捋着另一根绳。','第一墩的绳头直拍木板。远处还有一墩。','风托起一块踏板。往回看，石墩后也露出窄径。','灯台下只有自己的影子。远处有人举起一方镜。','往上，还有一级。身后，桥头的人刚刚迈步。','我登到最高处，才看见桥上还有人。檐灯映出一整座云桥。'];
-const clues=['窗轴上的灰刚被擦去。','草比你先等到了路。','另一头的手，还空着。','先看绳头，再看脚下。','高处有风，低处也有人走过。','转动灯罩，看看哪里会回光。','再上一级，谁还看得见桥？','渡亭的窗又可以推开了。'];
-const verses=['','潜龙勿用','见龙在田，利见大人','终日乾乾，夕惕若','或跃在渊，无咎','飞龙在天，利见大人','亢龙有悔'];
-let stage=0,step=0,x=44,dest=44,clock=0,last=0,wait=0,beam=0,dim=0;
-function enter(n,previous=''){stage=n;step=wait=beam=dim=0;x=dest=44;el('place').textContent=places[n];el('caption').textContent=(previous?`「${previous}」　`:'')+opening[n];const lit=Math.max(0,n-1);el('marks').textContent='━'.repeat(lit)+'┄'.repeat(6-lit);el('progress').textContent=n===0?'尚未入卦':n===7?'六爻已明 · 已归渡':`乾卦内 · 已明 ${lit} / 6`;menu()}
-function advance(){enter(stage+1,verses[stage])}
-function act(n,pos,text){step=n;dest=pos;el('caption').textContent=text;menu()}
-function menu(){const bar=el('actions');bar.replaceChildren();function b(label,fn){const btn=document.createElement('button');btn.textContent=label;btn.onclick=fn;bar.append(btn)}
-if(stage===0){if(!step)b('推窗',()=>act(1,102,'一块系船石浮出云桥的倒影。跨过缆绳，须走尽六爻。'));else b('跨绳入乾',()=>enter(1))}
-if(stage===1){b('探入雾中',()=>{wait=0;act(0,42,'脚步卷起白雾，又把你送回避风石。')});if(!step)b('倚石收步',()=>{wait=1.5;act(1,86,'你收住脚步。草尖微微抬起。')});if(step===2)b('踏过露出的石阶',advance)}
-if(stage===2){b('拉近索',()=>step===1?act(2,170,'两索同时绷直，木销落进桥眼。'):act(step,115,step===2?'木销已经扣住。':'只有近端抬起，松手又沉下去。'));if(!step)b('走向老人',()=>act(1,229,'老人点头，握住对岸的索头等你。'));if(step===2)b('走过桥尾',advance)}
-if(stage===3){if(step!==1&&step!==3)b('扣紧绳结',()=>act(step+1,step===0?96:195,'散绳收成实结，眼前一段桥板平落。'));b('踏上桥板',()=>{if(step===3)advance();else if(step===1)act(2,180,'中墩站稳。前面那根绳头也在抖。');else act(step,step===0?65:180,'桥板一斜，你抓住最近的桥墩。')})}
-if(stage===4){if(!step){b('踏上风板',()=>act(1,136,'叶带随风起伏。上扬时能托人过隙。'));b('绕到石墩背后',()=>act(2,168,'背风石径贴着崖壁，尽头挂一枚低铃。'))}if(step===1){b('借风上跃',()=>windUp()?act(3,235,'你落在高台，高铃垂在掌边。'):act(1,128,'风向下落。踏板把你送回原处。'));b('折返走低径',()=>act(2,168,'石径尽头挂一枚低铃。'))}if(step>=2)b(step===2?'轻触低铃':'轻触高铃',advance)}
-if(stage===5){b('转动灯罩',()=>{beam=(beam+1)%4;act(0,150,beam===2?'镜心接到光，桥上的三段木板依次发亮。':'光束扫过云海，只照见浮尘。')});b('松开灯柄',()=>beam===2?advance():act(0,150,'远镜依旧暗着。老人举镜又高了一寸。'))}
-if(stage===6){b('再登一级',()=>{dim=Math.min(3,dim+1);act(0,Math.min(244,155+dim*22),'脚下又长出一级。身后的行人停在暗处。')});if(!step)b('回望来路',()=>act(1,104,'桥头有个朝向来路的空钩，刚好能挂这盏灯。'));if(step)b('将灯挂回桥头',advance)}
-if(stage===7)b('重游乾卦',()=>enter(0));if(stage>0&&stage<7)b('重走本爻',()=>enter(stage))}
-function windUp(){return Math.sin(clock*2)>-.15}
-el('hint').onclick=()=>el('caption').textContent=clues[stage];el('save').onclick=()=>{el('ticket').value=`乾-${stage}-${(stage*7+3)%11}`;el('error').textContent='';el('pause').showModal()};el('close').onclick=()=>el('pause').close();el('load').onclick=()=>{const m=/^乾-([0-7])-(\d+)$/.exec(el('ticket').value.trim());if(!m||Number(m[2])!==(Number(m[1])*7+3)%11){el('error').textContent='渡签未合，请核对。';return}enter(+m[1]);el('pause').close()};
-const box=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)};function poly(points,c){ctx.fillStyle=c;ctx.beginPath();for(const [i,[a,b]] of points.entries())i?ctx.lineTo(a,b):ctx.moveTo(a,b);ctx.closePath();ctx.fill()}
-function hill(cx,base,w,h,c){for(let i=0;i<w;i+=3)box(cx+i,base-h*(1-Math.abs(i/w*2-1)),3,h+20,c)}function cloud(a,b){for(let j=0;j<5;j++)box(a+j*6,b-Math.sin(j)*2,12,3,'#e5cfaa')}
-function island(cx,y,w){poly([[cx-w,y],[cx-6,y-6],[cx+w,y],[cx+w-9,y+12],[cx+7,y+32],[cx-14,y+20]],'#385d59');box(cx-w,y,w*2,3,'#93a67b');box(cx-w+8,y+4,w,2,'#708a70')}
-function person(a,y,old=false){box(a-3,y-15,6,6,old?'#ded9b6':'#443d3e');box(a-2,y-12,5,4,'#d49c73');box(a-4,y-8,8,7,old?'#958d77':'#b66444');box(a-3,y-1,2,3,'#313f40');box(a+2,y-1,2,3,'#313f40');if(!old){box(a+5,y-6,4,5,'#ffd174');box(a+6,y-8,2,2,'#5c4537')}}
-function bridge(y){for(let j=0;j<20;j++){let dy=stage===2&&step<2?Math.round(j*.42):0;box(82+j*8,y+dy,7,3,stage===6&&dim>0?'#57585a':'#b4966e')}for(const p of [82,160,234])box(p,y-9,3,12,'#514e44')}
-function scene(){box(0,0,320,154,stage===3?'#a79d98':'#9fbdb0');box(243,16,15,15,'#ffe2a1');hill(-22,86,130,45,'#819e94');hill(66,85,142,54,'#7e9c91');hill(178,91,150,57,'#75968b');for(let i=0;i<5;i++)cloud((i*79+clock*2)%370-45,59+i%3*8);box(0,89,320,65,'#b5c6b3');island(48,109,56);island(269,104,58);bridge(105);
-if(stage===0||stage===7){box(25,75,63,33,'#6d6254');box(35,80,39,18,'#303f40');box(42,83,23,12,stage===7?'#ffcf79':'#96aea1');poly([[12,77],[32,59],[72,59],[99,77]],'#384d49');box(17,76,77,4,'#615c4c');box(130,98,12,10,'#667b70')}
-if(stage===1){island(97,108,27);hill(64,106,29,15,'#546f65');for(let i=0;i<6;i++)box(95+i*3,105-(step===2?4:1),2,5,'#4e755b');for(let i=0;i<(step===2?2:11);i++)cloud(118+(i*23+clock*5)%132,92+i%4*4)}
-if(stage===2||stage===5)person(245,101,true);if(stage===3){for(const [i,a] of [95,191].entries()){const tied=step>i*2;box(a,93,3,14,'#534a40');box(a+2,94+(tied?0:Math.sin(clock*7)*3),tied?4:9,2,tied?'#e2c599':'#fcd783')}}
-if(stage===4){island(208,77,32);island(170,121,32);box(120,91-Math.sin(clock*2)*6,28,3,'#b08558');for(let j=0;j<4;j++)box(123+j*6,82+(windUp()?-j:j)*3,4,2,'#f4dfad');for(const [a,b] of [[226,65],[185,112]])box(a,b,4,5,'#e0ad59')}
-if(stage===5){island(150,102,25);box(248,77,5,9,'#fff4bf');poly([[152,90],[193+beam*27,beam===2?78:54],[196+beam*27,beam===2?82:58]],'#ffe3a0');if(beam===2)box(90,103,150,2,'#ffda80')}
-if(stage===6){for(let j=0;j<9;j++)box(144+j*12,98-j*4,15,5,'#758b76');box(98,89,3,17,'#5b544a');box(100,89,7,2,'#5b544a')}
-person(Math.round(x),stage===4&&step===3?76:stage===4&&step===2?120:stage===6&&x>150?97-(x-150)/4:105);if(stage===4&&step===1){ctx.fillStyle='#293e3d';ctx.fillRect(9,8,63,17);ctx.font='11px sans-serif';ctx.fillStyle='#ffe0a2';ctx.fillText(windUp()?'↑ 风正扬':'↓ 风正落',14,20)}}
-function frame(t){const dt=Math.min(.07,(t-last)/1000);last=t;if(!el('pause').open&&!document.hidden){clock+=dt;x+=(dest-x)*Math.min(1,dt*8);if(wait>0){wait-=dt;if(wait<=0)act(2,86,'草梢直了。三阶青石从雾底显出。')}}scene();requestAnimationFrame(frame)}enter(0);requestAnimationFrame(frame);
-</script></html>
+'use strict';
+const cv=document.querySelector('#scene'),ctx=cv.getContext('2d');
+const W=cv.width,H=cv.height,TAU=Math.PI*2;
+const place=document.querySelector('#place'),marks=document.querySelector('#marks');
+const narration=document.querySelector('#narration'),hintBtn=document.querySelector('#hint');
+const pauseBtn=document.querySelector('#pause'),book=document.querySelector('#book');
+const bookNote=document.querySelector('#bookNote');
+const keys=new Set();
+const P={
+  ink:'#122627',deep:'#203b3c',deep2:'#2c4b49',sky:'#8fb2a4',sky2:'#c9c9a9',
+  cloud:'#e8dfc2',mist:'#b5c8b9',far:'#6b8f84',mid:'#52756d',near:'#355b55',
+  ground:'#91a683',ground2:'#7d9279',ground3:'#647b6d',ground4:'#4d6860',
+  wood:'#8e6849',woodD:'#5b4032',woodL:'#c6a069',rope:'#d9bd80',
+  flame:'#ffd178',amber:'#df9a50',rust:'#b75f47',cloth:'#bc684e',
+  skin:'#d3a077',white:'#fff0c9',dark:'#172a2c'
+};
+const PLACES=['渡亭','初九 · 雾谷','九二 · 云田','九三 · 暮桥','九四 · 云隙','九五 · 灯台','上九 · 无尽阶','归渡'];
+const OPENINGS=[
+  '窗轴里积着薄灰。',
+  '草梢朝着雾外弯。',
+  '桥板只抬起了一头。',
+  '两根绳头在风里各走各的。',
+  '风从桥下往上翻。',
+  '镜面藏在灯照不到的暗处。',
+  '再上一级，仍有一级。',
+  '六爻已明，桥上的灯还亮着。'
+];
+const HINTS=[
+  '窗轴上的灰，被谁擦过。',
+  '草比你先等到了路。',
+  '另一头的手，还空着。',
+  '先看绳头，再看脚下。',
+  '高处有风，低处也有人走过。',
+  '转动灯罩，看看哪里会回光。',
+  '再上一级，谁还看得见桥？',
+  '灯回到桥头，路就有人记得。'
+];
+const STEPS=[
+  {x:158,d:.62,z:.08},
+  {x:181,d:.54,z:.82},
+  {x:204,d:.46,z:1.58},
+  {x:227,d:.38,z:2.34}
+];
+const game={
+  stage:0,t:0,last:0,lit:0,busy:false,idle:0,hover:'',drag:null,noteUntil:0,
+  player:{x:62,tx:62,d:.56,z:0,dir:1,walk:0},
+  win:0,calm:0,reveal:0,mistBurst:0,
+  helper:0,helperX:286,tension:0,pin:0,
+  locks:[false,false],slip:0,
+  platformZ:0,path:'',fall:0,
+  beam:-.8,align:0,
+  step:0,hook:0,
+  saved:false
+};
+
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const smooth=(a,b,t)=>a+(b-a)*clamp(t,0,1);
+const ease=t=>{t=clamp(t,0,1);return t*t*(3-2*t)};
+const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+function r(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function poly(points,c){ctx.fillStyle=c;ctx.beginPath();for(let i=0;i<points.length;i++){const p=points[i];i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.closePath();ctx.fill()}
+function ring(x,y,rx,ry,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,TAU);ctx.fill()}
+function line(x1,y1,x2,y2,c,w=1){ctx.strokeStyle=c;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+function project(x,d,z=0){const s=.76+d*.42;return{x:W/2+(x-W/2)*s,y:126+d*82-z*s,s}}
+function screenPoint(x,d,z,lx=0,ly=0){const q=project(x,d,z);return{x:q.x+lx*q.s,y:q.y+ly*q.s,s:q.s}}
+function at(x,d,z,fn){const q=project(x,d,z);ctx.save();ctx.translate(Math.round(q.x),Math.round(q.y));ctx.scale(q.s,q.s);fn(q);ctx.restore();return q}
+function shadow(w=17,h=5){ring(0,1,w,h,'#0f232455')}
+
+function updateMarks(){
+  marks.replaceChildren();
+  for(let i=0;i<6;i++){const s=document.createElement('i');if(i<game.lit)s.className='on';marks.append(s)}
+  marks.setAttribute('aria-label',`乾卦已明 ${game.lit} / 6`);
+}
+function note(text,hold=4.4){
+  narration.textContent=text;
+  narration.classList.add('show');
+  game.noteUntil=game.t+hold;
+}
+function checkpoint(){
+  try{localStorage.setItem('bahoudu-qian',String(game.stage));game.saved=true}catch{game.saved=false}
+}
+function clearCheckpoint(){try{localStorage.removeItem('bahoudu-qian')}catch{}}
+function readCheckpoint(){
+  try{const n=Number(localStorage.getItem('bahoudu-qian'));return Number.isInteger(n)&&n>=0&&n<=7?n:0}catch{return 0}
+}
+
+function goStage(n){
+  if(n<0||n>7)return;
+  game.stage=n;
+  game.lit=Math.min(6,Math.max(0,n-1));
+  game.busy=false;
+  game.hover='';
+  game.drag=null;
+  game.idle=0;
+  game.noteUntil=0;
+  game.player={x:62,tx:62,d:.56,z:0,dir:1,walk:0};
+  game.win=0;game.calm=0;game.reveal=0;game.mistBurst=0;
+  game.helper=0;game.helperX=286;game.tension=0;game.pin=0;
+  game.locks=[false,false];game.slip=0;
+  game.platformZ=0;game.path='';game.fall=0;
+  game.beam=-.8;game.align=0;
+  game.step=0;game.hook=0;
+  if(n===0){game.player.x=game.player.tx=62}
+  if(n===1){game.player.x=game.player.tx=68}
+  if(n===2){game.player.x=game.player.tx=66}
+  if(n===3){game.player.x=game.player.tx=88}
+  if(n===4){game.player.x=game.player.tx=78}
+  if(n===5){game.player.x=game.player.tx=68}
+  if(n===6){game.player.x=game.player.tx=116}
+  if(n===7){game.player.x=game.player.tx=62;game.lit=6}
+  place.textContent=PLACES[n];
+  updateMarks();
+  note(OPENINGS[n],5.2);
+  checkpoint();
+}
+
+function completeStage(){
+  if(game.busy)return;
+  game.busy=true;
+  const s=game.stage;
+  if(s===0)note('窗轴轻响，雾从缝里挤进来。',2.2);
+  if(s===1)note('三阶青石从雾底显出。',2.2);
+  if(s===2)note('木销落进桥眼。',2.2);
+  if(s===3)note('散绳收成实结。',2.2);
+  if(s===4)note(game.path==='high'?'你落在高台，高铃垂在掌边。':'石径尽头，低铃轻轻一响。',2.2);
+  if(s===5)note('镜心接到光，桥板一段一段亮起来。',2.2);
+  if(s===6)note('灯挂回桥头。桥上的影子终于有人应声。',2.2);
+  setTimeout(()=>{if(game.stage===s&&game.busy)goStage(s+1)},900);
+}
+
+function showHint(){
+  note(HINTS[game.stage],5.5);
+  hintBtn.classList.remove('pulse');
+  void hintBtn.offsetWidth;
+  hintBtn.classList.add('pulse');
+  setTimeout(()=>hintBtn.classList.remove('pulse'),2600);
+}
+function openBook(){
+  if(book.open)return;
+  bookNote.textContent=game.saved?'停在此处。已把一盏灯留在本爻起点。':'停在此处。当前播放器隔离存储，关页后需从头开始。';
+  book.showModal();
+}
+
+function drawSky(){
+  const night=game.stage===5||game.stage===6;
+  const dusk=game.stage===3;
+  const top=night?'#263e49':dusk?'#555f65':'#779f98';
+  const bottom=night?'#172b32':dusk?'#a18d83':'#d3caa9';
+  const g=ctx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,top);g.addColorStop(.58,bottom);g.addColorStop(1,dusk?'#7b7770':'#b8bd98');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const sx=game.stage===6?400:374,sy=night?38:44;
+  if(night){ring(sx,sy,12,12,'#f1dfad');ring(sx+5,sy-2,11,11,top)}
+  else{ring(sx,sy,13,13,'#ffe1a0');ctx.globalAlpha=.22;ring(sx,sy,23,23,'#ffe1a0');ctx.globalAlpha=1}
+  const drift=-game.player.x*.018+game.t*2;
+  drawCloud((48+drift)%560-50,52,1.1,.42);
+  drawCloud((236+drift*.7)%570-65,83,.8,.32);
+  drawCloud((392+drift*1.1)%590-70,34,.7,.25);
+  const off=-game.player.x*.035;
+  poly([[-40,137],[28,86],[88,137]],night?'#435f61':P.far);
+  poly([[68,141],[148,72],[228,141]],night?'#385658':P.mid);
+  poly([[186,143],[272,88],[360,143]],night?'#415d5d':P.far);
+  poly([[318,145],[404,91],[520,145]],night?'#304f53':P.mid);
+  ctx.globalAlpha=.24;
+  for(let i=0;i<7;i++){const y=112+i*4;poly([[0,y],[W,y+2],[W,y+7],[0,y+5]],P.cloud)}
+  ctx.globalAlpha=1;
+  const px=off;
+  ctx.save();ctx.translate(px,0);drawHillsLine(0);ctx.restore();
+}
+function drawHillsLine(extra){
+  poly([[-30,148],[55,101],[124,148]],'#5b7b72');
+  poly([[94,150],[180,91],[280,150]],'#4d7068');
+  poly([[250,151],[350,104],[450,151]],'#5a7c72');
+}
+function drawCloud(x,y,s,a){
+  ctx.globalAlpha=a;
+  r(x,y,30*s,3*s,P.cloud);r(x+7*s,y-3*s,19*s,3*s,P.cloud);r(x+21*s,y+3*s,17*s,2*s,P.cloud);
+  ctx.globalAlpha=1;
+}
+function drawGround(){
+  const night=game.stage===5||game.stage===6;
+  const base=night?'#3f5753':P.ground3;
+  poly([[0,146],[W,146],[W,H],[0,H]],base);
+  poly([[0,146],[W,146],[W,179],[0,186]],night?'#4e6560':P.ground2);
+  poly([[0,181],[W,172],[W,221],[0,235]],night?'#344d4b':P.ground);
+  poly([[0,231],[W,218],[W,H],[0,H]],night?'#293f3f':'#74886f');
+  ctx.globalAlpha=.2;
+  for(let i=0;i<6;i++)line(0,160+i*18,W,150+i*14,P.cloud,1);
+  ctx.globalAlpha=1;
+  for(let i=0;i<38;i++){
+    const x=(i*83+game.stage*29)%W,y=152+((i*37+game.stage*11)%112);
+    r(x,y,2,1,night?'#78908466':'#a8b88f88');
+  }
+}
+function drawReeds(){
+  const sway=Math.sin(game.t*1.4)*2.5;
+  for(let i=0;i<10;i++){
+    const x=4+i*10,y=H-1+sprintf(i)%5,h=13+(i*5)%18;
+    line(x,y,x+(i%2?1:-1)*2+sway*.3,y-h,'#1a3333',1);
+  }
+  for(let i=0;i<9;i++){
+    const x=W-8-i*11,y=H-1+((i*7)%4),h=16+(i*7)%15;
+    line(x,y,x+(i%2?-2:2)-sway*.25,y-h,'#183031',1);
+  }
+}
+function sprintf(n){return n}
+
+function drawHut(open){
+  shadow(42,7);
+  poly([[-47,-56],[0,-78],[48,-56],[40,-49],[-40,-49]],P.near);
+  r(-41,-55,82,55,P.deep);
+  r(-35,-48,70,45,P.deep2);
+  r(-20,-45,40,24,open>.55?'#93aa9d':'#47665f');
+  r(-17,-42,34,18,open>.55?'#d1cfad':'#294a48');
+  if(open>.05){ctx.globalAlpha=.25+open*.35;r(-17,-42,34,18,P.cloud);ctx.globalAlpha=1}
+  r(-21,-46,42,3,P.woodD);r(-21,-26,42,3,P.woodD);r(-5,-45,3,22,P.woodD);
+  r(18,-42,14,42,P.woodD);r(20,-39,10,39,'#2a4542');
+  line(-38,-53,-38,-3,'#49645b',1);line(36,-51,36,-3,'#49645b',1);
+  r(-30,-21,9,3,P.woodL);r(11,-21,6,3,P.woodL);
+}
+function drawPerson(x,d,z,opt={}){
+  at(x,d,z,q=>{
+    shadow(8,3);
+    const bob=opt.walk?Math.sin(game.t*11)*.8:0;
+    r(-3+Math.sin(game.t*7)*(opt.idle?1:0),0,2,5,P.dark);
+    r(2+Math.sin(game.t*7+2)*(opt.idle?1:0),0,2,5,P.dark);
+    r(-5,-14+bob,10,9,opt.cloth||P.cloth);
+    r(-4,-21+bob,8,7,P.skin);
+    r(-5,-23+bob,10,4,'#2b3431');
+    r(-5,-8+bob,3,8,opt.cloth||P.cloth);r(3,-8+bob,3,8,opt.cloth||P.cloth);
+    if(opt.lamp){
+      const lx=opt.dir<0?-8:8;
+      line(lx,-13+bob,lx*1.3,-18+bob,'#544735',1);
+      ctx.globalAlpha=.18;ring(lx*1.3,-18+bob,9,9,P.flame);ctx.globalAlpha=1;
+      r(lx*1.3-3,-22+bob,6,6,P.flame);r(lx*1.3-2,-21+bob,4,4,P.white);
+    }
+  });
+}
+function drawElder(x,d,helper){
+  at(x,d,0,()=>{
+    shadow(10,3);
+    const bob=helper?Math.sin(game.t*6)*.6:0;
+    r(-4,0,2,5,P.dark);r(2,0,2,5,P.dark);
+    r(-6,-15+bob,12,11,'#8a8068');r(-4,-22+bob,8,7,P.skin);
+    r(-6,-24+bob,12,4,'#d7d0ad');r(-7,-8+bob,3,9,'#8a8068');r(4,-8+bob,3,9,'#8a8068');
+    line(-8,-13+bob,-12,2,'#594833',1);
+    if(helper)line(8,-14+bob,13,-9+bob,P.rope,1);
+  });
+}
+function drawGrass(x,d,straight,idle){
+  at(x,d,0,()=>{
+    const s=clamp(straight,0,1),sway=Math.sin(game.t*2.2+x)*2*(1-s);
+    for(let i=-2;i<=2;i++){
+      const bx=i*3,top=-(5+i%2*3)-8*s;
+      line(bx,0,bx+sway+(i*.35),top,i===0?'#7f9a72':'#587965',1);
+    }
+    if(idle){ctx.globalAlpha=.45;r(-1,-10,2,2,P.flame);ctx.globalAlpha=1}
+  });
+}
+function drawStone(x,d){
+  at(x,d,0,()=>{
+    shadow(13,4);
+    poly([[-12,0],[-8,-10],[2,-14],[12,-8],[14,0]],'#546b60');
+    poly([[-8,-10],[2,-14],[8,-9],[2,-5]],'#788b7a');
+  });
+}
+function drawIsland(x,d,w){
+  const q=project(x,d,0),s=q.s;
+  poly([[q.x-w*s,q.y-2*s],[q.x-7*s,q.y-13*s],[q.x+w*s,q.y-4*s],[q.x+w*.65*s,q.y+10*s],[q.x+9*s,q.y+31*s],[q.x-17*s,q.y+20*s]],'#365a55');
+  poly([[q.x-w*s,q.y-2*s],[q.x-7*s,q.y-13*s],[q.x+w*s,q.y-4*s],[q.x+w*.8*s,q.y+1*s],[q.x-9*s,q.y+1*s]],'#91a37f');
+  r(q.x-w*.8*s,q.y+5*s,w*1.35*s,2*s,'#6f8871');
+}
+function drawBridge(tension,locks=[false,false]){
+  const a=project(104,.47,1.3),b=project(350,.47,1.3);
+  const pa=project(104,.47,0),pb=project(350,.47,0);
+  line(pa.x,pa.y,pa.x,pa.y-22,P.woodD,3);line(pb.x,pb.y,pb.x,pb.y-22,P.woodD,3);
+  for(let i=0;i<17;i++){
+    const t=i/16;
+    const sag=(1-tension)*Math.sin(Math.PI*t)*14;
+    const x=lerp(a.x,b.x,t),y=lerp(a.y,b.y,t)+sag;
+    r(x-5,y,9,3,i===0||i===16?P.wood:P.woodL);
+  }
+  const sag=(1-tension)*7;
+  line(a.x-3,a.y+1,a.x,a.y-5,P.rope,1);
+  line(b.x+3,b.y+1,b.x,b.y-5,P.rope,1);
+  if(locks&&locks.some(Boolean)){
+    for(let i=0;i<2;i++)if(locks[i])r(165+i*70,155+i*4,7,5,'#e2c27d');
+  }
+}
+function drawLantern(x,d,z,glow=1){
+  at(x,d,z,()=>{
+    ctx.globalAlpha=.15*glow;ring(0,-5,15,15,P.flame);ctx.globalAlpha=1;
+    line(0,-10,0,-15,'#4d4031',1);
+    r(-5,-10,10,9,'#8b593a');r(-4,-9,8,7,P.flame);r(-2,-8,4,5,P.white);
+    r(-5,-1,10,2,'#4d4031');
+  });
+}
+function drawBell(x,d,z,lit){
+  at(x,d,z,()=>{
+    line(0,-19,0,-10,'#5e4d3b',1);
+    ctx.globalAlpha=lit?.25:0;ring(0,-5,16,16,P.flame);ctx.globalAlpha=1;
+    poly([[-7,-11],[7,-11],[9,-1],[-9,-1]],lit?P.amber:'#9b7650');
+    r(-8,-2,16,3,lit?'#f4c477':'#654b39');
+    r(-2,1,4,3,'#4f3d31');
+  });
+}
+function drawLamp(x,d,z){
+  at(x,d,z,()=>{
+    line(0,1,0,-12,'#4e4133',2);
+    poly([[-11,-15],[11,-15],[7,-9],[-7,-9]],'#8b6748');
+    r(-6,-9,12,2,'#5d4937');
+    ring(0,-4,12,12,'#ffd17822');
+    r(-3,-8,6,7,P.flame);r(-1,-7,3,5,P.white);
+    for(let i=-15;i<=15;i+=5)r(i,-18,1,1,'#ad9367');
+  });
+}
+function drawMirror(x,d,z,glint){
+  at(x,d,z,()=>{
+    line(0,0,0,-13,'#4d4539',2);
+    ctx.globalAlpha=.2+.5*glint;ring(0,-13,10,12,P.flame);ctx.globalAlpha=1;
+    poly([[-7,-21],[7,-21],[6,-5],[-6,-5]],glint>.35?P.white:'#91aaa0');
+    r(-5,-19,10,12,glint>.35?'#fff3c9':'#58756e');
+  });
+}
+function drawStairs(){
+  for(let i=STEPS.length-1;i>=0;i--){
+    const s=STEPS[i],q=project(s.x,s.d,s.z);
+    const on=game.step>i;
+    poly([[q.x-23*q.s,q.y+3*q.s],[q.x-15*q.s,q.y-6*q.s],[q.x+19*q.s,q.y-3*q.s],[q.x+8*q.s,q.y+7*q.s]],on?'#708172':'#485f58');
+    poly([[q.x-23*q.s,q.y+3*q.s],[q.x+8*q.s,q.y+7*q.s],[q.x+8*q.s,q.y+18*q.s],[q.x-23*q.s,q.y+14*q.s]],'#2d4846');
+  }
+}
+function drawFog(alpha,burst){
+  ctx.globalAlpha=alpha;
+  for(let i=0;i<7;i++){
+    const x=((i*79+game.t*7)%560)-40,y=132+((i*31)%76);
+    r(x,y,70,8,P.mist);r(x+17,y-4,43,4,P.cloud);r(x-9,y+5,33,4,P.mist);
+  }
+  if(burst>0){ctx.globalAlpha=burst*.35;ring(146,175,64,20,P.cloud);}
+  ctx.globalAlpha=1;
+}
+
+function drawStage0(){
+  drawGround();
+  drawIsland(385, .19, 48);
+  at(96,.25,0,()=>drawHut(game.win));
+  drawPerson(game.player.x,game.player.d,0,{idle:game.idle>2,dir:1});
+  if(game.idle>3){const q=screenPoint(96,.25,0,0,-40);ctx.globalAlpha=.45;r(q.x-2,q.y-2,4,4,P.flame);ctx.globalAlpha=1}
+  drawFog(.1,0);
+  if(game.win>.05){const q=screenPoint(96,.25,0,0,-34);ctx.globalAlpha=.1+game.win*.25;ring(q.x,q.y,34,24,P.cloud);ctx.globalAlpha=1}
+}
+function drawStage1(){
+  drawGround();
+  drawIsland(335,.17,42);
+  drawStone(92,.56);
+  drawGrass(143,.61,Math.max(game.calm/1.1,game.reveal),game.idle>3);
+  const rev=ease(game.reveal);
+  if(rev>.02){
+    for(let i=0;i<3;i++)at(184+i*18,.5-i*.025,.1+i*.5,()=>{
+      ctx.globalAlpha=rev;
+      poly([[-11,0],[-7,-7],[7,-7],[12,0]],'#6c8474');
+      poly([[-7,-7],[7,-7],[6,-3],[-6,-3]],'#9cae8e');
+      ctx.globalAlpha=1;
+    });
+  }
+  drawPerson(game.player.x,game.player.d,0,{walk:game.player.walk,idle:game.idle>2,dir:game.player.dir});
+  drawFog(.19*(1-game.reveal*.78),game.mistBurst);
+}
+function drawStage2(){
+  drawGround();
+  drawIsland(62,.19,44);drawIsland(404,.18,52);
+  drawBridge(game.tension,game.pin?[true,true]:null);
+  drawElder(game.helperX,.45,game.helper);
+  drawPerson(game.player.x,game.player.d,0,{walk:game.player.walk,idle:game.idle>3,dir:game.player.dir,lamp:true});
+  if(game.helper&&!game.pin){line(108,154,108,184,P.rope,1)}
+  if(game.idle>3){
+    const q=project(game.helperX,.45,0);
+    ctx.globalAlpha=.4;r(q.x-2,q.y-28,4,4,P.flame);ctx.globalAlpha=1;
+  }
+  drawFog(.08,0);
+}
+function knotOffset(i){return Math.sin(game.t*2.1+i*2.15)*22}
+function drawStage3(){
+  drawGround();
+  drawIsland(58,.2,46);drawIsland(408,.18,48);
+  drawBridge(1,game.locks);
+  const xs=[186,276];
+  for(let i=0;i<2;i++){
+    const q=project(xs[i],.47,1.35),off=game.locks[i]?0:knotOffset(i);
+    line(q.x,q.y-8,q.x+off,q.y-8+off*.6,game.locks[i]?P.woodL:P.rope,2);
+    if(!game.locks[i]&&Math.abs(off)<10){ctx.globalAlpha=.36;ring(q.x+off,q.y-8+off*.6,12,12,P.flame);ctx.globalAlpha=1}
+    ring(q.x+(game.locks[i]?0:off),q.y-8+(game.locks[i]?0:off*.6),4,4,game.locks[i]?P.flame:P.amber);
+  }
+  if(game.slip>0){ctx.globalAlpha=game.slip*.2;r(140,160,210,18,P.rust);ctx.globalAlpha=1}
+  drawPerson(game.player.x,game.player.d,0,{idle:game.idle>2,dir:1,lamp:true});
+}
+function drawStage4(){
+  drawGround();
+  drawIsland(300,.2,48);drawIsland(390,.62,46);
+  const high=screenPoint(250,.3,1.5),low=screenPoint(335,.6,.7);
+  const platform=screenPoint(208,.34,game.platformZ*1.4);
+  line(platform.x-23,platform.y+2,platform.x+19,platform.y+2,P.woodL,3);
+  line(platform.x-21,platform.y+3,platform.x-17,platform.y+12,P.woodD,2);
+  line(platform.x+17,platform.y+3,platform.x+13,platform.y+12,P.woodD,2);
+  drawBell(250,.3,1.5,game.platformZ>.62);
+  drawBell(335,.6,.7,true);
+  drawPerson(game.player.x,game.player.d,0,{idle:game.idle>2,dir:1,lamp:true});
+  ctx.globalAlpha=.3;
+  for(let i=0;i<4;i++){
+    const q=project(168+i*11,.5,.5+Math.sin(game.t*1.4+i)*.25);
+    line(q.x-6,q.y,q.x+8,q.y-4,P.cloud,1);
+  }
+  ctx.globalAlpha=1;
+  if(game.idle>3){ctx.globalAlpha=.45;r(high.x-2,high.y-18,4,4,P.flame);ctx.globalAlpha=1}
+  if(game.fall>0){ctx.globalAlpha=game.fall*.35;r(low.x-15,low.y-3,30,6,P.rust);ctx.globalAlpha=1}
+}
+function drawStage5(){
+  drawGround();
+  drawIsland(382,.18,44);
+  const lamp=screenPoint(94,.52,1.25),mirror=screenPoint(365,.28,1.4);
+  ctx.save();ctx.translate(lamp.x,lamp.y);
+  ctx.rotate(game.beam);
+  ctx.fillStyle='rgba(255,209,120,.15)';
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(260,-22);ctx.lineTo(260,22);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='rgba(255,233,174,.55)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(255,0);ctx.stroke();
+  ctx.restore();
+  drawLamp(94,.52,1.25);
+  const target=Math.atan2(mirror.y-lamp.y,mirror.x-lamp.x);
+  const d=Math.abs(wrap(game.beam-target));
+  drawMirror(365,.28,1.4,clamp(1-d/.3,0,1));
+  drawPerson(game.player.x,game.player.d,0,{idle:game.idle>2,dir:1,lamp:true});
+  if(game.idle>3){ctx.globalAlpha=.45;ring(mirror.x,mirror.y,8,8,P.flame);ctx.globalAlpha=1}
+  drawFog(.06,0);
+}
+function drawStage6(){
+  drawGround();
+  drawStairs();
+  const top=STEPS[STEPS.length-1],here=game.step===0?{x:116,d:.65,z:0}:STEPS[game.step-1];
+  if(game.step>=4){
+    const hook=screenPoint(101,.58,3.18);
+    line(hook.x,hook.y-4,hook.x,hook.y-18,P.rope,1);
+    line(hook.x,hook.y-18,hook.x+7,hook.y-18,P.rope,1);
+    ctx.globalAlpha=.35+(Math.sin(game.t*3)+1)*.12;ring(hook.x+7,hook.y-17,9,9,P.flame);ctx.globalAlpha=1;
+  }
+  drawPerson(here.x,here.d,here.z,{idle:game.idle>2,dir:game.step>=4?-1:1,lamp:true});
+  if(game.drag&&game.drag.type==='lantern'){
+    const hand=screenPoint(here.x,here.d,here.z+1.2);
+    line(hand.x,hand.y,game.drag.p.x,game.drag.p.y,P.rope,1);
+    r(game.drag.p.x-4,game.drag.p.y-6,8,8,P.flame);
+  }
+  drawFog(.04,0);
+  if(game.idle>3){ctx.globalAlpha=.35;ring(top.x,top.y-12,14,8,P.cloud);ctx.globalAlpha=1}
+}
+function drawStage7(){
+  drawGround();
+  drawIsland(388,.2,50);
+  at(96,.25,0,()=>drawHut(1));
+  drawBridge(1,[true,true]);
+  drawLantern(164,.47,1.9,1);
+  drawLantern(214,.47,1.9,1);
+  drawLantern(264,.47,1.9,1);
+  drawPerson(game.player.x,game.player.d,0,{idle:true,dir:1,lamp:true});
+  drawFog(.04,0);
+}
+function drawVignette(){
+  const g=ctx.createRadialGradient(W/2,H/2,80,W/2,H/2,300);
+  g.addColorStop(0,'#0000');g.addColorStop(1,'#06111399');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+}
+function draw(){
+  ctx.imageSmoothingEnabled=false;
+  drawSky();
+  if(game.stage===0)drawStage0();
+  else if(game.stage===1)drawStage1();
+  else if(game.stage===2)drawStage2();
+  else if(game.stage===3)drawStage3();
+  else if(game.stage===4)drawStage4();
+  else if(game.stage===5)drawStage5();
+  else if(game.stage===6)drawStage6();
+  else drawStage7();
+  drawReeds();
+  drawVignette();
+  if(game.t>game.noteUntil)narration.classList.remove('show');
+}
+
+function walkLimit(){
+  if(game.stage===1)return game.reveal?222:138;
+  if(game.stage===2)return game.pin?382:(game.helper?220:235);
+  if(game.stage===3)return 150;
+  return 0;
+}
+function canWalk(){return game.stage===1||game.stage===2||game.stage===3}
+function worldX(sx){return clamp((sx-W/2)/.98+W/2,48,430)}
+function point(e){
+  const b=cv.getBoundingClientRect();
+  return{x:(e.clientX-b.left)*W/b.width,y:(e.clientY-b.top)*H/b.height};
+}
+function near(p,q,rx,ry=rx){return Math.abs(p.x-q.x)<=rx&&Math.abs(p.y-q.y)<=ry}
+function hitAt(p){
+  if(game.stage===0){const q=screenPoint(96,.25,0,0,-38);return near(p,q,32,30)?'window':''}
+  if(game.stage===2){
+    const man=screenPoint(game.helperX,.45,1.4);
+    if(!game.helper&&near(p,man,20,28))return 'elder';
+    const rope=screenPoint(104,.47,1.5);
+    if(near(p,rope,24,32))return 'rope';
+  }
+  if(game.stage===3){
+    for(let i=0;i<2;i++){
+      if(game.locks[i])continue;
+      const q=project([186,276][i],.47,1.35),off=knotOffset(i);
+      if(near(p,{x:q.x+off,y:q.y-8+off*.6},14,14))return 'knot'+i;
+    }
+  }
+  if(game.stage===4){
+    if(near(p,screenPoint(250,.3,1.5),18,20))return 'highBell';
+    if(near(p,screenPoint(335,.6,.7),18,20))return 'lowBell';
+  }
+  if(game.stage===5&&near(p,screenPoint(94,.52,1.25),34,34))return 'lamp';
+  if(game.stage===6){
+    if(game.step<4&&near(p,screenPoint(STEPS[game.step].x,STEPS[game.step].d,STEPS[game.step].z),28,24))return 'step';
+    if(game.step>=4){
+      if(near(p,screenPoint(101,.58,3.18),28,30))return 'hook';
+      const here=STEPS[STEPS.length-1];
+      if(near(p,screenPoint(here.x,here.d,here.z+1.2),26,26))return 'heldLantern';
+    }
+  }
+  if(game.stage===7){const q=screenPoint(96,.25,0,0,-38);return near(p,q,32,30)?'window':''}
+  return '';
+}
+
+function beginPointer(p,e){
+  cv.focus();
+  game.idle=0;
+  const id=hitAt(p);
+  if(!id){
+    if(canWalk()){
+      let x=worldX(p.x);
+      if(game.stage===1&&!game.reveal&&p.x>screenPoint(150,0,0).x){
+        game.mistBurst=1;game.calm=0;game.player.tx=92;note('雾纹逆流，脚印被抹去了。',2.1);return;
+      }
+      game.player.tx=clamp(x,48,walkLimit());
+      game.player.dir=game.player.tx>=game.player.x?1:-1;
+    }
+    return;
+  }
+  if(id==='window'){
+    if(game.stage===7){clearCheckpoint();goStage(0);return}
+    game.drag={type:'window',start:p,win:game.win,moved:0};
+    cv.setPointerCapture(e.pointerId);
+  }else if(id==='elder'){
+    game.helper=1;
+    note('老人把手搭在另一根绳上。',3);
+  }else if(id==='rope'){
+    if(!game.helper){note('只有一头的绳，抬不起整座桥。',2.8);return}
+    game.drag={type:'rope',start:p,tension:game.tension};
+    cv.setPointerCapture(e.pointerId);
+  }else if(id==='knot0'||id==='knot1'){
+    tryKnot(Number(id.slice(-1)));
+  }else if(id==='highBell'){
+    if(game.platformZ<.62){game.fall=1;note('风还没托住脚。',2.2);return}
+    game.path='high';completeStage();
+  }else if(id==='lowBell'){
+    game.path='low';completeStage();
+  }else if(id==='lamp'){
+    game.drag={type:'lamp'};
+    cv.setPointerCapture(e.pointerId);
+    turnLamp(p);
+  }else if(id==='step'){
+    climb();
+  }else if(id==='hook'){
+    if(game.step>=4)hangLantern();
+  }else if(id==='heldLantern'){
+    game.drag={type:'lantern',p};
+    cv.setPointerCapture(e.pointerId);
+  }
+}
+function movePointer(p){
+  const id=hitAt(p);
+  game.hover=id;
+  cv.style.cursor=id?('window'===id||'lamp'===id||'lantern'===id||'rope'===id?'grab':'pointer'):(canWalk()?'crosshair':'default');
+  if(!game.drag)return;
+  if(game.drag.type==='window'){
+    const dx=p.x-game.drag.start.x;
+    game.drag.moved=Math.max(game.drag.moved,Math.abs(dx));
+    game.win=clamp(game.drag.win+dx/58,0,1);
+  }else if(game.drag.type==='rope'){
+    game.tension=clamp(game.drag.tension+(game.drag.start.y-p.y)/58,0,1);
+    if(!game.pin&&game.helper&&game.helperX>330&&game.tension>.82){
+      game.pin=1;game.tension=1;note('木销落进桥眼。',2.6);
+    }
+  }else if(game.drag.type==='lamp'){
+    turnLamp(p);
+  }else if(game.drag.type==='lantern'){
+    game.drag.p=p;
+  }
+}
+function endPointer(){
+  if(!game.drag)return;
+  const d=game.drag;
+  game.drag=null;
+  if(d.type==='window'){
+    if(game.win>.54||d.moved<5){game.win=1;completeStage()}
+  }else if(d.type==='rope'){
+    if(game.helper&&game.helperX>330&&game.tension>.82){
+      game.pin=1;game.tension=1;note('木销落进桥眼。',2.6);
+    }else if(game.tension>.28)note('松手，桥又沉了回去。',2.1);
+    if(!game.pin)game.tension=0;
+  }else if(d.type==='lantern'){
+    const hook=screenPoint(101,.58,3.18);
+    if(Math.hypot(d.p.x-hook.x,d.p.y-(hook.y-17))<48)hangLantern();
+  }
+}
+function turnLamp(p){
+  const q=screenPoint(94,.52,1.25);
+  game.beam=Math.atan2(p.y-q.y,p.x-q.x);
+}
+function tryKnot(i){
+  if(game.locks[i])return;
+  if(Math.abs(knotOffset(i))<10){
+    game.locks[i]=true;
+    note(i===0?'第一根散绳收成了实结。':'两根绳头扣在同一处。',2.8);
+    if(game.locks.every(Boolean))completeStage();
+  }else{
+    game.slip=1;
+    note('绳头一滑，结又散了。',2);
+  }
+}
+function climb(){
+  if(game.step>=4)return;
+  game.step++;
+  note(game.step===1?'脚下长出一级。':game.step===4?'再上一级，身后已经看不见桥头。':'石阶还在往上。',2.4);
+  if(game.step===4)game.player.x=STEPS[3].x;
+}
+function hangLantern(){
+  if(game.hook)return;
+  game.hook=1;
+  completeStage();
+}
+
+function contextAction(){
+  game.idle=0;
+  if(game.stage===0){game.win=1;completeStage();return}
+  if(game.stage===1){note('脚步停下，草梢慢慢直起。',2.4);return}
+  if(game.stage===2){
+    if(!game.helper)note('另一头的手，还空着。',2.7);
+    else note('握住近端索头，向上提。',2.4);
+    return;
+  }
+  if(game.stage===3){
+    for(let i=0;i<2;i++)if(!game.locks[i]&&Math.abs(knotOffset(i))<10){tryKnot(i);return}
+    note('两根绳头还在风里各走各的。',2.2);
+    return;
+  }
+  if(game.stage===4){
+    if(game.platformZ>.62){game.path='high';completeStage()}
+    else{game.path='low';completeStage()}
+    return;
+  }
+  if(game.stage===5)return;
+  if(game.stage===6){
+    if(game.step<4)climb();
+    else hangLantern();
+    return;
+  }
+  if(game.stage===7){clearCheckpoint();goStage(0)}
+}
+
+function update(dt){
+  game.t+=dt;
+  game.idle+=dt;
+  if(game.mistBurst>0)game.mistBurst=Math.max(0,game.mistBurst-dt*.8);
+  if(game.slip>0)game.slip=Math.max(0,game.slip-dt*1.6);
+  if(game.fall>0)game.fall=Math.max(0,game.fall-dt*.7);
+  if(game.helper)game.helperX=smooth(game.helperX,345,dt*2.1);
+  if(game.stage===2&&!game.pin)game.tension=Math.max(0,game.tension-dt*.75);
+  if(game.stage===4){
+    const wind=(Math.sin(game.t*1.5)+1)/2;
+    game.platformZ=smooth(game.platformZ,wind,dt*4);
+  }
+  if(game.stage===5&&!game.drag){
+    if(keys.has('left'))game.beam-=dt*1.15;
+    if(keys.has('right'))game.beam+=dt*1.15;
+    const lamp=screenPoint(94,.52,1.25),mirror=screenPoint(365,.28,1.4);
+    const target=Math.atan2(mirror.y-lamp.y,mirror.x-lamp.x);
+    if(Math.abs(wrap(game.beam-target))<.075)game.align+=dt;else game.align=0;
+    if(game.align>.55)completeStage();
+  }
+  let move=0;
+  if(keys.has('left'))move-=1;
+  if(keys.has('right'))move+=1;
+  if(move&&canWalk()){
+    game.idle=0;
+    game.player.tx=clamp(game.player.tx+move*76*dt,48,walkLimit());
+    game.player.dir=move;
+  }
+  if(canWalk()){
+    const old=game.player.x;
+    game.player.x=smooth(game.player.x,game.player.tx,dt*8);
+    game.player.walk=Math.abs(game.player.x-old)>.2;
+  }else{
+    game.player.walk=false;
+  }
+  if(game.stage===1){
+    const moving=Math.abs(game.player.tx-game.player.x)>1||keys.has('left')||keys.has('right')||game.drag;
+    if(moving)game.calm=Math.max(0,game.calm-dt*2);else game.calm+=dt;
+    if(game.calm>1.1&&game.reveal<1){
+      game.reveal=1;
+      note('草梢先直了起来，三阶青石从雾底显出。',3.6);
+    }
+    if(!game.reveal&&game.player.x>137){
+      game.player.x=game.player.tx=90;game.mistBurst=1;game.calm=0;
+      note('雾纹逆流，脚印被抹去了。',2.1);
+    }
+    if(game.reveal&&game.player.x>206)completeStage();
+  }
+  if(game.stage===2&&game.pin&&game.player.x>372)completeStage();
+  if(game.stage===3){
+    if(game.locks.every(Boolean)&&!game.busy)completeStage();
+  }
+  if(game.stage===5&&game.align>.55)completeStage();
+  if(game.stage===6){
+    const target=game.step===0?{x:116,d:.65,z:0}:STEPS[game.step-1];
+    game.player.x=smooth(game.player.x,target.x,dt*6);
+    game.player.d=smooth(game.player.d,target.d,dt*6);
+    game.player.z=smooth(game.player.z,target.z,dt*6);
+  }
+}
+
+function frame(now){
+  const dt=Math.min(.05,(now-game.last)/1000||0);
+  game.last=now;
+  if(!book.open){update(dt);draw()}
+  requestAnimationFrame(frame);
+}
+
+cv.addEventListener('pointerdown',e=>{e.preventDefault();beginPointer(point(e),e)});
+cv.addEventListener('pointermove',e=>{if(!book.open)movePointer(point(e))});
+cv.addEventListener('pointerup',e=>{e.preventDefault();endPointer()});
+cv.addEventListener('pointercancel',endPointer);
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'||e.key==='p'||e.key==='P'){e.preventDefault();openBook();return}
+  if(e.key==='h'||e.key==='H'){e.preventDefault();showHint();return}
+  if(e.code==='Space'||e.key==='e'||e.key==='E'){e.preventDefault();contextAction();return}
+  if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A'){e.preventDefault();keys.add('left');game.idle=0}
+  if(e.key==='ArrowRight'||e.key==='d'||e.key==='D'){e.preventDefault();keys.add('right');game.idle=0}
+});
+window.addEventListener('keyup',e=>{
+  if(e.key==='ArrowLeft'||e.key==='a'||e.key==='A')keys.delete('left');
+  if(e.key==='ArrowRight'||e.key==='d'||e.key==='D')keys.delete('right');
+});
+window.addEventListener('blur',()=>keys.clear());
+hintBtn.addEventListener('click',showHint);
+pauseBtn.addEventListener('click',openBook);
+document.querySelector('#resume').addEventListener('click',()=>book.close());
+document.querySelector('#again').addEventListener('click',()=>{book.close();goStage(game.stage)});
+document.querySelector('#forget').addEventListener('click',()=>{clearCheckpoint();book.close();goStage(0)});
+book.addEventListener('close',()=>cv.focus());
+
+goStage(readCheckpoint());
+requestAnimationFrame(frame);
+</script>
+</html>

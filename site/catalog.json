@@ -9,6 +9,15 @@
     "layers": 5
   },
   {
+    "id": "bahoudu",
+    "title": "八候渡 · 乾卦试玩",
+    "category": "games",
+    "description": "推窗入乾，走进雾谷与云桥。用脚步、索绳、风、灯和回望走过六爻。",
+    "author": "Bitendo",
+    "cover": "assets/bahoudu-cover.png",
+    "layers": 1
+  },
+  {
     "id": "moku-room",
     "title": "Moku 的小屋",
     "category": "games",
