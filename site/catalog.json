@@ -1,5 +1,27 @@
 [
   {
+    "id": "bean-stack",
+    "author": "Bitendo Games",
+    "authorAvatar": "assets/coffee-timing-bibi.png",
+    "cover": "assets/bean-stack-cover.png",
+    "title": "憨豆先生的车",
+    "description": "伦敦的夕阳下，泰迪熊、沙发和拖把都得搭上这辆小车。看准时机松钩，车顶偏左就往右补一件。用四条命挑战新高度，收集 62 件剧中道具。",
+    "tags": [
+      "像素堆叠",
+      "重心平衡",
+      "单键挑战",
+      "道具收集"
+    ],
+    "controls": {
+      "点按 / 空格": "放下物品，结算后按空格重试",
+      "P / Esc": "暂停或继续，关闭图鉴",
+      "书本图标": "浏览 62 件道具，叠稳后解锁",
+      "进度": "在线进度仅本次有效，下载后可在同一浏览器保存"
+    },
+    "category": "games",
+    "layers": 1
+  },
+  {
     "id": "5a1c02b8-7449-4b09-9a0e-6cd3471c3a02",
     "revision": "81a4a9c3-4383-43ca-8bff-3db3e20d8643",
     "category": "games",
